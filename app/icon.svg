@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#0b0b0c"/>
-  <path d="M18 15h7v13h14V15h7v34h-7V35H25v14h-7z" fill="#fff"/>
-  <circle cx="51" cy="49" r="4" fill="#e5161d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" role="img" aria-label="helix.">
+  <title>helix.</title>
+  <style>.h{fill:#000}@media (prefers-color-scheme:dark){.h{fill:#fff}}</style>
+  <path class="h" d="M0.5 0.5h1v3h-1zM2.5 2.5h2v1h-2zM0.5 3.5h2v1h-2zM4.5 3.5h1v4h-1zM0.5 4.5h1v3h-1z"/>
+  <rect x="6.5" y="6.5" width="1" height="1" fill="#E8090B"/>
 </svg>

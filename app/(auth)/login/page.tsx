@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Eye, EyeOff, Shield } from "lucide-react";
 import { useAdminAuth } from "@/lib/admin-auth";
+import { HelixWordmark } from "@/components/helix-logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -195,14 +196,12 @@ export default function LoginPage() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-ink text-[22px] font-semibold leading-none text-white">
-          H
+      <div className="mb-6">
+        <div className="flex items-center gap-3">
+          <HelixWordmark className="h-6 text-ink" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">Admin</span>
         </div>
-        <div>
-          <p className="text-[15px] font-semibold tracking-[-0.05em]">Helix<span className="text-primary">.</span> Admin</p>
-          <p className="text-xs text-muted-foreground">Store admin portal</p>
-        </div>
+        <p className="mt-1.5 text-xs text-muted-foreground">Store admin portal</p>
       </div>
 
       <Card className="admin-glass-strong rounded-[24px] border-white/75">

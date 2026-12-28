@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import { HelixWordmark } from "@/components/helix-logo";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -283,14 +284,9 @@ function SidebarShell({
     <div className="admin-glass flex h-full w-full flex-col overflow-hidden rounded-[22px] text-ink">
       <div className="flex h-16 items-center border-b border-[#e8e8e5] px-4">
         <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="Helix Admin">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-            H
-          </span>
-          <span className="min-w-0">
-            <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">Helix<span className="text-[#e5161d]">.</span></span>
-            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
-              Admin
-            </span>
+          <HelixWordmark className="h-[19px] text-ink" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
+            Admin
           </span>
         </Link>
       </div>
@@ -334,15 +330,10 @@ export function AdminSidebar({ mobileOpen, user, onClose, onLogout }: AdminSideb
           <div className="absolute left-0 top-0 h-full w-[min(84vw,320px)] p-3">
             <div className="admin-glass-strong flex h-full min-h-0 flex-col overflow-hidden rounded-[22px]">
               <div className="flex h-16 items-center justify-between border-b border-[#e8e8e5] px-4">
-                <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-                    H
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">Helix<span className="text-[#e5161d]">.</span></span>
-                    <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
-                      Admin
-                    </span>
+                <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="Helix Admin">
+                  <HelixWordmark className="h-[19px] text-ink" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
+                    Admin
                   </span>
                 </Link>
                 <Button

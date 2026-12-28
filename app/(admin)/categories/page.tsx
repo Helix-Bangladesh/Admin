@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { LayoutGrid, Loader2, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import { AdminAlert, AdminField, AdminPage } from "@/components/admin-ui";
+import { HelixMark } from "@/components/helix-logo";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ImageUploadField } from "@/components/image-upload-field";
 import { PageHeader } from "@/components/page-header";
@@ -254,8 +255,8 @@ export default function CategoriesPage() {
       ) : categories.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-              H
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-white">
+              <HelixMark className="h-5 w-5" />
             </div>
             <p className="text-sm font-semibold text-ink">No categories yet</p>
             <p className="max-w-md text-sm text-[#55555b]">
