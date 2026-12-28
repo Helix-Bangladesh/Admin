@@ -1,6 +1,5 @@
 # Helix — Admin
 
-Admin panel for **Helix** — products, orders, customers and store content.
+Admin panel for **Helix**.
 
 🌐 **Website:** https://helixbangladesh.com
-🔐 **Admin:** https://admin.helixbangladesh.com
