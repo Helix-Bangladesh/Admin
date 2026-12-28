@@ -1,0 +1,44 @@
+# Dependabot — admin panel
+#
+# Added in P1.5 for the same reason as the storefront's: 45 vulnerable packages
+# across the three repos were found by hand, with nothing watching for the next
+# one. `next` majors are excluded here too, but note the difference from the
+# storefront: this repo is already on Next 16, so patch releases arrive as normal
+# PRs (P1.5a was exactly that — 16.3.2 -> 16.3.7 cleared two critical advisories).
+#
+# `@nestjs/*` is excluded: the backend audit found the whole NestJS/TypeORM layer
+# is dead code, and the plan is deletion rather than upgrade.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      dev-tooling:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      prod-patches:
+        dependency-type: production
+        update-types:
+          - patch
+    ignore:
+      - dependency-name: next
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react-dom
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@nestjs/*"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

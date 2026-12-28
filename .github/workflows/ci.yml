@@ -1,0 +1,95 @@
+# P1.0 — build verification for the admin app.
+#
+# CI only: no deploy step, no Vercel trigger, no secrets. The admin app reads a
+# single build-time variable, `NEXT_PUBLIC_API_URL`, and falls back to
+# `http://localhost:5000/api` when it is unset — so the build is proven to work
+# with no environment configured at all.
+name: Admin CI
+
+on:
+  push:
+    # `develop`, not `main`: this repository has no `main` branch. `develop` is the
+    # integration branch (it is also what `feat/admin-products-listing` points at),
+    # so a PR trigger on `main` would never fire here.
+    branches:
+      - develop
+      - 'security/**'
+  pull_request:
+    branches:
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Node 24 — the same major the backend workflow runs and the one local
+      # development uses (v24.9.0), so CI and a developer's machine agree.
+      #
+      # This was pinned to the exact release 20.20.2 until the CSRF client
+      # harness existed. That pin is no longer keepable: `verify:csrf-client`
+      # executes the harness as TypeScript, and Node only strips types natively
+      # from 22.18/23.6 — on 20 the step cannot run at all, and a control that
+      # only ever runs on a developer's machine is how a regression reaches the
+      # integration branch unnoticed.
+      #
+      # The major line rather than an exact patch, matching the backend workflow:
+      # `'24'` resolves to the newest published 24.x on the runner. This app is on
+      # Next 16, which requires >= 20.9.
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Must stay at 0 errors. Five pre-existing errors lived in this repo before
+      # the P0-4 fix, and four of them were in lib/combo-form.ts.
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      # Drives the real axios instance and the real `adminApi` wrappers through a
+      # scripted adapter: the CSRF header on writes, the single bounded retry when
+      # a token goes stale, and a negative control proving a request that never
+      # fails is never retried.
+      - name: Verify CSRF client
+        run: npm run verify:csrf-client
+
+      # P1.4 Block C. The security headers and the content security policy: the
+      # real `buildCsp(nonce, options)` over its production and development
+      # shapes, the nonce's randomness and uniqueness, the static headers read
+      # from next.config.ts, the middleware read from middleware.ts, that the
+      # `https:` in img-src stays the only loosening, and controls proving a
+      # nonce-less policy is rejected.
+      - name: Verify security headers
+        run: npm run verify:headers
+
+      # P1.4 Block D. The XSS-sink invariant: the agreed grep set
+      # (dangerouslySetInnerHTML, innerHTML, insertAdjacentHTML, document.write,
+      # outerHTML, srcdoc/srcDoc, eval(, new Function(, string-body timers) is
+      # asserted absent from app/, components/, hooks/, lib/ and services/, and no
+      # `href={…}` may read a URL-carrying value.
+      - name: Verify no HTML sinks
+        run: npm run verify:no-html-sinks
+
+      # P1.6.3. The media badge label mapping, swept over every
+      # (status x persistence) pair, the property that a failure is never labelled
+      # as a success, the source rule that `failed` is checked before the
+      # persistence branch, and a control running the pre-fix body through the
+      # same rules.
+      - name: Verify status labels
+        run: npm run verify:status-labels

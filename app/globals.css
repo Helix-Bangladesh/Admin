@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f4f2;
+  --foreground: #0b0b0c;
+  --muted: #efefec;
+  --muted-foreground: #55555b;
+  --border: #e8e8e5;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+  --primary: #e5161d;
+  --primary-foreground: #ffffff;
+  --accent: #fef3f3;
+  --accent-foreground: #b90f15;
+  --ring: #e5161d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-dark: #b90f15;
+  --color-accent-pale: #fef3f3;
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #55555b;
+  --color-ink-muted: #97979d;
+  --color-surface-warm: #f4f4f2;
+  --color-ring: var(--ring);
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * Base element styles live INSIDE `@layer base` on purpose.
+ *
+ * Unlayered CSS beats every `@layer` in the cascade, so an unlayered
+ * `a { color: inherit }` silently defeated utility classes such as
+ * `text-white` on `<Button asChild><Link>` (e.g. the pink "New brand"
+ * button rendered with dark text). Tailwind's utilities layer now wins,
+ * which is the expected behaviour for a utility-first app.
+ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* Announcement bar preview — mirrors the storefront's globals.css so the admin
+   shows the same animated background the visitor will see. */
+@keyframes announcement-gradient {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes announcement-sheen {
+  from {
+    background-position: 220% 50%, 0 0;
+  }
+
+  to {
+    background-position: -120% 50%, 0 0;
+  }
+}
+
+/* Rich-text blog editor content */
+.blog-editor .ProseMirror {
+  min-height: 320px;
+  padding: 1rem 1.25rem;
+  outline: none;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  cursor: text;
+  color: var(--foreground);
+  /* Long unbroken URLs/pasted strings must not overflow the editor on phones. */
+  overflow-wrap: anywhere;
+}
+
+.blog-editor .ProseMirror > * + * {
+  margin-top: 0.75rem;
+}
+
+.blog-editor .ProseMirror h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.blog-editor .ProseMirror h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.blog-editor .ProseMirror h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.blog-editor .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.blog-editor .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.blog-editor .ProseMirror blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.blog-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.blog-editor .ProseMirror a {
+  cursor: pointer;
+  color: var(--accent-foreground);
+  text-decoration: underline;
+}
+
+.blog-editor .ProseMirror img.ProseMirror-selectednode {
+  outline: 2px solid #eadfc8;
+}
+
+/* G design system — Liquid Glass surfaces for the admin shell. */
+.admin-glass {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+  box-shadow: 0 14px 40px rgba(15, 17, 22, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+
+.admin-glass-strong {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 50px rgba(15, 17, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+  backdrop-filter: blur(26px) saturate(1.55);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .admin-glass,
+  .admin-glass-strong {
+    background: #ffffff;
+  }
+}
