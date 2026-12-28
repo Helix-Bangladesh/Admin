@@ -247,7 +247,7 @@ export function BlogEditor({ mode, post }: BlogEditorProps) {
             <Input
               value={values.author}
               onChange={(event) => updateField("author", event.target.value)}
-              placeholder="G Editorial"
+              placeholder="Helix Editorial"
             />
           </Field>
 

@@ -282,12 +282,12 @@ function SidebarShell({
   return (
     <div className="admin-glass flex h-full w-full flex-col overflow-hidden rounded-[22px] text-ink">
       <div className="flex h-16 items-center border-b border-[#e8e8e5] px-4">
-        <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="G Admin">
+        <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="Helix Admin">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-            G
+            H
           </span>
           <span className="min-w-0">
-            <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">G<span className="text-[#e5161d]">.</span></span>
+            <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">Helix<span className="text-[#e5161d]">.</span></span>
             <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
               Admin
             </span>
@@ -336,10 +336,10 @@ export function AdminSidebar({ mobileOpen, user, onClose, onLogout }: AdminSideb
               <div className="flex h-16 items-center justify-between border-b border-[#e8e8e5] px-4">
                 <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-                    G
+                    H
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">G<span className="text-[#e5161d]">.</span></span>
+                    <span className="block text-[15px] font-semibold leading-none tracking-[-0.06em]">Helix<span className="text-[#e5161d]">.</span></span>
                     <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
                       Admin
                     </span>

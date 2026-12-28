@@ -293,7 +293,7 @@ function BannerForm({
               <Input
                 value={altText}
                 onChange={(event) => setAltText(event.target.value)}
-                placeholder="G charging cables banner"
+                placeholder="Helix charging cables banner"
                 maxLength={200}
               />
               <p className="text-xs text-[#79797f]">Optional. Read by screen readers and search engines.</p>

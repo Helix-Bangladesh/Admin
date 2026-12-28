@@ -197,10 +197,10 @@ export default function LoginPage() {
     <div className="w-full max-w-md">
       <div className="mb-6 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-ink text-[22px] font-semibold leading-none text-white">
-          G
+          H
         </div>
         <div>
-          <p className="text-[15px] font-semibold tracking-[-0.05em]">G<span className="text-primary">.</span> Admin</p>
+          <p className="text-[15px] font-semibold tracking-[-0.05em]">Helix<span className="text-primary">.</span> Admin</p>
           <p className="text-xs text-muted-foreground">Store admin portal</p>
         </div>
       </div>
@@ -216,7 +216,7 @@ export default function LoginPage() {
           </CardTitle>
           <CardDescription>
             {step === "credentials"
-              ? "Sign in to continue into the G admin workspace."
+              ? "Sign in to continue into the Helix admin workspace."
               : "A verification code has been sent to the admin inbox."}
           </CardDescription>
         </CardHeader>

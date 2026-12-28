@@ -6,8 +6,8 @@ import { BotProtection } from "@/components/bot-protection";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "G Admin",
-  description: "Store administration for G.",
+  title: "Helix Admin",
+  description: "Store administration for Helix.",
 };
 
 export default function RootLayout({

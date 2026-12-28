@@ -255,7 +255,7 @@ export default function CategoriesPage() {
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
             <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-[20px] font-semibold leading-none text-white">
-              G
+              H
             </div>
             <p className="text-sm font-semibold text-ink">No categories yet</p>
             <p className="max-w-md text-sm text-[#55555b]">

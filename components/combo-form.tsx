@@ -405,7 +405,7 @@ export function ComboForm({
               </div>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">Brand</dt>
-                <dd className="font-medium text-foreground">G Bundle</dd>
+                <dd className="font-medium text-foreground">Helix Bundle</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">Category</dt>

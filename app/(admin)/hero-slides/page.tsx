@@ -270,7 +270,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
               <Input
                 value={altText}
                 onChange={(event) => setAltText(event.target.value)}
-                placeholder="G Cables banner"
+                placeholder="Helix Cables banner"
                 maxLength={200}
               />
               <p className="text-xs text-[#79797f]">Optional. Read by screen readers and search engines.</p>

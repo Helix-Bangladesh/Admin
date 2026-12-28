@@ -160,7 +160,7 @@
   outline: 2px solid #eadfc8;
 }
 
-/* G design system — Liquid Glass surfaces for the admin shell. */
+/* Helix design system — Liquid Glass surfaces for the admin shell. */
 .admin-glass {
   border: 1px solid rgba(255, 255, 255, 0.7);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
