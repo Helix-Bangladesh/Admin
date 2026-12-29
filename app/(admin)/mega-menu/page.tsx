@@ -54,7 +54,7 @@ export default function MegaMenuPage() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading the mega menu...
           </CardContent>
@@ -261,7 +261,7 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
 
   return (
     <form className="space-y-5" onSubmit={onSubmit} noValidate>
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#e8e8e5] bg-white p-2">
+      <div className="flex flex-wrap items-center gap-2 admin-glass rounded-[22px] p-2">
         {tabs.map((tab) => {
           const isActive = tab.id === activeTabId;
           return (
@@ -271,14 +271,14 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
               onClick={() => setActiveTabId(tab.id)}
               aria-pressed={isActive}
               className={
-                "rounded-xl px-4 py-2 text-sm font-medium transition-colors " +
+                "rounded-[14px] px-4 py-2 text-sm font-medium transition-all duration-200 " +
                 (isActive
-                  ? "bg-[#e5161d] text-white"
-                  : "text-[#55555b] hover:bg-[#f4f4f2] hover:text-[#0b0b0c]")
+                  ? "admin-glass admin-glass-tinted text-accent-dark"
+                  : "text-ink-soft hover:bg-surface-hover hover:text-ink")
               }
             >
               {tab.label || tab.id}
-              <span className={isActive ? "ml-2 text-white/80" : "ml-2 text-[#97979d]"}>
+              <span className={isActive ? "ml-2 text-accent-dark/70" : "ml-2 text-ink-faint"}>
                 {tab.items.length}
               </span>
             </button>
@@ -312,7 +312,7 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
                 />
               </AdminField>
               <AdminField label="Grouping">
-                <label className="flex h-10 items-center gap-2 text-sm text-[#0b0b0c]">
+                <label className="flex h-10 items-center gap-2 text-sm text-ink">
                   <input
                     type="checkbox"
                     className="h-4 w-4"
@@ -324,7 +324,7 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
               </AdminField>
             </div>
 
-            <p className="text-xs leading-5 text-[#97979d]">
+            <p className="text-xs leading-5 text-ink-faint">
               {activeTab.items.length > activeTab.maxItems
                 ? `Showing the first ${activeTab.maxItems}. “View All” links to ${MEGA_MENU_VIEW_ALL_HREF}.`
                 : `All ${activeTab.items.length} item(s) fit — no “View All” link is shown.`}
@@ -332,13 +332,13 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
 
             <div className="space-y-3">
               {activeTab.items.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-[#e8e8e5] px-4 py-6 text-center text-sm text-[#55555b]">
+                <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">
                   No items yet. Add one below.
                 </p>
               ) : null}
 
               {activeTab.items.map((item, index) => (
-                <div key={item.id} className="rounded-2xl border border-[#e8e8e5] bg-[#ffffff] p-4">
+                <div key={item.id} className="admin-glass-thin rounded-[20px] p-4">
                   <div className="flex flex-wrap items-start gap-3">
                     <div className="flex shrink-0 flex-col gap-1">
                       <Button
@@ -434,8 +434,8 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
                     </Button>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 pl-11 text-xs text-[#97979d]">
-                    <label className="flex items-center gap-2 text-[#55555b]">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 pl-11 text-xs text-ink-faint">
+                    <label className="flex items-center gap-2 text-ink-soft">
                       <input
                         type="checkbox"
                         className="h-4 w-4"
@@ -448,7 +448,7 @@ function MegaMenuForm({ initialSettings }: { initialSettings: MegaMenuSettings }
                     </label>
                     <span>
                       Links to{" "}
-                      <span className="font-medium text-[#55555b]">
+                      <span className="font-medium text-ink-soft">
                         {megaMenuTargetHref(item.target) || "—"}
                       </span>
                     </span>

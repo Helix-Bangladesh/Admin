@@ -13,7 +13,7 @@ export default function EditCouponPage() {
   return (
     <AdminPage>
       <PageHeader title="Edit Coupon" description="Update backend-validated coupon settings." />
-      {isLoading ? <div className="text-sm text-[#55555b]">Loading coupon...</div> : null}
+      {isLoading ? <div className="text-sm text-ink-soft">Loading coupon...</div> : null}
       {isError ? <AdminAlert tone="danger">{error.message}</AdminAlert> : null}
       {data ? <CouponForm coupon={data} /> : null}
     </AdminPage>

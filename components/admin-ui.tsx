@@ -10,7 +10,7 @@ type AdminPageProps = {
 
 export function AdminPage({ children, className }: AdminPageProps) {
   return (
-    <div className={cn("mx-auto w-full max-w-[1480px] space-y-5 text-[#0b0b0c] sm:space-y-6", className)}>
+    <div className={cn("mx-auto w-full max-w-[1480px] space-y-5 text-ink sm:space-y-6", className)}>
       {children}
     </div>
   );
@@ -18,12 +18,7 @@ export function AdminPage({ children, className }: AdminPageProps) {
 
 export function AdminFilterBar({ children, className }: AdminPageProps) {
   return (
-    <div
-      className={cn(
-        "rounded-2xl border border-[#e8e8e5] bg-white p-4 shadow-[0_2px_10px_rgba(40,30,25,0.03)] sm:p-5",
-        className,
-      )}
-    >
+    <div className={cn("admin-glass rounded-[26px] p-4 sm:p-5", className)}>
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">{children}</div>
     </div>
   );
@@ -32,7 +27,7 @@ export function AdminFilterBar({ children, className }: AdminPageProps) {
 export function AdminField({ label, children, className }: AdminPageProps & { label: string }) {
   return (
     <div className={cn("space-y-2", className)}>
-      <label className="text-sm font-medium text-[#0b0b0c]">{label}</label>
+      <label className="text-sm font-medium text-ink">{label}</label>
       {children}
     </div>
   );
@@ -41,10 +36,7 @@ export function AdminField({ label, children, className }: AdminPageProps & { la
 export function AdminSelect({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
-      className={cn(
-        "flex h-10 w-full rounded-md border border-[#e8e8e5] bg-white px-3 py-2 text-sm text-[#0b0b0c] shadow-sm outline-none transition-colors focus:border-[#e5161d] focus:ring-2 focus:ring-[#e5161d]/20 disabled:cursor-not-allowed disabled:bg-[#f4f4f2] disabled:opacity-70",
-        className,
-      )}
+      className={cn("admin-field flex h-11 w-full px-3.5 py-2 text-sm sm:h-10", className)}
       {...props}
     />
   );
@@ -62,10 +54,10 @@ export function AdminAlert({
   className?: string;
 }) {
   const styles = {
-    danger: "border-[#f9c9cb] bg-[#fef3f3] text-[#b90f15]",
-    warning: "border-[#eadfc8] bg-[#fff3df] text-[#b76e00]",
-    success: "border-[#cde9d9] bg-[#e6f4ec] text-[#178046]",
-    info: "border-[#dbe8fd] bg-[#edf4fc] text-[#2f6bff]",
+    danger: "border-danger-border bg-accent-pale text-accent-dark",
+    warning: "border-warning-border bg-warning-soft text-warning",
+    success: "border-success-border bg-success-soft text-success",
+    info: "border-info-border bg-info-soft text-info",
   }[tone];
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
 
@@ -74,7 +66,7 @@ export function AdminAlert({
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0">
         {title ? <div className="font-semibold">{title}</div> : null}
-        <div className={cn(title && "mt-1", "leading-6 text-[#55555b]")}>{children}</div>
+        <div className={cn(title && "mt-1", "leading-6 text-ink-soft")}>{children}</div>
       </div>
     </div>
   );
@@ -92,8 +84,8 @@ export function AdminPagination({
   onNext: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-[#e8e8e5] pt-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-[#55555b]">
+    <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm text-ink-soft">
         Page {page} of {totalPages}
       </p>
       <div className="flex items-center gap-2">
@@ -110,14 +102,14 @@ export function AdminPagination({
 
 export function AdminTableShell({ children, className }: AdminPageProps) {
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-[#e8e8e5] bg-white", className)}>
+    <div className={cn("admin-glass overflow-hidden rounded-[26px]", className)}>
       <div className="overflow-x-auto">{children}</div>
     </div>
   );
 }
 
 export function AdminMobileList({ children, className }: AdminPageProps) {
-  return <div className={cn("divide-y divide-[#e8e8e5] md:hidden", className)}>{children}</div>;
+  return <div className={cn("divide-y divide-line md:hidden", className)}>{children}</div>;
 }
 
 export function AdminMobileRow({ children, className }: AdminPageProps) {

@@ -70,7 +70,7 @@ function SelectAllCheckbox({
     <input
       ref={ref}
       type="checkbox"
-      className="h-4 w-4 accent-[#e5161d]"
+      className="h-4 w-4 accent-primary"
       checked={checked}
       onChange={(event) => onChange(event.target.checked)}
       aria-label="Select all brands"
@@ -231,7 +231,7 @@ export function BrandTable() {
   if (isLoading) {
     return (
       <Card>
-        <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+        <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading brands...
         </CardContent>
@@ -282,8 +282,8 @@ export function BrandTable() {
         label and its buttons into separate columns.
       */}
       {selectedBrands.length > 0 ? (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e8e8e5] bg-white p-4 shadow-[0_2px_10px_rgba(40,30,25,0.03)] sm:p-5">
-          <p className="text-sm text-[#0b0b0c]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 admin-glass rounded-[26px] p-4 sm:p-5">
+          <p className="text-sm text-ink">
             <span className="font-semibold">{selectedBrands.length}</span>{" "}
             {selectedBrands.length === 1 ? "brand" : "brands"} selected
           </p>
@@ -333,7 +333,7 @@ export function BrandTable() {
         </AdminTableShell>
       </div>
 
-      <AdminMobileList className="rounded-2xl border border-[#e8e8e5] bg-white">
+      <AdminMobileList className="admin-glass rounded-[22px]">
         {brands.map((brand, index) => (
           <BrandMobileRow key={brand.id} {...rowProps(brand, index)} />
         ))}

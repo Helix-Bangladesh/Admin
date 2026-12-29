@@ -24,13 +24,13 @@ import { ORDER_STATUSES, type OrderStatus } from "@/lib/types/order";
  * literals rather than written out again, so the two can never drift apart.
  */
 const PALETTE = {
-  amber: { dot: "bg-yellow-500", text: "text-yellow-700", surface: "bg-yellow-50" },
-  blue: { dot: "bg-blue-500", text: "text-blue-700", surface: "bg-blue-50" },
-  purple: { dot: "bg-purple-500", text: "text-purple-700", surface: "bg-purple-50" },
-  green: { dot: "bg-green-500", text: "text-green-700", surface: "bg-green-50" },
-  red: { dot: "bg-red-500", text: "text-red-700", surface: "bg-red-50" },
+  amber: { dot: "bg-tone-amber", text: "text-tone-amber-ink", surface: "bg-tone-amber-soft" },
+  blue: { dot: "bg-tone-blue", text: "text-tone-blue-ink", surface: "bg-tone-blue-soft" },
+  purple: { dot: "bg-tone-purple", text: "text-tone-purple-ink", surface: "bg-tone-purple-soft" },
+  green: { dot: "bg-tone-green", text: "text-tone-green-ink", surface: "bg-tone-green-soft" },
+  red: { dot: "bg-tone-red", text: "text-tone-red-ink", surface: "bg-tone-red-soft" },
   /** The fallback for a label no rule recognises. Unchanged from the original default. */
-  pink: { dot: "bg-pink-500", text: "text-pink-700", surface: "bg-pink-50" },
+  pink: { dot: "bg-tone-pink", text: "text-tone-pink-ink", surface: "bg-tone-pink-soft" },
 } as const;
 
 export type StatusToneName = keyof typeof PALETTE;
@@ -74,6 +74,10 @@ export const ORDER_STATUS_STYLES = {
   processing: { label: "Processing", ...STATUS_TONES.purple },
   shipped: { label: "Shipped", ...STATUS_TONES.pink },
   delivered: { label: "Delivered", ...STATUS_TONES.green },
+  return_requested: { label: "Return Requested", ...STATUS_TONES.amber },
+  return_approved: { label: "Return Approved", ...STATUS_TONES.blue },
+  returned: { label: "Returned", ...STATUS_TONES.purple },
+  refunded: { label: "Refunded", ...STATUS_TONES.green },
   cancelled: { label: "Cancelled", ...STATUS_TONES.red },
 } satisfies Record<OrderStatus, StatusTone & { label: string }>;
 
@@ -135,6 +139,7 @@ export function getStatusTone(label: string): StatusTone {
 
   if (
     normalized.includes("delivered") ||
+    normalized.includes("refunded") ||
     normalized.includes("paid") ||
     normalized.includes("approved") ||
     normalized.includes("in stock") ||

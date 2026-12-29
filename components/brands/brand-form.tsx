@@ -211,9 +211,9 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
               value={slugPreview}
               readOnly
               placeholder="auto from name"
-              className="cursor-not-allowed border-[#e8e8e5] bg-[#f7f7f5] text-[#55555b] focus:border-[#e8e8e5] focus:ring-0"
+              className="cursor-not-allowed border-line bg-surface-soft text-ink-soft focus:border-line focus:ring-0"
             />
-            <p className="text-xs text-[#55555b]">
+            <p className="text-xs text-ink-soft">
               {isEdit
                 ? "Set from the name when this brand was created. Renaming does not change it — it is the stable handle for this brand."
                 : "Generated from the name when you save. It is not editable."}
@@ -228,7 +228,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-[#e8e8e5] bg-white px-2">
+            <div className="admin-glass-thin flex h-16 w-24 shrink-0 items-center justify-center rounded-[18px] px-2">
               {form.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- this app never uses next/image; see the list page's note
                 <img
@@ -237,7 +237,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
                   className="max-h-10 w-auto max-w-full object-contain"
                 />
               ) : (
-                <ImageOff className="h-5 w-5 text-[#97979d]" />
+                <ImageOff className="h-5 w-5 text-ink-faint" />
               )}
             </div>
 
@@ -281,7 +281,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
             </div>
           </div>
 
-          <p className="text-xs leading-5 text-[#55555b]">
+          <p className="text-xs leading-5 text-ink-soft">
             SVG, PNG, JPEG or WebP, up to 8MB. SVGs are checked on the server — a file
             carrying a script, an event handler or a foreign object is refused.
           </p>
@@ -293,7 +293,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
               maxLength={MAX_LOGO_ALT_LENGTH}
               placeholder="COSRX logo"
             />
-            <p className="text-xs text-[#55555b]">
+            <p className="text-xs text-ink-soft">
               Used where the logo appears without the brand name beside it — the
               homepage marquee. Up to {MAX_LOGO_ALT_LENGTH} characters.
             </p>
@@ -309,7 +309,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
           <label className="flex items-center gap-2 text-sm font-medium">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#e5161d]"
+              className="h-4 w-4 accent-primary"
               checked={form.showInNavbar}
               onChange={(event) => update({ showInNavbar: event.target.checked })}
             />
@@ -319,7 +319,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
           <label className="flex items-center gap-2 text-sm font-medium">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#e5161d]"
+              className="h-4 w-4 accent-primary"
               checked={form.showInMarquee}
               onChange={(event) => update({ showInMarquee: event.target.checked })}
             />
@@ -327,7 +327,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
           </label>
 
           {form.showInMarquee && !form.logoUrl ? (
-            <p className="text-xs leading-5 text-[#b76e00]">
+            <p className="text-xs leading-5 text-warning">
               The marquee renders logos only, so this brand is skipped until it has one.
             </p>
           ) : null}
@@ -335,13 +335,13 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
           <label className="flex items-center gap-2 text-sm font-medium">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#e5161d]"
+              className="h-4 w-4 accent-primary"
               checked={form.visible}
               onChange={(event) => update({ visible: event.target.checked })}
             />
             Visible on the storefront
           </label>
-          <p className="text-xs leading-5 text-[#55555b]">
+          <p className="text-xs leading-5 text-ink-soft">
             Turning this off hides the brand everywhere without deleting it.
           </p>
         </CardContent>

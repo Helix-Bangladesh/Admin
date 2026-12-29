@@ -127,7 +127,7 @@ export default function InventoryLedgerPage() {
                             setFrom(event.target.value);
                             setPage(1);
                         }}
-                        className="flex h-10 w-full rounded-md border border-[#e8e8e5] bg-white px-3 py-2 text-sm text-[#0b0b0c] shadow-sm outline-none transition-colors focus:border-[#e5161d] focus:ring-2 focus:ring-[#e5161d]/20"
+                        className="admin-field flex h-11 w-full px-3.5 py-2 text-sm sm:h-10"
                     />
                 </AdminField>
                 <AdminField label="To">
@@ -138,7 +138,7 @@ export default function InventoryLedgerPage() {
                             setTo(event.target.value);
                             setPage(1);
                         }}
-                        className="flex h-10 w-full rounded-md border border-[#e8e8e5] bg-white px-3 py-2 text-sm text-[#0b0b0c] shadow-sm outline-none transition-colors focus:border-[#e5161d] focus:ring-2 focus:ring-[#e5161d]/20"
+                        className="admin-field flex h-11 w-full px-3.5 py-2 text-sm sm:h-10"
                     />
                 </AdminField>
             </AdminFilterBar>
@@ -146,7 +146,7 @@ export default function InventoryLedgerPage() {
             <Card>
                 <CardContent className="space-y-4">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex items-center gap-2 text-sm text-[#55555b]">
+                        <div className="flex items-center gap-2 text-sm text-ink-soft">
                             <BookOpen className="h-4 w-4" />
                             {isLoading ? "Loading ledger..." : `${data?.total ?? 0} recorded movements`}
                             {isFetching && !isLoading ? " · refreshing" : ""}
@@ -170,11 +170,11 @@ export default function InventoryLedgerPage() {
                     ) : isLoading ? (
                         <div className="space-y-3">
                             {Array.from({ length: 5 }).map((_, index) => (
-                                <div key={index} className="h-20 animate-pulse rounded-xl bg-[#ebebe8]" />
+                                <div key={index} className="h-20 admin-skeleton rounded-xl" />
                             ))}
                         </div>
                     ) : (
-                        <AdminTableShell className="bg-white">
+                        <AdminTableShell>
                             <div className="px-4 sm:px-5">
                                 <InventoryTransactionList
                                     transactions={transactions}

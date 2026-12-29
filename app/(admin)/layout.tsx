@@ -86,8 +86,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   if (sessionStatus === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(60%_45%_at_90%_0%,#ffffff_0%,transparent_60%),linear-gradient(160deg,#f4f4f2_0%,#e9e9e6_100%)] px-4 text-[#55555b]">
-        <div className="admin-glass-strong rounded-[20px] px-6 py-5 text-sm">
+      <div className="admin-shell relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 text-ink-soft">
+        <div className="admin-wallpaper" aria-hidden="true" />
+        <div className="admin-glass-strong admin-page-enter rounded-[22px] px-6 py-5 text-sm">
           Checking admin session...
         </div>
       </div>
@@ -96,8 +97,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   if (sessionStatus === "unauthenticated") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(60%_45%_at_90%_0%,#ffffff_0%,transparent_60%),linear-gradient(160deg,#f4f4f2_0%,#e9e9e6_100%)] px-4 text-[#55555b]">
-        <div className="admin-glass-strong rounded-[20px] px-6 py-5 text-sm">
+      <div className="admin-shell relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 text-ink-soft">
+        <div className="admin-wallpaper" aria-hidden="true" />
+        <div className="admin-glass-strong admin-page-enter rounded-[22px] px-6 py-5 text-sm">
           Access denied. Redirecting to login...
         </div>
       </div>
@@ -105,7 +107,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative h-dvh overflow-hidden bg-[radial-gradient(60%_45%_at_90%_0%,#ffffff_0%,transparent_60%),linear-gradient(160deg,#f4f4f2_0%,#e9e9e6_100%)] text-[#0b0b0c]">
+    <div className="admin-shell relative isolate h-dvh overflow-hidden text-ink">
+      <div className="admin-wallpaper" aria-hidden="true" />
       <AdminSidebar
         mobileOpen={mobileOpen}
         user={user}
@@ -125,7 +128,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               onMenuClick={() => setMobileDrawerPath(pathname)}
             />
 
-            <main className="min-w-0 px-4 pb-7 pt-4 sm:px-6 lg:px-8">
+            <main className="admin-page-enter min-w-0 px-4 pb-8 pt-4 sm:px-6 lg:px-8">
               {children}
             </main>
           </div>

@@ -133,7 +133,7 @@ export function ImageUploadField({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div
           className={cn(
-            "flex items-center justify-center overflow-hidden rounded-xl border border-[#e8e8e5] bg-[#efefec] text-[#97979d]",
+            "flex items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-muted text-ink-faint",
             previewClassName ?? "h-24 w-40",
           )}
         >
@@ -193,22 +193,22 @@ export function ImageUploadField({
       </div>
 
       {isCompressing ? (
-        <p className="text-xs leading-5 text-[#55555b]" role="status">
+        <p className="text-xs leading-5 text-ink-soft" role="status">
           Compressing image...
         </p>
       ) : optimizedSize !== null ? (
-        <p className="text-xs leading-5 text-[#55555b]" role="status">
+        <p className="text-xs leading-5 text-ink-soft" role="status">
           {formatBytes(optimizedSize)} (Optimized)
         </p>
       ) : null}
 
       {localError ? (
-        <p className="text-xs leading-5 text-[#b90f15]" role="alert">
+        <p className="text-xs leading-5 text-accent-dark" role="alert">
           {localError}
         </p>
       ) : null}
 
-      {helpText ? <p className="text-xs leading-5 text-[#55555b]">{helpText}</p> : null}
+      {helpText ? <p className="text-xs leading-5 text-ink-soft">{helpText}</p> : null}
     </div>
   );
 }

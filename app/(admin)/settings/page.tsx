@@ -47,7 +47,7 @@ function CrossSellSettingsSection() {
   if (isLoading) {
     return (
       <Card>
-        <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+        <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading cross-sell settings...
         </CardContent>
@@ -146,7 +146,7 @@ function CrossSellSettingsForm({ initialSettings }: { initialSettings: CrossSell
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <label className="flex items-center gap-2 rounded-xl border border-[#e8e8e5] bg-white px-3 py-3 text-sm font-medium text-[#0b0b0c]">
+            <label className="admin-glass-thin flex items-center gap-2 rounded-[18px] px-3 py-3 text-sm font-medium text-ink">
               <input
                 type="checkbox"
                 checked={enabled}
@@ -154,7 +154,7 @@ function CrossSellSettingsForm({ initialSettings }: { initialSettings: CrossSell
                   setSuccessMessage(null);
                   setEnabled(event.target.checked);
                 }}
-                className="h-4 w-4 rounded border-[#e8e8e5] accent-[#e5161d]"
+                className="h-4 w-4 rounded border-line accent-primary"
               />
               Enable Cross-sell
             </label>
@@ -242,7 +242,7 @@ function ShippingSettingsSection() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading shipping settings...
           </CardContent>
@@ -274,7 +274,7 @@ function InventorySettingsSection() {
   if (isLoading) {
     return (
       <Card>
-        <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+        <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading inventory settings...
         </CardContent>
@@ -354,7 +354,7 @@ function InventorySettingsForm({ initialSettings }: { initialSettings: Inventory
                 setThreshold(event.target.value);
               }}
             />
-            <p className="mt-2 text-xs text-[#55555b]">
+            <p className="mt-2 text-xs text-ink-soft">
               Items at or below this stock level will be marked as Low Stock.
             </p>
           </AdminField>
@@ -455,18 +455,18 @@ function ShippingSettingsForm({ initialSettings }: { initialSettings: ShippingSe
         </CardHeader>
         <CardContent className="grid gap-4 lg:grid-cols-2">
           {deliveryZones.map((zone) => (
-            <div key={zone} className="rounded-2xl border border-[#e8e8e5] p-4">
+            <div key={zone} className="rounded-2xl border border-line p-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0b0b0c]">{zoneLabels[zone]}</h3>
-                  <p className="mt-1 text-xs text-[#55555b]">District-based checkout zone.</p>
+                  <h3 className="text-sm font-semibold text-ink">{zoneLabels[zone]}</h3>
+                  <p className="mt-1 text-xs text-ink-soft">District-based checkout zone.</p>
                 </div>
-                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#0b0b0c]">
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={form.zones[zone].enabled}
                     onChange={(event) => updateZone(zone, { enabled: event.target.checked })}
-                    className="h-4 w-4 rounded border-[#e8e8e5] accent-[#e5161d]"
+                    className="h-4 w-4 rounded border-line accent-primary"
                   />
                   Enabled
                 </label>
@@ -508,7 +508,7 @@ function ShippingSettingsForm({ initialSettings }: { initialSettings: ShippingSe
           <CardTitle>Free Delivery</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-[minmax(0,220px)_minmax(220px,360px)]">
-          <label className="inline-flex items-center gap-2 text-sm font-medium text-[#0b0b0c]">
+          <label className="inline-flex items-center gap-2 text-sm font-medium text-ink">
             <input
               type="checkbox"
               checked={form.freeDeliveryThreshold.enabled}
@@ -522,7 +522,7 @@ function ShippingSettingsForm({ initialSettings }: { initialSettings: ShippingSe
                   },
                 }));
               }}
-              className="h-4 w-4 rounded border-[#e8e8e5] accent-[#e5161d]"
+              className="h-4 w-4 rounded border-line accent-primary"
             />
             Enable threshold
           </label>

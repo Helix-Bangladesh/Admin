@@ -10,6 +10,8 @@ export type InventoryTransactionType =
   | "STOCK_OUT"
   | "ORDER_DEDUCTION"
   | "CANCELLATION_RESTORATION"
+  | "RETURN_RESTORATION"
+  | "REPLACEMENT_DEDUCTION"
   | "MANUAL_ADJUSTMENT"
   | "DAMAGED"
   | "LOST"
@@ -104,6 +106,8 @@ export const INVENTORY_TRANSACTION_LABELS: Record<InventoryTransactionType, stri
   STOCK_OUT: "Stock Out",
   ORDER_DEDUCTION: "Order Deduction",
   CANCELLATION_RESTORATION: "Cancellation Restore",
+  RETURN_RESTORATION: "Return Restore",
+  REPLACEMENT_DEDUCTION: "Replacement Dispatch",
   MANUAL_ADJUSTMENT: "Manual Adjustment",
   DAMAGED: "Damaged",
   LOST: "Lost",
@@ -115,6 +119,8 @@ export const INVENTORY_TRANSACTION_TYPES: InventoryTransactionType[] = [
   "STOCK_OUT",
   "ORDER_DEDUCTION",
   "CANCELLATION_RESTORATION",
+  "RETURN_RESTORATION",
+  "REPLACEMENT_DEDUCTION",
   "MANUAL_ADJUSTMENT",
   "DAMAGED",
   "LOST",
@@ -127,15 +133,16 @@ export function getInventoryTransactionClass(transactionType: InventoryTransacti
     case "STOCK_IN":
     case "RESTOCK":
     case "CANCELLATION_RESTORATION":
-      return "bg-[#e6f4ec] text-[#178046]";
+    case "RETURN_RESTORATION":
+      return "bg-success-soft text-success";
     case "DAMAGED":
     case "LOST":
-      return "bg-[#fef3f3] text-[#b90f15]";
+      return "bg-accent-pale text-accent-dark";
     case "STOCK_OUT":
     case "MANUAL_ADJUSTMENT":
-      return "bg-[#fff3df] text-[#b76e00]";
+      return "bg-warning-soft text-warning";
     default:
-      return "bg-[#edf4fc] text-[#2f6bff]";
+      return "bg-info-soft text-info";
   }
 }
 

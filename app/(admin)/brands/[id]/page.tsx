@@ -24,7 +24,7 @@ export default function EditBrandPage() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading the brand...
           </CardContent>

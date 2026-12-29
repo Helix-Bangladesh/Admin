@@ -28,7 +28,7 @@ import {
  * routes — activity logs and the inventory ledger.
  *
  * No page imports this module. Pages that wait on their own data fetch still render
- * inline `animate-pulse` blocks instead of the row-level shapes here, so those
+ * inline liquid shimmer blocks instead of the row-level shapes here, so those
  * exports have no consumers outside `loading.tsx` yet.
  */
 
@@ -135,7 +135,7 @@ export function TableSkeleton({
 
       <div className="space-y-2.5 md:hidden" aria-hidden="true">
         {Array.from({ length: Math.min(rows, 6) }).map((_, index) => (
-          <div key={index} className="rounded-2xl border border-[#e8e8e5] bg-white p-4">
+          <div key={index} className="admin-glass rounded-[22px] p-4">
             <div className="flex items-center gap-3">
               {thumbnail ? <Skeleton className="h-12 w-12 shrink-0 rounded-xl" /> : null}
               <div className="min-w-0 flex-1 space-y-2">
@@ -176,7 +176,7 @@ export function ListRowsSkeleton({ rows = 6 }: { rows?: number }) {
   return (
     <div className="space-y-2.5">
       {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="rounded-2xl border border-[#e8e8e5] bg-white p-4">
+        <div key={index} className="admin-glass rounded-[22px] p-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2">
               <Skeleton className="h-4 w-56" />

@@ -79,7 +79,7 @@ export function ConfirmDialog({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/20 px-4 py-6 sm:items-center"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto admin-modal-backdrop px-4 py-6 sm:items-center"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !isLoadingRef.current) {
           onCancelRef.current();
@@ -93,7 +93,7 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         className={cn(
-          "w-full max-h-[calc(100dvh-3rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-[0_18px_50px_rgba(31,27,23,0.12)]",
+          "w-full max-h-[calc(100dvh-3rem)] max-w-md overflow-y-auto admin-glass-strong admin-modal-panel rounded-[28px] p-5",
         )}
       >
         <h3 id={titleId} className="text-lg font-semibold">

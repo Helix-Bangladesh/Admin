@@ -10,15 +10,15 @@ export function Badge({
 }: React.HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant }) {
   const variantClass =
     variant === "default"
-      ? "bg-[#fef3f3] text-[#b90f15]"
+      ? "bg-accent-pale text-accent-dark"
       : variant === "secondary"
-        ? "bg-[#e6f4ec] text-[#178046]"
-        : "border border-[#e8e8e5] bg-white text-[#55555b]";
+        ? "bg-success-soft text-success"
+        : "border border-line bg-surface text-ink-soft";
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium",
+        "admin-chip inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium",
         variantClass,
         className,
       )}

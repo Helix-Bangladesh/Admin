@@ -41,11 +41,11 @@ type BrandRowProps = {
  */
 function LogoThumb({ brand }: { brand: Brand }) {
   if (!brand.logoUrl) {
-    return <span className="text-xs text-[#97979d]">—</span>;
+    return <span className="text-xs text-ink-faint">—</span>;
   }
 
   return (
-    <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-lg border border-[#e8e8e5] bg-white px-1">
+    <div className="admin-glass-thin flex h-10 w-16 shrink-0 items-center justify-center rounded-[14px] px-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={brand.logoUrl}
@@ -95,7 +95,7 @@ function OrderControls({
       >
         <ArrowDown className="h-4 w-4" />
       </Button>
-      <span className="ml-1 w-6 text-center text-xs tabular-nums text-[#97979d]">{index + 1}</span>
+      <span className="ml-1 w-6 text-center text-xs tabular-nums text-ink-faint">{index + 1}</span>
     </div>
   );
 }
@@ -123,7 +123,7 @@ function ToggleCell({
   return (
     <input
       type="checkbox"
-      className="h-4 w-4 accent-[#e5161d]"
+      className="h-4 w-4 accent-primary"
       checked={brand[field]}
       onChange={(event) => onToggle(brand, field, event.target.checked)}
       aria-label={`${label} for ${brand.name}`}
@@ -147,7 +147,7 @@ function SelectCell({
   return (
     <input
       type="checkbox"
-      className="h-4 w-4 shrink-0 accent-[#e5161d]"
+      className="h-4 w-4 shrink-0 accent-primary"
       checked={isSelected}
       onChange={(event) => onSelectChange(brand.id, event.target.checked)}
       aria-label={`Select ${brand.name} for a bulk action`}
@@ -188,7 +188,7 @@ export function BrandRow(props: BrandRowProps) {
 
   return (
     // `data-state` is what `ui/table.tsx` already styles for a selected row
-    // (`data-[state=selected]:bg-[#fef3f3]`), so the highlight needs no new CSS.
+    // (`data-[state=selected]:bg-accent-pale`), so the highlight needs no new CSS.
     <TableRow data-state={props.isSelected ? "selected" : undefined}>
       <TableCell className="w-10">
         <SelectCell
@@ -200,8 +200,8 @@ export function BrandRow(props: BrandRowProps) {
       <TableCell>
         <LogoThumb brand={brand} />
       </TableCell>
-      <TableCell className="font-medium text-[#0b0b0c]">{brand.name}</TableCell>
-      <TableCell className="text-xs text-[#55555b]">{brand.slug}</TableCell>
+      <TableCell className="font-medium text-ink">{brand.name}</TableCell>
+      <TableCell className="text-xs text-ink-soft">{brand.slug}</TableCell>
       <TableCell>
         <OrderControls {...props} />
       </TableCell>
@@ -231,10 +231,10 @@ export function BrandMobileRow(props: BrandRowProps) {
         />
         <LogoThumb brand={brand} />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-semibold text-[#0b0b0c]">{brand.name}</div>
-          <div className="mt-0.5 truncate text-xs text-[#55555b]">{brand.slug}</div>
+          <div className="truncate text-sm font-semibold text-ink">{brand.name}</div>
+          <div className="mt-0.5 truncate text-xs text-ink-soft">{brand.slug}</div>
         </div>
-        <Link href={`/brands/${brand.id}`} className="text-sm font-medium text-[#b90f15]">
+        <Link href={`/brands/${brand.id}`} className="text-sm font-medium text-accent-dark">
           Edit
         </Link>
       </div>
@@ -243,7 +243,7 @@ export function BrandMobileRow(props: BrandRowProps) {
         {TOGGLE_COLUMNS.map((column) => (
           <label
             key={column.field}
-            className={cn("flex items-center gap-2 text-xs font-medium text-[#55555b]")}
+            className={cn("flex items-center gap-2 text-xs font-medium text-ink-soft")}
           >
             <ToggleCell brand={brand} field={column.field} label={column.label} onToggle={onToggle} />
             {column.label}

@@ -100,7 +100,7 @@ function StockStatusCell({ item }: { item: InventoryItem }) {
     <div className="flex flex-col items-start gap-1.5">
       <StatusBadge label={stockStatus} />
       {showRestockNeeded ? (
-        <span className="text-[10px] align-middle font-semibold uppercase tracking-[0.12em] text-[#b76e00] sm:text-[11px]">
+        <span className="text-[10px] align-middle font-semibold uppercase tracking-[0.12em] text-warning sm:text-[11px]">
           Restock needed
         </span>
       ) : null}
@@ -156,12 +156,12 @@ function normalizeCombos(combos: Combo[], defaultLowStockThreshold: number): Inv
 
 function InventoryThumb({ item }: { item: InventoryItem }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e8e8e5] bg-[#f4f4f2]">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-warm">
       {item.image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={item.image} alt={item.name} className="h-full w-full object-cover" loading="lazy" />
       ) : (
-        <span className="px-1 text-center text-[10px] text-[#55555b]">No image</span>
+        <span className="px-1 text-center text-[10px] text-ink-soft">No image</span>
       )}
     </div>
   );
@@ -174,19 +174,19 @@ function InventoryTableSkeleton() {
         <TableRow key={index}>
           <TableCell>
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 animate-pulse rounded-xl bg-[#ebebe8]" />
+              <div className="h-12 w-12 admin-skeleton rounded-xl" />
               <div className="space-y-2">
-                <div className="h-4 w-48 animate-pulse rounded bg-[#ebebe8]" />
-                <div className="h-3 w-24 animate-pulse rounded bg-[#ebebe8]" />
+                <div className="h-4 w-48 admin-skeleton rounded" />
+                <div className="h-3 w-24 admin-skeleton rounded" />
               </div>
             </div>
           </TableCell>
-          <TableCell><div className="h-6 w-20 animate-pulse rounded-full bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-28 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-16 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-16 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-6 w-24 animate-pulse rounded-full bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-9 w-24 animate-pulse rounded-md bg-[#ebebe8]" /></TableCell>
+          <TableCell><div className="h-6 w-20 admin-skeleton rounded-full" /></TableCell>
+          <TableCell><div className="h-4 w-28 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-16 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-16 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-6 w-24 admin-skeleton rounded-full" /></TableCell>
+          <TableCell><div className="h-9 w-24 admin-skeleton rounded-md" /></TableCell>
         </TableRow>
       ))}
     </TableBody>
@@ -205,20 +205,20 @@ function KpiCard({
   icon: typeof Warehouse;
 }) {
   const styles = {
-    pink: "bg-[#fef3f3] text-[#e5161d]",
-    success: "bg-[#e6f4ec] text-[#178046]",
-    warning: "bg-[#fff3df] text-[#b76e00]",
-    danger: "bg-[#fef3f3] text-[#b90f15]",
+    pink: "bg-accent-pale text-primary",
+    success: "bg-success-soft text-success",
+    warning: "bg-warning-soft text-warning",
+    danger: "bg-accent-pale text-accent-dark",
   }[tone];
 
   return (
-    <Card className={tone === "danger" || tone === "warning" ? "border-[#e8e8e5]" : undefined}>
+    <Card className={tone === "danger" || tone === "warning" ? "border-line" : undefined}>
       <CardContent className="p-5 sm:p-6">
         <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl", styles)}>
           <Icon className="h-5 w-5" />
         </div>
-        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#55555b]">{label}</p>
-        <div className="mt-2 text-[22px] font-semibold leading-none text-[#0b0b0c] sm:text-[28px] lg:text-3xl">{value}</div>
+        <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">{label}</p>
+        <div className="mt-2 text-[22px] font-semibold leading-none text-ink sm:text-[28px] lg:text-3xl">{value}</div>
       </CardContent>
     </Card>
   );
@@ -418,9 +418,9 @@ export default function InventoryPage() {
           ? Array.from({ length: 4 }).map((_, index) => (
             <Card key={index}>
               <CardContent className="p-5 sm:p-6">
-                <div className="h-10 w-10 animate-pulse rounded-xl bg-[#ebebe8]" />
-                <div className="mt-5 h-4 w-28 animate-pulse rounded bg-[#ebebe8]" />
-                <div className="mt-3 h-8 w-20 animate-pulse rounded bg-[#ebebe8]" />
+                <div className="h-10 w-10 admin-skeleton rounded-xl" />
+                <div className="mt-5 h-4 w-28 admin-skeleton rounded" />
+                <div className="mt-3 h-8 w-20 admin-skeleton rounded" />
               </CardContent>
             </Card>
           ))
@@ -435,7 +435,7 @@ export default function InventoryPage() {
       <AdminFilterBar className="xl:[&>div]:grid-cols-4">
         <AdminField label="Search">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555b]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
             <Input
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
@@ -498,7 +498,7 @@ export default function InventoryPage() {
             </AdminTableShell>
           ) : inventoryItems.length > 0 ? (
             <>
-              {isFetching ? <div className="text-xs text-[#55555b]">Updating inventory...</div> : null}
+              {isFetching ? <div className="text-xs text-ink-soft">Updating inventory...</div> : null}
               {hasFilters && filteredItems.length === 0 ? (
                 <EmptyState
                   title="No matching inventory items"
@@ -525,13 +525,13 @@ export default function InventoryPage() {
                           const preOrder = item.preOrder;
 
                           return (
-                            <TableRow key={`${item.type}-${item.id}`} className={needsAttention ? "bg-[#ffffff]" : undefined}>
+                            <TableRow key={`${item.type}-${item.id}`} className={needsAttention ? "bg-surface-bright" : undefined}>
                               <TableCell>
                                 <div className="flex min-w-[220px] items-center gap-3">
                                   <InventoryThumb item={item} />
                                   <div className="min-w-0">
-                                    <div className="truncate font-semibold text-[#0b0b0c]">{item.name}</div>
-                                    <div className="mt-1 text-xs text-[#55555b]">
+                                    <div className="truncate font-semibold text-ink">{item.name}</div>
+                                    <div className="mt-1 text-xs text-ink-soft">
                                       {formatCurrency(item.price)} / Updated {formatDate(item.lastUpdated)}
                                     </div>
                                   </div>
@@ -543,19 +543,19 @@ export default function InventoryPage() {
                                   {isPreOrderItem(item) ? <Badge variant="outline">PRE-ORDER</Badge> : null}
                                 </div>
                               </TableCell>
-                              <TableCell className="text-[#55555b]">{item.context}</TableCell>
-                              <TableCell className="font-semibold text-[#0b0b0c]">
+                              <TableCell className="text-ink-soft">{item.context}</TableCell>
+                              <TableCell className="font-semibold text-ink">
                                 {item.stock}
                                 {isPreOrderItem(item) ? (
-                                  <div className="mt-1 text-xs font-medium text-[#55555b]">
+                                  <div className="mt-1 text-xs font-medium text-ink-soft">
                                     Booked {preOrder?.reservedQuantity ?? 0} / {preOrder?.quantityLimit ?? 0}
                                   </div>
                                 ) : null}
                               </TableCell>
-                              <TableCell className="font-semibold text-[#0b0b0c]">
+                              <TableCell className="font-semibold text-ink">
                                 {isPreOrderItem(item) ? preOrder?.remainingQuantity ?? 0 : item.effectiveLowStockThreshold}
                                 {isPreOrderItem(item) ? (
-                                  <div className="mt-1 text-xs font-medium text-[#55555b]">
+                                  <div className="mt-1 text-xs font-medium text-ink-soft">
                                     Arrival {formatDate(preOrder?.expectedArrivalDate)}
                                   </div>
                                 ) : null}
@@ -606,7 +606,7 @@ export default function InventoryPage() {
                                     </Button>
                                   ) : null}
                                   {isPreOrderItem(item) ? (
-                                    <span className="text-xs font-medium capitalize text-[#55555b]">
+                                    <span className="text-xs font-medium capitalize text-ink-soft">
                                       {preOrder?.status ?? "accepting"}
                                     </span>
                                   ) : null}
@@ -626,23 +626,23 @@ export default function InventoryPage() {
                           <div className="flex items-start gap-3">
                             <InventoryThumb item={item} />
                             <div className="min-w-0 flex-1">
-                              <div className="truncate text-sm font-semibold text-[#0b0b0c]">{item.name}</div>
-                              <div className="mt-1 truncate text-xs text-[#55555b]">{titleCase(item.type)} / {item.context}</div>
+                              <div className="truncate text-sm font-semibold text-ink">{item.name}</div>
+                              <div className="mt-1 truncate text-xs text-ink-soft">{titleCase(item.type)} / {item.context}</div>
                               <div className="mt-2 flex flex-wrap items-center gap-2">
                                 <StockStatusCell item={item} />
                                 {isPreOrderItem(item) ? <Badge variant="outline">PRE-ORDER</Badge> : null}
-                                <span className="text-xs font-semibold text-[#0b0b0c]">{item.stock} stock</span>
-                                <span className="text-xs font-medium text-[#55555b]">Threshold {item.effectiveLowStockThreshold}</span>
+                                <span className="text-xs font-semibold text-ink">{item.stock} stock</span>
+                                <span className="text-xs font-medium text-ink-soft">Threshold {item.effectiveLowStockThreshold}</span>
                               </div>
                               {isPreOrderItem(item) ? (
-                                <div className="mt-2 text-xs text-[#55555b]">
+                                <div className="mt-2 text-xs text-ink-soft">
                                   Booked {item.preOrder?.reservedQuantity ?? 0} / {item.preOrder?.quantityLimit ?? 0} · Remaining {item.preOrder?.remainingQuantity ?? 0} · Arrival {formatDate(item.preOrder?.expectedArrivalDate)}
                                 </div>
                               ) : null}
                             </div>
                           </div>
                           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div className="text-sm font-semibold text-[#0b0b0c]">{formatCurrency(item.price)}</div>
+                            <div className="text-sm font-semibold text-ink">{formatCurrency(item.price)}</div>
                             <div className="flex flex-wrap items-center gap-2">
                               <Button type="button" variant="outline" size="sm" onClick={() => openStockDialog(item)}>
                                 Update Stock
@@ -731,10 +731,10 @@ export default function InventoryPage() {
         />
       ) : null}
       {arrivalItem ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/30 px-4 py-6 sm:items-center">
-          <div className="w-full max-h-[calc(100dvh-3rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-lg">
-            <h2 className="text-base font-semibold text-[#0b0b0c]">Mark Pre-order Arrived</h2>
-            <p className="mt-2 text-sm text-[#55555b]">{arrivalItem.name}</p>
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto admin-modal-backdrop px-4 py-6 sm:items-center">
+          <div className="w-full max-h-[calc(100dvh-3rem)] max-w-md overflow-y-auto admin-glass-strong admin-modal-panel rounded-[28px] p-5">
+            <h2 className="text-base font-semibold text-ink">Mark Pre-order Arrived</h2>
+            <p className="mt-2 text-sm text-ink-soft">{arrivalItem.name}</p>
             <div className="mt-4 space-y-2">
               <label className="text-sm font-medium">Actual Quantity Received</label>
               <Input
@@ -744,7 +744,7 @@ export default function InventoryPage() {
                 value={receivedQuantity}
                 onChange={(event) => setReceivedQuantity(event.target.value)}
               />
-              <p className="text-xs text-[#55555b]">
+              <p className="text-xs text-ink-soft">
                 Booked {arrivalItem.preOrder?.reservedQuantity ?? 0}. Sellable stock becomes received minus booked.
               </p>
             </div>

@@ -50,10 +50,10 @@ type ProductFormProps = {
 };
 
 const fieldClass =
-  "flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25";
+  "admin-field flex h-11 w-full px-3.5 py-2 text-sm sm:h-10";
 
 const textareaClass =
-  "min-h-[110px] w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25";
+  "admin-field min-h-[110px] w-full px-3.5 py-2 text-sm";
 
 /** Category slugs the storefront menu and shop filters use. */
 const PRODUCT_CATEGORIES = [
@@ -73,7 +73,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(31,27,23,0.04)]">
+    <section className="admin-glass rounded-[26px] p-5">
       <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
         {title}
       </h2>
@@ -94,7 +94,7 @@ function FieldLabel({ children, required = false }: { children: ReactNode; requi
   return (
     <label className="text-sm font-medium">
       {children}
-      {required ? <span className="text-[#b90f15]"> *</span> : null}
+      {required ? <span className="text-accent-dark"> *</span> : null}
     </label>
   );
 }
@@ -116,7 +116,7 @@ function FieldCounter({ count, limit }: { count: number; limit: number }) {
       className={cn(
         "text-xs tabular-nums",
         isCounterNearLimit(count, limit)
-          ? "font-medium text-[#b90f15]"
+          ? "font-medium text-accent-dark"
           : "text-muted-foreground",
       )}
     >
@@ -138,8 +138,8 @@ function LabelCounter({ count, limit }: { count: number; limit: number }) {
       className={cn(
         "shrink-0 text-xs tabular-nums",
         isCounterNearLimit(count, limit)
-          ? "font-medium text-[#b90f15]"
-          : "text-[#55555b]",
+          ? "font-medium text-accent-dark"
+          : "text-ink-soft",
       )}
     >
       {count}/{limit}
@@ -157,7 +157,7 @@ function getProductThumbnail(product: Product) {
 
 function ProductThumb({ title, src }: { title: string; src?: string }) {
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-soft">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={title} className="h-full w-full object-cover" loading="lazy" />
@@ -314,7 +314,7 @@ function CrossSellRecommendationsSection({
             />
           </div>
 
-          <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+          <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
             <input
               type="checkbox"
               checked={enabled}
@@ -329,19 +329,19 @@ function CrossSellRecommendationsSection({
         </div>
 
         {validationMessage ? (
-          <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+          <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
             {validationMessage}
           </div>
         ) : null}
 
         {productsQuery.isError ? (
-          <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+          <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
             Unable to load product options.
           </div>
         ) : null}
 
         {recommendations.length > 0 ? (
-          <div className="overflow-hidden rounded-2xl border border-border bg-background">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface-soft">
             <div className="hidden grid-cols-[minmax(0,1fr)_100px_120px_80px] border-b border-border px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground md:grid">
               <span>Recommended Product</span>
               <span>Priority</span>
@@ -415,7 +415,7 @@ function CrossSellRecommendationsSection({
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-border bg-background px-4 py-5 text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-dashed border-line bg-surface-soft px-4 py-5 text-sm text-muted-foreground">
             No cross-sell recommendations added yet.
           </div>
         )}
@@ -506,13 +506,13 @@ export function ProductForm({
     <>
       <form ref={formRef} className="space-y-5" onSubmit={handleSubmit}>
       {error ? (
-        <div className="whitespace-pre-line rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-4 text-sm text-[#b76e00]">
+        <div className="whitespace-pre-line rounded-2xl border border-warning-border bg-surface-soft px-4 py-4 text-sm text-warning">
           {error}
         </div>
       ) : null}
 
       {success ? (
-        <div className="rounded-2xl border border-[#cde9d9] bg-[#e6f4ec] px-4 py-4 text-sm text-[#178046]">
+        <div className="rounded-2xl border border-success-border bg-success-soft px-4 py-4 text-sm text-success">
           {success}
         </div>
       ) : null}
@@ -539,7 +539,7 @@ export function ProductForm({
                 required
               />
               {hasActiveWarning ? (
-                <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+                <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                   <p className="flex items-start gap-2 font-semibold">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                     A similar product already exists. Please check before adding.
@@ -548,7 +548,7 @@ export function ProductForm({
                     {duplicateMatches.slice(0, 3).map((match) => (
                       <li key={match.id} className="flex items-center gap-2 text-xs">
                         <span className="min-w-0 flex-1 truncate">{match.title}</span>
-                        <span className="shrink-0 text-[#97979d]">
+                        <span className="shrink-0 text-ink-faint">
                           {[match.brand, match.volume].filter(Boolean).join(" · ")}
                         </span>
                         <Link
@@ -560,7 +560,7 @@ export function ProductForm({
                       </li>
                     ))}
                     {duplicateMatches.length > 3 ? (
-                      <li className="text-xs text-[#97979d]">
+                      <li className="text-xs text-ink-faint">
                         +{duplicateMatches.length - 3} more
                       </li>
                     ) : null}
@@ -588,7 +588,7 @@ export function ProductForm({
                 maxLength={SHORT_NAME_MAX_CHARS}
                 placeholder="e.g. 10000mAh Power Bank"
               />
-              <p className="text-xs leading-5 text-[#55555b]">
+              <p className="text-xs leading-5 text-ink-soft">
                 Optional. If left blank, the full Product Title will be used. Used for
                 cards, grids, and search results. Spaces count towards the 60-character
                 limit.
@@ -649,7 +649,7 @@ export function ProductForm({
             <div className="space-y-2">
               <label className="text-sm font-medium">
                 Sale Price
-                <span className="ml-2 text-xs font-normal text-[#97979d]">Optional</span>
+                <span className="ml-2 text-xs font-normal text-ink-faint">Optional</span>
               </label>
               <Input
                 type="number"
@@ -740,7 +740,7 @@ export function ProductForm({
               {(values.highlights ?? []).length > 0 ? (
                 <div className="space-y-3">
                   {values.highlights.map((highlight, index) => (
-                    <div key={index} className="rounded-xl border border-border bg-background p-3">
+                    <div key={index} className="rounded-xl border border-line bg-surface-soft p-3">
                       <div className="mb-2 flex items-center justify-between gap-2">
                         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                           Highlight {index + 1}
@@ -774,7 +774,7 @@ export function ProductForm({
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 shrink-0 px-0 text-[#b90f15] sm:h-8"
+                            className="h-8 w-8 shrink-0 px-0 text-accent-dark sm:h-8"
                             onClick={() =>
                               onChange(
                                 "highlights",
@@ -831,13 +831,13 @@ export function ProductForm({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border bg-background px-3 py-3 text-sm text-muted-foreground">
+                <div className="rounded-xl border border-dashed border-line bg-surface-soft px-3 py-3 text-sm text-muted-foreground">
                   No quick highlights added yet.
                 </div>
               )}
 
               {highlightUploads > 0 ? (
-                <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+                <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                   Highlight image uploads are still in progress.
                 </div>
               ) : null}
@@ -882,7 +882,7 @@ export function ProductForm({
                   {values.keyIngredients.map((ingredient, index) => (
                     <div
                       key={`${index}-${ingredient.name || "feature"}`}
-                      className="flex items-center gap-1.5 rounded-xl border border-border bg-background px-2 py-1.5"
+                      className="flex items-center gap-1.5 rounded-xl border border-line bg-surface-soft px-2 py-1.5"
                     >
                       {/* Order controls first, so the row reads left-to-right: move, type, remove. */}
                       <div className="flex shrink-0 items-center">
@@ -940,7 +940,7 @@ export function ProductForm({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-border bg-background px-3 py-3 text-sm text-muted-foreground">
+                <div className="rounded-xl border border-dashed border-line bg-surface-soft px-3 py-3 text-sm text-muted-foreground">
                   No key features added yet. At least one is required.
                 </div>
               )}
@@ -953,7 +953,7 @@ export function ProductForm({
             <div className="space-y-2 md:col-span-2">
               <label className="text-sm font-medium">Availability</label>
               <div className="flex flex-wrap gap-3">
-                <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+                <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
                   <input
                     type="radio"
                     checked={values.availabilityMode === "in_stock"}
@@ -961,7 +961,7 @@ export function ProductForm({
                   />
                   In Stock
                 </label>
-                <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+                <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
                   <input
                     type="radio"
                     checked={values.availabilityMode === "pre_order"}
@@ -1088,12 +1088,12 @@ export function ProductForm({
               choose the hover image. It is no longer entered as a URL.
             </p>
             {isMediaProcessing ? (
-              <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+              <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                 Image uploads are still in progress. You can keep editing the rest of the form.
               </div>
             ) : null}
             {hasMediaErrors ? (
-              <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+              <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                 Resolve the failed image uploads before saving the product.
               </div>
             ) : null}
@@ -1110,7 +1110,7 @@ export function ProductForm({
 
         <Section title="Product Flags">
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+            <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
               <input
                 type="checkbox"
                 checked={values.isBestSeller}
@@ -1118,7 +1118,7 @@ export function ProductForm({
               />
               Best seller
             </label>
-            <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+            <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
               <input
                 type="checkbox"
                 checked={values.isNewArrival}
@@ -1126,7 +1126,7 @@ export function ProductForm({
               />
               New arrival
             </label>
-            <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+            <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
               <input
                 type="checkbox"
                 checked={values.isPopularPick}

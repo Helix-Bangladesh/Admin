@@ -4,6 +4,7 @@
 
 import { Menu } from "lucide-react";
 import type { AuthUser } from "@/lib/types/auth";
+import { GlassThemeToggle } from "@/components/liquid-glass";
 import { Button } from "./ui/button";
 
 type AdminHeaderProps = {
@@ -32,12 +33,12 @@ export function AdminHeader({
 
   return (
     <header className="sticky top-0 z-30 px-4 pt-3 sm:px-6 lg:px-8">
-      <div className="admin-glass flex h-14 items-center justify-between gap-3 rounded-[16px] px-3 sm:px-4">
+      <div className="admin-glass flex h-16 items-center justify-between gap-3 rounded-[24px] px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <Button
             variant="ghost"
             size="sm"
-            className="h-10 w-10 shrink-0 rounded-xl p-0 text-[#55555b] hover:bg-ink/[0.06] hover:text-[#0b0b0c] lg:hidden"
+            className="h-10 w-10 shrink-0 rounded-full p-0 text-ink-soft hover:bg-ink/[0.06] hover:text-ink lg:hidden"
             onClick={onMenuClick}
             type="button"
             aria-label="Open navigation"
@@ -46,16 +47,21 @@ export function AdminHeader({
             <Menu className="h-[18px] w-[18px]" />
           </Button>
 
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-[#79797f]">
-              Admin / {sectionLabel}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="hidden h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_0_4px_var(--accent-soft)] sm:block"
+            />
+            <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
+              Admin <span className="text-ink-faint">/</span> {sectionLabel}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-2.5 py-1.5 shadow-sm backdrop-blur">
-            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#fce5e6] text-[#b90f15]">
+        <div className="flex shrink-0 items-center gap-2">
+          <GlassThemeToggle />
+          <div className="admin-glass-thin flex items-center gap-2 rounded-full p-1.5 sm:pr-3">
+            <div className="admin-glass admin-glass-tinted flex h-8 w-8 items-center justify-center overflow-hidden rounded-full text-accent-dark">
               {user?.avatar ? (
                 // Using a plain img keeps remote avatar support simple in this admin shell.
                 <img src={user.avatar} alt={displayName} className="h-full w-full object-cover" />
@@ -64,8 +70,8 @@ export function AdminHeader({
               )}
             </div>
             <div className="hidden min-w-0 sm:block">
-              <p className="truncate text-sm font-semibold text-[#0b0b0c]">{displayName}</p>
-              <p className="truncate text-[11px] text-[#79797f]">Administrator</p>
+              <p className="truncate text-sm font-semibold text-ink">{displayName}</p>
+              <p className="truncate text-[11px] text-ink-muted">Administrator</p>
             </div>
           </div>
         </div>

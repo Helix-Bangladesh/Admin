@@ -67,7 +67,7 @@ export function DuplicateProductsDialog({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/20 px-4 py-6 sm:items-center"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto admin-modal-backdrop px-4 py-6 sm:items-center"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onCancelReviewRef.current();
@@ -79,7 +79,7 @@ export function DuplicateProductsDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="w-full max-h-[calc(100dvh-3rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-[0_18px_50px_rgba(31,27,23,0.12)]"
+        className="w-full max-h-[calc(100dvh-3rem)] max-w-lg overflow-y-auto admin-glass-strong admin-modal-panel rounded-[28px] p-5"
       >
         <h3 id={titleId} className="text-lg font-semibold">
           A similar product already exists
@@ -93,9 +93,9 @@ export function DuplicateProductsDialog({
           {matches.map((match) => (
             <li
               key={match.id}
-              className="flex items-center gap-3 rounded-xl border border-border bg-background px-3 py-2"
+              className="flex items-center gap-3 rounded-xl border border-line bg-surface-soft px-3 py-2"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface-soft">
                 {match.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -120,7 +120,7 @@ export function DuplicateProductsDialog({
               </span>
               <Link
                 href={`/products/${match.id}`}
-                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#b76e00] underline-offset-2 hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-warning underline-offset-2 hover:underline"
               >
                 Review
                 <ExternalLink className="h-3 w-3" />

@@ -18,7 +18,7 @@ export default function EditBlogPage() {
           <Skeleton className="h-96 w-full rounded-xl" />
         </div>
       ) : isError || !post ? (
-        <div className="rounded-xl border border-border bg-surface py-16 text-center text-sm text-muted-foreground">
+        <div className="admin-glass rounded-[26px] py-16 text-center text-sm text-muted-foreground">
           Could not load this article. It may have been deleted.
         </div>
       ) : (

@@ -31,7 +31,7 @@ type ComboFormProps = {
 };
 
 const textareaClass =
-  "min-h-[110px] w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25";
+  "admin-field min-h-[110px] w-full px-3.5 py-2 text-sm";
 
 function Section({
   title,
@@ -43,7 +43,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(31,27,23,0.04)]">
+    <section className="admin-glass rounded-[26px] p-5">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           {title}
@@ -60,7 +60,7 @@ function FieldError({ message }: { message?: string }) {
     return null;
   }
 
-  return <p className="text-xs text-red-600">{message}</p>;
+  return <p className="text-xs text-danger">{message}</p>;
 }
 
 function formatCountLabel(items: string): string {
@@ -93,13 +93,13 @@ export function ComboForm({
   return (
     <form className="space-y-5" onSubmit={onSubmit}>
       {error ? (
-        <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-4 text-sm text-[#b76e00]">
+        <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-4 text-sm text-warning">
           {error}
         </div>
       ) : null}
 
       {success ? (
-        <div className="rounded-2xl border border-[#cde9d9] bg-[#e6f4ec] px-4 py-4 text-sm text-[#178046]">
+        <div className="rounded-2xl border border-success-border bg-success-soft px-4 py-4 text-sm text-success">
           {success}
         </div>
       ) : null}
@@ -316,7 +316,7 @@ export function ComboForm({
               <div className="space-y-3">
                 <label className="text-sm font-medium">Merchandising flags</label>
                 <div className="grid gap-2">
-                  <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+                  <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
                     <input
                       type="checkbox"
                       checked={values.isBestSeller}
@@ -324,7 +324,7 @@ export function ComboForm({
                     />
                     Best seller
                   </label>
-                  <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-3 text-sm">
+                  <label className="flex items-center gap-2 rounded-xl border border-line bg-surface-soft px-3 py-3 text-sm">
                     <input
                       type="checkbox"
                       checked={values.isNewArrival}
@@ -367,12 +367,12 @@ export function ComboForm({
               </div>
 
               {isMediaProcessing ? (
-                <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+                <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                   Image uploads are still in progress. You can keep editing the rest of the form.
                 </div>
               ) : null}
               {hasMediaErrors ? (
-                <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+                <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                   Resolve the failed image uploads before saving the combo.
                 </div>
               ) : null}
@@ -414,13 +414,13 @@ export function ComboForm({
             </dl>
           </Section>
 
-          <div className="rounded-2xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-line bg-surface-soft px-4 py-3 text-sm text-muted-foreground">
             <p>
               Save is disabled while media is processing or if any upload failed.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border bg-background px-4 py-4 text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-line bg-surface-soft px-4 py-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <span className="inline-flex h-2 w-2 rounded-full bg-foreground/40" />
               The customer combo card reads title, badge, savings, included items, stock, size, and media order.

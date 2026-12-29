@@ -54,12 +54,12 @@ function ArticleImageView({ node, updateAttributes, selected, deleteNode }: Imag
     <NodeViewWrapper
       className={cn(
         "my-5",
-        selected && "rounded-xl ring-2 ring-[#eadfc8]/70",
+        selected && "rounded-xl ring-2 ring-warning-border/70",
       )}
     >
       <div
         contentEditable={false}
-        className="space-y-2 rounded-xl border border-border bg-background p-3"
+        className="admin-glass-thin space-y-2 rounded-[18px] p-3"
       >
         {src ? (
           <img
@@ -68,7 +68,7 @@ function ArticleImageView({ node, updateAttributes, selected, deleteNode }: Imag
             className="mx-auto max-h-[420px] w-auto max-w-full rounded-lg object-contain"
           />
         ) : (
-          <div className="flex h-24 items-center justify-center rounded-lg bg-[#0b0b0c]/[0.04] text-sm text-muted-foreground">
+          <div className="flex h-24 items-center justify-center rounded-lg bg-ink/[0.04] text-sm text-muted-foreground">
             No image
           </div>
         )}
@@ -79,14 +79,14 @@ function ArticleImageView({ node, updateAttributes, selected, deleteNode }: Imag
             defaultValue={text(attrs.alt)}
             placeholder="Alt text (for screen readers)"
             onBlur={(event) => updateAttributes({ alt: event.target.value })}
-            className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25"
+            className="admin-field h-10 w-full px-3 text-sm"
           />
           <input
             type="text"
             defaultValue={text(attrs.caption)}
             placeholder="Caption"
             onBlur={(event) => updateAttributes({ caption: event.target.value })}
-            className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25"
+            className="admin-field h-10 w-full px-3 text-sm"
           />
         </div>
 
@@ -94,7 +94,7 @@ function ArticleImageView({ node, updateAttributes, selected, deleteNode }: Imag
           <button
             type="button"
             onClick={deleteNode}
-            className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent-pale hover:text-danger"
           >
             Remove image
           </button>
@@ -232,13 +232,13 @@ export function RichTextEditor({ initialContent, onChange }: RichTextEditorProps
     // `overflow-clip` (not `overflow-hidden`) preserves the rounded corners while
     // still allowing `position: sticky` to work: `overflow: hidden` would turn this
     // box into the scroll container, so the toolbar would scroll away with it.
-    <div className="overflow-clip rounded-xl border border-border bg-background">
+    <div className="overflow-clip rounded-xl border border-line bg-surface-soft">
       {/* Toolbar
           Sticky relative to the admin layout's scrolling pane
           (`(admin)/layout.tsx` → `overflow-y-auto`). The admin header is a
           `sticky top-0 h-16 z-30` bar in that same pane, so `top-16` keeps the
           toolbar directly below it and `z-20` keeps it under the header. */}
-      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-1 border-b border-border bg-card px-2 py-2 shadow-sm">
+      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-1 border-b border-line bg-surface-soft px-2 py-2 shadow-sm backdrop-blur-xl">
         <ToolbarButton
           label="Paragraph"
           active={editor.isActive("paragraph")}
@@ -405,12 +405,12 @@ export function RichTextEditor({ initialContent, onChange }: RichTextEditorProps
                 setLink();
               }
             }}
-            className="h-9 flex-1 rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25"
+            className="admin-field h-10 flex-1 px-3 text-sm"
           />
           <button
             type="button"
             onClick={setLink}
-            className="cursor-pointer rounded-md bg-[#0b0b0c] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#0b0b0c]/85"
+            className="admin-btn admin-btn--primary cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium"
           >
             Apply
           </button>
@@ -418,7 +418,7 @@ export function RichTextEditor({ initialContent, onChange }: RichTextEditorProps
       ) : null}
 
       {uploadError ? (
-        <div className="border-b border-[#eadfc8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#b76e00]">
+        <div className="border-b border-warning-border bg-surface-soft px-3 py-2 text-sm text-warning">
           {uploadError}
         </div>
       ) : null}
@@ -465,8 +465,8 @@ function ToolbarButton({
         className={cn(
           "flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors sm:h-8 sm:w-8",
           active
-            ? "bg-[#fff3df] text-[#0b0b0c]"
-            : "hover:bg-[#0b0b0c]/[0.05] hover:text-[#0b0b0c]",
+            ? "bg-warning-soft text-ink"
+            : "hover:bg-ink/[0.05] hover:text-ink",
           disabled && "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-muted-foreground",
         )}
       >
@@ -474,7 +474,7 @@ function ToolbarButton({
       </button>
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-1/2 top-full z-30 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#0b0b0c] px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-full z-30 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {label}
       </span>

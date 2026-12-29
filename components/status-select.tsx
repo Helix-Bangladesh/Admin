@@ -171,21 +171,21 @@ export function StatusSelect({
         aria-controls={open ? listId : undefined}
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openList())}
-        className="flex h-10 w-full items-center justify-between gap-2 rounded-md border border-[#e8e8e5] bg-white px-3 py-2 text-left text-sm shadow-sm outline-none transition-colors focus:border-[#e5161d] focus:ring-2 focus:ring-[#e5161d]/20 disabled:cursor-not-allowed disabled:bg-[#f4f4f2] disabled:opacity-70"
+        className="admin-field flex h-11 w-full items-center justify-between gap-2 px-3.5 py-2 text-left text-sm sm:h-10"
       >
         <span className="flex min-w-0 items-center gap-2">
           {selectedTone ? (
             <span className={cn("h-2 w-2 shrink-0 rounded-full", selectedTone.dot)} aria-hidden="true" />
           ) : null}
           <span
-            className={cn("truncate font-medium", selectedTone ? selectedTone.text : "text-[#55555b]")}
+            className={cn("truncate font-medium", selectedTone ? selectedTone.text : "text-ink-soft")}
           >
             {selected?.label ?? placeholder}
           </span>
         </span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 shrink-0 text-[#97979d] transition-transform",
+            "h-4 w-4 shrink-0 text-ink-faint transition-transform",
             open && "rotate-180",
           )}
           aria-hidden="true"
@@ -197,7 +197,7 @@ export function StatusSelect({
           id={listId}
           role="listbox"
           aria-labelledby={triggerId}
-          className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-[#e8e8e5] bg-white p-1 shadow-[0_10px_30px_rgba(40,30,25,0.12)]"
+          className="admin-glass-strong admin-modal-panel absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-[18px] p-1"
         >
           {options.map((option, index) => {
             const tone = resolveTone(option);
@@ -217,7 +217,7 @@ export function StatusSelect({
                     // The per-option colour the caller asked for. `ring-current` on the
                     // highlighted row takes its colour from the label, so an extra class
                     // per tone is not needed to show which row is under the cursor.
-                    tone ? tone.chip : "text-[#0b0b0c]",
+                    tone ? tone.chip : "text-ink",
                     isActive && "ring-1 ring-inset ring-current",
                   )}
                 >

@@ -74,11 +74,11 @@ function ProductPrice({ product }: { product: Product }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-1.5">
       {hasDiscount && (
-        <span className="text-xs font-normal text-[#97979d] line-through">
+        <span className="text-xs font-normal text-ink-faint line-through">
           {formatPrice(compareAt)}
         </span>
       )}
-      <span className="font-semibold text-[#0b0b0c]">{formatPrice(current)}</span>
+      <span className="font-semibold text-ink">{formatPrice(current)}</span>
     </div>
   );
 }
@@ -89,12 +89,12 @@ function getStockStatus(product: Product, defaultLowStockThreshold: number) {
 
 function ProductThumb({ product, title }: { product: Product; title: string }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e8e8e5] bg-[#f4f4f2]">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-warm">
       {product.images?.[0] ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={product.images[0]} alt={title} className="h-full w-full object-cover" loading="lazy" />
       ) : (
-        <span className="px-1 text-center text-[10px] text-[#55555b]">No image</span>
+        <span className="px-1 text-center text-[10px] text-ink-soft">No image</span>
       )}
     </div>
   );
@@ -107,19 +107,19 @@ function ProductTableSkeleton() {
         <TableRow key={index}>
           <TableCell>
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 animate-pulse rounded-xl bg-[#ebebe8]" />
+              <div className="h-12 w-12 admin-skeleton rounded-xl" />
               <div className="space-y-2">
-                <div className="h-4 w-40 animate-pulse rounded bg-[#ebebe8]" />
-                <div className="h-3 w-24 animate-pulse rounded bg-[#ebebe8]" />
+                <div className="h-4 w-40 admin-skeleton rounded" />
+                <div className="h-3 w-24 admin-skeleton rounded" />
               </div>
             </div>
           </TableCell>
-          <TableCell><div className="h-4 w-24 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-24 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-16 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-6 w-24 animate-pulse rounded-full bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-24 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-8 w-28 animate-pulse rounded-md bg-[#ebebe8]" /></TableCell>
+          <TableCell><div className="h-4 w-24 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-24 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-16 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-6 w-24 admin-skeleton rounded-full" /></TableCell>
+          <TableCell><div className="h-4 w-24 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-8 w-28 admin-skeleton rounded-md" /></TableCell>
         </TableRow>
       ))}
     </TableBody>
@@ -214,7 +214,7 @@ export default function ProductsPage() {
       <AdminFilterBar>
         <AdminField label="Search" className="xl:col-span-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555b]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
             <Input
               value={searchInput}
               onChange={(event) => {
@@ -282,7 +282,7 @@ export default function ProductsPage() {
             </AdminTableShell>
           ) : hasProducts ? (
             <>
-              {isFetching ? <div className="text-xs text-[#55555b]">Updating results...</div> : null}
+              {isFetching ? <div className="text-xs text-ink-soft">Updating results...</div> : null}
               <AdminTableShell className="hidden md:block">
                 <Table>
                   <TableHeader>
@@ -307,16 +307,16 @@ export default function ProductsPage() {
                             <div className="flex min-w-[220px] items-center gap-3">
                               <ProductThumb product={product} title={title} />
                               <div className="min-w-0">
-                                <div className="truncate font-semibold text-[#0b0b0c]">{title}</div>
-                                <div className="mt-1 truncate text-xs text-[#55555b]">{product.brand}</div>
+                                <div className="truncate font-semibold text-ink">{title}</div>
+                                <div className="mt-1 truncate text-xs text-ink-soft">{product.brand}</div>
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className="text-[#55555b]">{product.category}</TableCell>
-                          <TableCell className="font-semibold text-[#0b0b0c]"><ProductPrice product={product} /></TableCell>
-                          <TableCell className="font-semibold text-[#0b0b0c]">{product.stock}</TableCell>
+                          <TableCell className="text-ink-soft">{product.category}</TableCell>
+                          <TableCell className="font-semibold text-ink"><ProductPrice product={product} /></TableCell>
+                          <TableCell className="font-semibold text-ink">{product.stock}</TableCell>
                           <TableCell><StatusBadge label={stockStatus} /></TableCell>
-                          <TableCell className="text-[#55555b]">{formatDate(product.updatedAt ?? product.createdAt)}</TableCell>
+                          <TableCell className="text-ink-soft">{formatDate(product.updatedAt ?? product.createdAt)}</TableCell>
                           <TableCell>
                             <div className="flex items-center justify-end gap-2">
                               <Button variant="outline" size="sm" asChild>
@@ -348,18 +348,18 @@ export default function ProductsPage() {
                       <div className="flex items-start gap-3">
                         <ProductThumb product={product} title={title} />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-sm font-semibold text-[#0b0b0c]">{title}</div>
-                          <div className="mt-1 truncate text-xs text-[#55555b]">
+                          <div className="truncate text-sm font-semibold text-ink">{title}</div>
+                          <div className="mt-1 truncate text-xs text-ink-soft">
                             {product.brand} / {product.category}
                           </div>
                           <div className="mt-2 flex flex-wrap items-center gap-2">
                             <StatusBadge label={stockStatus} />
-                            <span className="text-xs font-semibold text-[#0b0b0c]">{product.stock} stock</span>
+                            <span className="text-xs font-semibold text-ink">{product.stock} stock</span>
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <div className="text-sm font-semibold text-[#0b0b0c]"><ProductPrice product={product} /></div>
+                        <div className="text-sm font-semibold text-ink"><ProductPrice product={product} /></div>
                         <div className="flex items-center gap-2">
                           <Button variant="outline" size="sm" asChild>
                             <Link href={`/products/${product.id}`}>

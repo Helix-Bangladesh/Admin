@@ -23,7 +23,7 @@ export function RatingStars({
                     key={star}
                     className={cn(
                         dimension,
-                        star <= rounded ? "fill-[#f2a93b] text-[#f2a93b]" : "text-[#e8e8e5]",
+                        star <= rounded ? "fill-star text-star" : "text-line",
                     )}
                 />
             ))}

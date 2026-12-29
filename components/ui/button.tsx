@@ -12,16 +12,11 @@ export interface ButtonProps
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  default:
-    "bg-primary text-white shadow-[0_6px_18px_-8px_rgba(229,22,29,0.5)] hover:bg-[#b90f15] focus-visible:ring-primary",
-  secondary:
-    "border border-border bg-white text-ink hover:border-ink/20 hover:bg-surface-warm focus-visible:ring-primary",
-  ghost:
-    "bg-transparent text-ink hover:bg-accent-pale hover:text-accent-dark focus-visible:ring-primary",
-  outline:
-    "border border-border bg-white text-ink hover:border-ink/20 hover:bg-surface-warm focus-visible:ring-primary",
-  destructive:
-    "bg-[#970d12] text-white shadow-sm hover:bg-[#7c0d11] focus-visible:ring-[#970d12]",
+  default: "admin-btn--primary",
+  secondary: "admin-btn--secondary",
+  ghost: "admin-btn--ghost",
+  outline: "admin-btn--outline",
+  destructive: "admin-btn--destructive",
 };
 
 const sizeClasses = {
@@ -36,7 +31,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-[12px] border border-transparent text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+          "admin-btn inline-flex items-center justify-center gap-2 text-sm focus-visible:outline-none disabled:pointer-events-none",
           variantClasses[variant],
           sizeClasses[size],
           className,

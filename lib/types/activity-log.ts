@@ -159,18 +159,18 @@ export function getActivityActionClass(action: ActivityAction): string {
         case "CREATE":
         case "REGISTER":
         case "LOGIN":
-            return "bg-[#e6f4ec] text-[#178046]";
+            return "bg-success-soft text-success";
         case "DELETE":
         case "CANCEL":
-            return "bg-[#fef3f3] text-[#b90f15]";
+            return "bg-accent-pale text-accent-dark";
         case "PRICE_CHANGE":
-            return "bg-[#fff3df] text-[#b76e00]";
+            return "bg-warning-soft text-warning";
         case "STOCK_CHANGE":
-            return "bg-[#fef3f3] text-[#b90f15]";
+            return "bg-accent-pale text-accent-dark";
         case "STATUS_CHANGE":
-            return "bg-[#f1eefb] text-[#3f3f44]";
+            return "bg-purple-soft text-ink-soft";
         default:
-            return "bg-[#edf4fc] text-[#2f6bff]";
+            return "bg-info-soft text-info";
     }
 }
 

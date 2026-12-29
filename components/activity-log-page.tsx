@@ -125,7 +125,7 @@ export function ActivityLogPage({ audience }: { audience: ActivityActorType }) {
             <AdminFilterBar className="xl:[&>div]:grid-cols-4">
                 <AdminField label="Search">
                     <div className="relative">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555b]" />
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
                         <Input
                             value={searchInput}
                             onChange={(event) => setSearchInput(event.target.value)}
@@ -219,7 +219,7 @@ export function ActivityLogPage({ audience }: { audience: ActivityActorType }) {
             <Card>
                 <CardContent className="space-y-4">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex items-center gap-2 text-sm text-[#55555b]">
+                        <div className="flex items-center gap-2 text-sm text-ink-soft">
                             <ScrollText className="h-4 w-4" />
                             {isLoading ? "Loading activity..." : `${data?.total ?? 0} recorded actions`}
                             {isFetching && !isLoading ? " · refreshing" : ""}
@@ -242,7 +242,7 @@ export function ActivityLogPage({ audience }: { audience: ActivityActorType }) {
                     ) : isLoading ? (
                         <div className="space-y-3">
                             {Array.from({ length: 6 }).map((_, index) => (
-                                <div key={index} className="h-14 animate-pulse rounded-xl bg-[#ebebe8]" />
+                                <div key={index} className="h-14 admin-skeleton rounded-xl" />
                             ))}
                         </div>
                     ) : entries.length === 0 ? (
@@ -283,7 +283,7 @@ export function ActivityLogPage({ audience }: { audience: ActivityActorType }) {
                 />
             ) : null}
 
-            <p className="text-xs text-[#55555b]">
+            <p className="text-xs text-ink-soft">
                 Logs are read-only audit records. Each feed only ever contains its own actor type, and the recorded actor
                 always comes from the authenticated session — never from the request body.
             </p>

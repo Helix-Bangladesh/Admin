@@ -68,7 +68,7 @@ function SlideThumb({
     return (
       <div
         className={cn(
-          "flex items-center justify-center rounded-lg border border-[#e8e8e5] bg-[#efefec] text-[#c9c9c4]",
+          "flex items-center justify-center rounded-lg border border-line bg-surface-muted text-ink-ghost-2",
           className,
         )}
       >
@@ -82,7 +82,7 @@ function SlideThumb({
     <img
       src={imageUrl}
       alt={altText?.trim() || "Hero slide preview"}
-      className={cn("rounded-lg border border-[#e8e8e5] bg-[#efefec] object-cover", className)}
+      className={cn("rounded-lg border border-line bg-surface-muted object-cover", className)}
       loading="lazy"
       onError={() => setFailed(true)}
     />
@@ -131,7 +131,7 @@ export default function HeroSlidesPage() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Loading hero slides...
           </CardContent>
@@ -226,10 +226,10 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
       <CardContent className="space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-[#55555b]">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-soft">
               {slide ? "Edit slide" : "New slide"}
             </h2>
-            <p className="mt-1 text-sm text-[#55555b]">
+            <p className="mt-1 text-sm text-ink-soft">
               Upload the finished poster, then choose the page a click should open. No text is
               added by the site.
             </p>
@@ -241,7 +241,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#0b0b0c]">Banner Image</label>
+            <label className="text-sm font-medium text-ink">Banner Image</label>
             <ImageUploadField
               value={imageUrl}
               onChange={setImageUrl}
@@ -263,7 +263,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
                 placeholder="/shop?category=cables"
                 required
               />
-              <p className="text-xs text-[#79797f]">Where a click on the poster goes.</p>
+              <p className="text-xs text-ink-muted">Where a click on the poster goes.</p>
             </AdminField>
 
             <AdminField label="Alt Text">
@@ -273,7 +273,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
                 placeholder="Helix Cables banner"
                 maxLength={200}
               />
-              <p className="text-xs text-[#79797f]">Optional. Read by screen readers and search engines.</p>
+              <p className="text-xs text-ink-muted">Optional. Read by screen readers and search engines.</p>
             </AdminField>
 
             <AdminField label="Order">
@@ -285,17 +285,17 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
                 onChange={(event) => setOrder(event.target.value)}
                 placeholder="Auto (end of list)"
               />
-              <p className="text-xs text-[#79797f]">Lower numbers show first.</p>
+              <p className="text-xs text-ink-muted">Lower numbers show first.</p>
             </AdminField>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-[#0b0b0c]">Is Active</label>
-              <label className="flex h-10 cursor-pointer items-center gap-3 rounded-md border border-[#e8e8e5] bg-white px-3 text-sm text-[#0b0b0c]">
+              <label className="text-sm font-medium text-ink">Is Active</label>
+              <label className="admin-glass-thin flex h-10 cursor-pointer items-center gap-3 rounded-[14px] px-3 text-sm text-ink">
                 <input
                   type="checkbox"
                   checked={isActive}
                   onChange={(event) => setIsActive(event.target.checked)}
-                  className="h-4 w-4 accent-[#e5161d]"
+                  className="h-4 w-4 accent-primary"
                 />
                 Show this slide on the homepage
               </label>
@@ -369,8 +369,8 @@ function HeroSlideList({
   if (slides.length === 0) {
     return (
       <Card>
-        <CardContent className="space-y-2 text-sm text-[#55555b]">
-          <p className="font-medium text-[#0b0b0c]">No hero slides yet</p>
+        <CardContent className="space-y-2 text-sm text-ink-soft">
+          <p className="font-medium text-ink">No hero slides yet</p>
           <p>The homepage falls back to its static banner until the first slide is added.</p>
         </CardContent>
       </Card>
@@ -391,24 +391,24 @@ function HeroSlideList({
 
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#efefec] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#55555b]">
+                  <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
                     #{index + 1}
                   </span>
                   <span
                     className={cn(
                       "rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em]",
                       slide.isActive
-                        ? "bg-[#e6f4ec] text-[#178046]"
-                        : "bg-[#efefec] text-[#79797f]",
+                        ? "bg-success-soft text-success"
+                        : "bg-surface-muted text-ink-muted",
                     )}
                   >
                     {slide.isActive ? "Active" : "Hidden"}
                   </span>
                 </div>
-                <p className="truncate text-sm font-medium text-[#0b0b0c]" title={slide.imageUrl}>
+                <p className="truncate text-sm font-medium text-ink" title={slide.imageUrl}>
                   {slide.altText || slide.imageUrl}
                 </p>
-                <p className="truncate text-xs text-[#55555b]" title={slide.targetUrl}>
+                <p className="truncate text-xs text-ink-soft" title={slide.targetUrl}>
                   → {slide.targetUrl}
                 </p>
               </div>
@@ -448,7 +448,7 @@ function HeroSlideList({
                   disabled={updateSlide.isPending}
                   className={cn(
                     "relative mx-1 h-6 w-11 shrink-0 rounded-full transition-colors",
-                    slide.isActive ? "bg-[#178046]" : "bg-[#e8e8e5]",
+                    slide.isActive ? "bg-success" : "bg-line",
                   )}
                 >
                   <span
@@ -467,7 +467,7 @@ function HeroSlideList({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="px-2 text-[#b90f15] hover:bg-[#fef3f3] hover:text-[#b90f15]"
+                  className="px-2 text-accent-dark hover:bg-accent-pale hover:text-accent-dark"
                   onClick={() => setPendingDelete(slide)}
                   aria-label={`Delete slide ${index + 1}`}
                   title="Delete"

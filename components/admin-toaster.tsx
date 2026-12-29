@@ -10,9 +10,9 @@ const ICONS = {
 } as const;
 
 const COLORS = {
-  success: "text-emerald-500",
-  info: "text-sky-500",
-  error: "text-red-500",
+  success: "text-success",
+  info: "text-info",
+  error: "text-danger",
 } as const;
 
 export function AdminToaster() {
@@ -25,7 +25,7 @@ export function AdminToaster() {
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300"
+            className="admin-glass-strong admin-modal-panel pointer-events-auto flex w-full items-center gap-3 rounded-[20px] px-4 py-3"
           >
             <Icon className={`h-5 w-5 flex-shrink-0 ${COLORS[toast.type]}`} />
             <p className="flex-1 text-sm font-medium text-foreground">{toast.message}</p>

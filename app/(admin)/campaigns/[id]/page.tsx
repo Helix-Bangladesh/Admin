@@ -13,7 +13,7 @@ export default function EditCampaignPage() {
   return (
     <AdminPage>
       <PageHeader title="Edit Campaign" description="Update campaign settings without changing storefront code." />
-      {isLoading ? <div className="text-sm text-[#55555b]">Loading campaign...</div> : null}
+      {isLoading ? <div className="text-sm text-ink-soft">Loading campaign...</div> : null}
       {isError ? <AdminAlert tone="danger">{error.message}</AdminAlert> : null}
       {data ? <CampaignForm campaign={data} /> : null}
     </AdminPage>

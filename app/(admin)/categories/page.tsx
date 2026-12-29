@@ -152,7 +152,7 @@ export default function CategoriesPage() {
                 <h2 className="text-base font-semibold text-ink">
                   {form.id ? "Edit category" : "Add category"}
                 </h2>
-                <p className="mt-1 text-xs text-[#79797f]">
+                <p className="mt-1 text-xs text-ink-muted">
                   {form.id
                     ? "Rename, reorder or change the artwork. The slug stays fixed so existing products keep matching."
                     : "The URL slug is generated from the name. A new category appears on the storefront once it is live."}
@@ -211,7 +211,7 @@ export default function CategoriesPage() {
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
-                  className="h-4 w-4 accent-[#e5161d]"
+                  className="h-4 w-4 accent-primary"
                 />
                 Show on the storefront
               </label>
@@ -238,7 +238,7 @@ export default function CategoriesPage() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Loading categories...
           </CardContent>
@@ -255,11 +255,11 @@ export default function CategoriesPage() {
       ) : categories.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-white">
+            <div className="admin-glass admin-glass-tinted flex h-11 w-11 items-center justify-center rounded-[16px] text-accent-dark">
               <HelixMark className="h-5 w-5" />
             </div>
             <p className="text-sm font-semibold text-ink">No categories yet</p>
-            <p className="max-w-md text-sm text-[#55555b]">
+            <p className="max-w-md text-sm text-ink-soft">
               Add the first category to populate the homepage Categories section and shop filters.
             </p>
             <Button type="button" onClick={openCreate}>
@@ -278,7 +278,7 @@ export default function CategoriesPage() {
               <Card key={category.id}>
                 <CardContent className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-border bg-[#f4f4f2]">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-border bg-surface-warm">
                       {category.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -287,24 +287,24 @@ export default function CategoriesPage() {
                           className="h-full w-full object-contain p-1"
                         />
                       ) : (
-                        <LayoutGrid className="h-5 w-5 text-[#97979d]" aria-hidden />
+                        <LayoutGrid className="h-5 w-5 text-ink-faint" aria-hidden />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="truncate text-base font-semibold text-ink">{category.name}</h2>
                         {category.isActive ? (
-                          <span className="rounded-full bg-[#e6f4ec] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#178046]">
+                          <span className="rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-success">
                             Live
                           </span>
                         ) : (
-                          <span className="rounded-full bg-[#efefec] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#79797f]">
+                          <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                             Hidden
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 truncate text-xs text-[#79797f]">/{category.slug}</p>
-                      <p className="mt-2 text-xs text-[#55555b]">
+                      <p className="mt-0.5 truncate text-xs text-ink-muted">/{category.slug}</p>
+                      <p className="mt-2 text-xs text-ink-soft">
                         {count} product{count === 1 ? "" : "s"} · order {category.order}
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export default function CategoriesPage() {
                           : `Delete ${category.name}`
                       }
                       onClick={() => setPendingDelete(category)}
-                      className="text-[#970d12] hover:bg-[#fef3f3] disabled:text-[#97979d]"
+                      className="text-danger hover:bg-accent-pale disabled:text-ink-faint"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden />
                       Delete

@@ -28,10 +28,10 @@ import {
 import type { BlogFormValues, BlogPost } from "@/lib/types/blog";
 
 const inputClass =
-  "flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-none outline-none transition-colors placeholder:text-muted-foreground focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25";
+  "admin-field flex h-11 w-full px-3.5 py-2 text-sm sm:h-10";
 
 const textareaClass =
-  "min-h-[90px] w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-none outline-none transition-colors placeholder:text-muted-foreground focus:border-[#eadfc8] focus:ring-2 focus:ring-[#eadfc8]/25";
+  "admin-field min-h-[90px] w-full px-3.5 py-2 text-sm";
 
 type BlogEditorProps = {
   mode: "create" | "edit";
@@ -164,10 +164,10 @@ export function BlogEditor({ mode, post }: BlogEditorProps) {
     <form onSubmit={onSubmit} className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[22px] font-semibold leading-tight tracking-normal text-[#0b0b0c] sm:text-[28px]">
+          <h1 className="text-[22px] font-semibold leading-tight tracking-normal text-ink sm:text-[28px]">
             {header.title}
           </h1>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-[#55555b]">{header.description}</p>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-ink-soft">{header.description}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="outline" type="button" onClick={() => router.push("/blog")} disabled={isSaving}>
@@ -180,7 +180,7 @@ export function BlogEditor({ mode, post }: BlogEditorProps) {
       </div>
 
       {error ? (
-        <div className="whitespace-pre-line rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="whitespace-pre-line rounded-xl border border-danger-border bg-accent-pale px-4 py-3 text-sm text-danger">
           {error}
         </div>
       ) : null}
@@ -313,7 +313,7 @@ export function BlogEditor({ mode, post }: BlogEditorProps) {
                 {isCoverUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                 {isCoverUploading ? "Uploading…" : "Upload cover"}
               </Button>
-              {coverError ? <p className="text-xs text-red-600">{coverError}</p> : null}
+              {coverError ? <p className="text-xs text-danger">{coverError}</p> : null}
             </div>
           </Field>
         </div>

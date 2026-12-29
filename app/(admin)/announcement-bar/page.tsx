@@ -62,7 +62,7 @@ export default function AnnouncementBarPage() {
 
             {isLoading ? (
                 <Card>
-                    <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+                    <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         Loading the announcement bar...
                     </CardContent>
@@ -235,11 +235,11 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                             </span>
                         </div>
                     ) : (
-                        <div className="flex h-9 items-center justify-center rounded-lg border border-dashed border-[#e8e8e5] text-xs text-[#55555b]">
+                        <div className="flex h-9 items-center justify-center rounded-lg border border-dashed border-line text-xs text-ink-soft">
                             Bar is switched off — nothing shows on the storefront.
                         </div>
                     )}
-                    <p className="text-xs text-[#55555b]">
+                    <p className="text-xs text-ink-soft">
                         {filledMessages.length > 1
                             ? `${filledMessages.length} messages · ${animationLabels[animation].split(" (")[0]} · ${animation === "marquee"
                                 ? `one pass in ${speedSeconds}s`
@@ -269,7 +269,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                     {messages.map((message, index) => (
                         <div
                             key={index}
-                            className="grid gap-3 rounded-xl border border-[#e8e8e5] p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,200px)_auto] md:items-start"
+                            className="grid gap-3 rounded-xl border border-line p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,200px)_auto] md:items-start"
                         >
                             <AdminField label={`Message ${index + 1}`}>
                                 <Input
@@ -326,7 +326,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                                 </option>
                             ))}
                         </AdminSelect>
-                        <p className="text-xs text-[#55555b]">{backgroundHints[background]}</p>
+                        <p className="text-xs text-ink-soft">{backgroundHints[background]}</p>
                     </AdminField>
                     <AdminField label="Background colour">
                         <div className="flex items-center gap-2">
@@ -335,7 +335,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                                 value={backgroundColor}
                                 aria-label="Background colour"
                                 onChange={(event) => setBackgroundColor(event.target.value.toUpperCase())}
-                                className="h-9 w-12 shrink-0 cursor-pointer rounded-md border border-[#e8e8e5] bg-white p-1"
+                                className="admin-field h-9 w-12 shrink-0 cursor-pointer rounded-[12px] p-1"
                             />
                             <Input
                                 value={backgroundColor}
@@ -344,7 +344,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                                 onChange={(event) => setBackgroundColor(event.target.value.toUpperCase())}
                             />
                         </div>
-                        <p className="text-xs text-[#55555b]">
+                        <p className="text-xs text-ink-soft">
                             {background === "gradient"
                                 ? `Flows into ${GRADIENT_ACCENT} and back.`
                                 : "Brand green is #178046."}
@@ -357,7 +357,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                                 value={textColor}
                                 aria-label="Text colour"
                                 onChange={(event) => setTextColor(event.target.value.toUpperCase())}
-                                className="h-9 w-12 shrink-0 cursor-pointer rounded-md border border-[#e8e8e5] bg-white p-1"
+                                className="admin-field h-9 w-12 shrink-0 cursor-pointer rounded-[12px] p-1"
                             />
                             <Input
                                 value={textColor}
@@ -366,7 +366,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                                 onChange={(event) => setTextColor(event.target.value.toUpperCase())}
                             />
                         </div>
-                        <p className="text-xs text-[#55555b]">
+                        <p className="text-xs text-ink-soft">
                             Pick a light colour so the messages stay readable.
                         </p>
                     </AdminField>
@@ -407,7 +407,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                             value={intervalSeconds}
                             onChange={(event) => setIntervalSeconds(event.target.value)}
                         />
-                        <p className="text-xs text-[#55555b]">Used by slide and fade.</p>
+                        <p className="text-xs text-ink-soft">Used by slide and fade.</p>
                     </AdminField>
                     <AdminField label="Scroll Speed (seconds)">
                         <Input
@@ -417,7 +417,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                             value={speedSeconds}
                             onChange={(event) => setSpeedSeconds(event.target.value)}
                         />
-                        <p className="text-xs text-[#55555b]">Time one full scroll pass takes.</p>
+                        <p className="text-xs text-ink-soft">Time one full scroll pass takes.</p>
                     </AdminField>
                 </CardContent>
             </Card>
@@ -427,7 +427,7 @@ function AnnouncementBarForm({ initialSettings }: { initialSettings: Announcemen
                     {updateSettings.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                     Save Announcement Bar
                 </Button>
-                <span className="text-xs text-[#55555b]">
+                <span className="text-xs text-ink-soft">
                     Blank message rows are ignored automatically.
                 </span>
             </div>

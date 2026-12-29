@@ -40,7 +40,7 @@ function productImage(product?: Product) {
 function ProductThumb({ product }: { product?: Product }) {
     const image = productImage(product);
     return (
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e8e8e5] bg-[#f4f4f2] text-xs font-semibold text-[#79797f]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface-warm text-xs font-semibold text-ink-muted">
             {image ? (
                 <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />
             ) : (
@@ -59,7 +59,7 @@ export default function JustDroppedPage() {
                 <>
                     <PageHeader title="Just Dropped" description={PAGE_DESCRIPTION} />
                     <Card>
-                        <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+                        <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
                             <Loader2 className="h-4 w-4 animate-spin" />
                             Loading Just Dropped...
                         </CardContent>
@@ -197,7 +197,7 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                 description={PAGE_DESCRIPTION}
                 action={
                     <div className="flex items-center gap-2">
-                        {dirty ? <span className="hidden text-xs font-medium text-[#b90f15] sm:inline">Unsaved changes</span> : null}
+                        {dirty ? <span className="hidden text-xs font-medium text-accent-dark sm:inline">Unsaved changes</span> : null}
                         {saveButton}
                     </div>
                 }
@@ -214,7 +214,7 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                 ? `${productIds.length} of ${MAX_PRODUCTS} products selected`
                                 : "No products selected yet — the newest products will show automatically"}
                         </p>
-                        <p className="text-xs text-[#55555b]">
+                        <p className="text-xs text-ink-soft">
                             {dirty ? "Unsaved changes" : "Up to date"}
                         </p>
                     </CardContent>
@@ -241,13 +241,13 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                             ) : null}
                         </CardHeader>
                         <CardContent className="space-y-3">
-                            <p className="text-xs text-[#55555b]">
+                            <p className="text-xs text-ink-soft">
                                 These products appear in the Just dropped section on the homepage in this exact order. If you
                                 leave this empty, the storefront automatically shows up to {MAX_PRODUCTS} of the newest products.
                             </p>
 
                             {selectedProducts.length === 0 ? (
-                                <div className="rounded-xl border border-dashed border-[#e8e8e5] px-4 py-8 text-center text-sm text-[#55555b]">
+                                <div className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink-soft">
                                     No products selected yet. Add products from the list beside this panel.
                                 </div>
                             ) : (
@@ -258,9 +258,9 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                         return (
                                             <li
                                                 key={id}
-                                                className="flex items-center gap-3 rounded-xl border border-[#e8e8e5] bg-white p-3"
+                                                className="admin-glass-thin flex items-center gap-3 rounded-[18px] p-3"
                                             >
-                                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fce5e6] text-xs font-semibold text-[#b90f15]">
+                                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-dark">
                                                     {index + 1}
                                                 </span>
                                                 <ProductThumb product={product} />
@@ -269,14 +269,14 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                                         {product ? productName(product) : "Product unavailable"}
                                                     </p>
                                                     {product ? (
-                                                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#55555b]">
-                                                            <span className="font-medium text-[#0b0b0c]">{taka(product.price)}</span>
-                                                            <span className={stock > 0 ? "" : "text-[#b90f15]"}>
+                                                        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-soft">
+                                                            <span className="font-medium text-ink">{taka(product.price)}</span>
+                                                            <span className={stock > 0 ? "" : "text-accent-dark"}>
                                                                 {stock > 0 ? `${stock} in stock` : "Out of stock"}
                                                             </span>
                                                         </p>
                                                     ) : (
-                                                        <p className="mt-0.5 truncate text-xs text-[#55555b]">ID: {id}</p>
+                                                        <p className="mt-0.5 truncate text-xs text-ink-soft">ID: {id}</p>
                                                     )}
                                                 </div>
                                                 <div className="flex shrink-0 items-center gap-1">
@@ -308,7 +308,7 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                                         type="button"
                                                         variant="ghost"
                                                         size="sm"
-                                                        className="px-2 text-[#b90f15] hover:bg-[#fef3f3] hover:text-[#b90f15]"
+                                                        className="px-2 text-accent-dark hover:bg-accent-pale hover:text-accent-dark"
                                                         aria-label={`Remove ${product ? productName(product) : "product"}`}
                                                         title="Remove"
                                                         onClick={() => removeProduct(id)}
@@ -327,13 +327,13 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                     <Card>
                         <CardHeader>
                             <CardTitle>Add products</CardTitle>
-                            <p className="mt-1 text-xs text-[#55555b]">
+                            <p className="mt-1 text-xs text-ink-soft">
                                 Search products and add up to {MAX_PRODUCTS} to Just dropped.
                             </p>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#79797f]" />
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                                 <Input
                                     className="pl-9"
                                     placeholder="Search by product name, brand or category"
@@ -342,14 +342,14 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                 />
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#55555b]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
                                 <span>
                                     Showing {visibleProducts.length} of {products.length} products
                                 </span>
                                 {search ? (
                                     <button
                                         type="button"
-                                        className="font-medium text-[#b90f15] hover:underline"
+                                        className="font-medium text-accent-dark hover:underline"
                                         onClick={() => setSearch("")}
                                     >
                                         Reset search
@@ -357,14 +357,14 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                 ) : null}
                             </div>
 
-                            <ul className="max-h-[560px] divide-y divide-[#e8e8e5] overflow-y-auto rounded-xl border border-[#e8e8e5]">
+                            <ul className="max-h-[560px] divide-y divide-line overflow-y-auto rounded-xl border border-line">
                                 {productsLoading ? (
-                                    <li className="flex items-center gap-2 px-4 py-6 text-sm text-[#55555b]">
+                                    <li className="flex items-center gap-2 px-4 py-6 text-sm text-ink-soft">
                                         <Loader2 className="h-4 w-4 animate-spin" />
                                         Loading products...
                                     </li>
                                 ) : productsError ? (
-                                    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-[#55555b]">
+                                    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-ink-soft">
                                         <span>Unable to load products.</span>
                                         <Button type="button" variant="outline" size="sm" onClick={() => void refetchProducts()}>
                                             <RefreshCw className="h-4 w-4" />
@@ -372,7 +372,7 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                         </Button>
                                     </li>
                                 ) : visibleProducts.length === 0 ? (
-                                    <li className="px-4 py-6 text-center text-sm text-[#55555b]">No products found.</li>
+                                    <li className="px-4 py-6 text-center text-sm text-ink-soft">No products found.</li>
                                 ) : (
                                     visibleProducts.map((product) => {
                                         const selected = productIds.includes(product.id);
@@ -383,18 +383,18 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                                 key={product.id}
                                                 className={cn(
                                                     "flex items-center gap-3 px-3 py-2.5",
-                                                    selected && "bg-[#f5f5f3]",
+                                                    selected && "bg-surface-hover",
                                                 )}
                                             >
                                                 <ProductThumb product={product} />
                                                 <div className="min-w-0 flex-1">
                                                     <p className="truncate text-sm font-medium">{productName(product)}</p>
-                                                    <p className="truncate text-xs text-[#79797f]">
+                                                    <p className="truncate text-xs text-ink-muted">
                                                         {[product.brand, product.category].filter(Boolean).join(" · ")}
                                                     </p>
-                                                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#55555b]">
-                                                        <span className="font-medium text-[#0b0b0c]">{taka(product.price)}</span>
-                                                        <span className={stock > 0 ? "" : "text-[#b90f15]"}>
+                                                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-soft">
+                                                        <span className="font-medium text-ink">{taka(product.price)}</span>
+                                                        <span className={stock > 0 ? "" : "text-accent-dark"}>
                                                             {stock > 0 ? `${stock} in stock` : "Out of stock"}
                                                         </span>
                                                     </p>
@@ -418,8 +418,8 @@ function JustDroppedForm({ initialSettings }: { initialSettings: JustDroppedSett
                                                     }
                                                     className={cn(
                                                         "shrink-0",
-                                                        selected && "border-[#e5161d] bg-[#f5f5f3] text-[#b90f15]",
-                                                        !selected && !atLimit && "border-[#e5161d] text-[#b90f15] hover:bg-[#f5f5f3]",
+                                                        selected && "border-primary bg-surface-hover text-accent-dark",
+                                                        !selected && !atLimit && "border-primary text-accent-dark hover:bg-surface-hover",
                                                     )}
                                                     onClick={() => toggleProduct(product.id)}
                                                 >

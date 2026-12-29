@@ -2,37 +2,34 @@ import type { OrderStatus } from "@/lib/types/order";
 
 /**
  * Client-side mirror of the backend's allowed status transition matrix.
+ * The server remains the authority — an out-of-sync client gets a 400.
  *
- * Used to restrict the admin's status dropdown to only legal next states,
- * so the UI never offers a transition the server would reject.
- *
- * This must be kept in sync with the backend's
- * `src/order/order-status-transitions.ts`. The server remains the authority —
- * an out-of-sync client gets a 400 `INVALID_STATUS_TRANSITION` and surfaces
- * the error in the UI.
- *
- * ```
- *   pending    → confirmed | cancelled
- *   confirmed  → processing | cancelled
- *   processing → shipped   | cancelled
- *   shipped    → delivered
- *   delivered  → (terminal)
- *   cancelled  → (terminal)
- * ```
+ * Return lifecycle transitions are driven by the dedicated Return Management
+ * actions, not the generic fulfilment dropdown.
  */
 const ALLOWED_TRANSITIONS: Readonly<Record<OrderStatus, readonly OrderStatus[]>> = {
   pending: ["confirmed", "cancelled"],
   confirmed: ["processing", "cancelled"],
   processing: ["shipped", "cancelled"],
   shipped: ["delivered"],
-  delivered: [],
+  delivered: ["return_requested"],
+  return_requested: ["return_approved", "returned", "delivered"],
+  return_approved: ["returned", "delivered"],
+  returned: ["refunded", "delivered"],
+  refunded: [],
   cancelled: [],
 };
 
+export const RETURN_LIFECYCLE_STATUSES: readonly OrderStatus[] = [
+  "return_requested",
+  "return_approved",
+  "returned",
+  "refunded",
+];
+
 /**
  * The legal next statuses from `current`, in workflow order.
- *
- * Returns an empty array for terminal statuses (delivered, cancelled).
+ * Returns an empty array for terminal statuses (refunded, cancelled).
  */
 export function allowedNextOrderStatuses(current: OrderStatus): readonly OrderStatus[] {
   return ALLOWED_TRANSITIONS[current] ?? [];

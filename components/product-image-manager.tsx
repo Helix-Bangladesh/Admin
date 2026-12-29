@@ -719,7 +719,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
 
     return (
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-background p-4">
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-soft p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -750,7 +750,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
               className={cn(
                 "flex items-start gap-2 rounded-xl px-3 py-2 text-sm",
                 notice.kind === "error"
-                  ? "border border-[#eadfc8] bg-[#f7f7f5] text-[#b76e00]"
+                  ? "border border-warning-border bg-surface-soft text-warning"
                   : "border border-border bg-muted/40 text-muted-foreground",
               )}
             >
@@ -793,7 +793,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
         />
 
         {value.length === 0 && addDrafts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-8 text-sm text-muted-foreground">
+          <div className="rounded-[24px] border border-dashed border-line bg-surface-soft px-4 py-8 text-sm text-muted-foreground">
             No {entityLabelLower} images yet.
           </div>
         ) : null}
@@ -806,7 +806,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
             const isHover = Boolean(hoverImage) && item.url === hoverImage;
 
             return (
-              <article key={item.id} className="overflow-hidden rounded-2xl border border-border bg-card">
+              <article key={item.id} className="admin-glass overflow-hidden rounded-[24px]">
                 <div className="relative aspect-square bg-muted/40">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -816,7 +816,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
                   />
                   {hasReplacement ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-background/75 backdrop-blur-[1px]">
-                      <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium">
+                      <div className="admin-glass-thin flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         Replacing...
                       </div>
@@ -927,7 +927,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
                   </div>
 
                   {replacementDraft?.status === "failed" ? (
-                    <div className="rounded-xl border border-[#eadfc8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#b76e00]">
+                    <div className="rounded-xl border border-warning-border bg-surface-soft px-3 py-2 text-sm text-warning">
                       <div className="font-medium">
                         {replacementDraft.failureStage === "compression" ? "Failed to compress - file too large" : "Replacement failed"}
                       </div>
@@ -965,7 +965,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
                 ? formatBytes(draft.file.size)
                 : `${formatBytes(draft.compressedSize)} (Optimized)`;
             return (
-              <article key={draft.id} className="overflow-hidden rounded-2xl border border-border bg-card">
+              <article key={draft.id} className="admin-glass overflow-hidden rounded-[24px]">
                 <div className="relative aspect-square bg-muted/40">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={draft.previewUrl} alt={draft.file.name} className="h-full w-full object-cover" />
@@ -984,7 +984,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
                   </div>
                   {draft.status === "optimizing" || draft.status === "uploading" ? (
                     <div className="absolute inset-0 flex items-center justify-center bg-background/55">
-                      <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium">
+                      <div className="admin-glass-thin flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         {draft.status === "optimizing" ? "Compressing image..." : "Uploading..."}
                       </div>
@@ -999,7 +999,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
                   </div>
 
                   {isFailed ? (
-                    <div className="rounded-xl border border-[#eadfc8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#b76e00]">
+                    <div className="rounded-xl border border-warning-border bg-surface-soft px-3 py-2 text-sm text-warning">
                       <div className="font-medium">
                         {draft.failureStage === "compression" ? "Failed to compress - file too large" : "Upload failed"}
                       </div>
@@ -1043,7 +1043,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
           })}
         </div>
 
-        <div className="rounded-2xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-line bg-surface-soft px-4 py-3 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <MoveHorizontal className="h-4 w-4" />
             Reorder with the move buttons. The first image stays the customer-facing main image.

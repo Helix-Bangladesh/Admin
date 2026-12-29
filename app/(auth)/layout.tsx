@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
+import { GlassThemeToggle } from "@/components/liquid-glass";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(60%_50%_at_80%_0%,#ffffff_0%,transparent_60%),linear-gradient(160deg,#f4f4f2_0%,#e9e9e6_100%)] px-4 py-10">
+    <main className="admin-shell relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
+      <div className="admin-wallpaper" aria-hidden="true" />
+      <div className="absolute right-5 top-5 z-10">
+        <GlassThemeToggle />
+      </div>
       {children}
     </main>
   );

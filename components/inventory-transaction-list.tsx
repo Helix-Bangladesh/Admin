@@ -48,7 +48,7 @@ export function InventoryChangeIndicator({ quantityChange }: { quantityChange: n
         <span
             className={cn(
                 "inline-flex items-center gap-1 text-sm font-semibold",
-                isFlat ? "text-[#55555b]" : isIncrease ? "text-[#178046]" : "text-[#b90f15]",
+                isFlat ? "text-ink-soft" : isIncrease ? "text-success" : "text-accent-dark",
             )}
         >
             <Icon className="h-4 w-4" />
@@ -80,14 +80,14 @@ export function InventoryTransactionRow({
                     </Badge>
                     {transaction.itemType === "combo" ? <Badge variant="outline">Combo</Badge> : null}
                     {showItemName ? (
-                        <span className="truncate text-sm font-semibold text-[#0b0b0c]">{transaction.itemName}</span>
+                        <span className="truncate text-sm font-semibold text-ink">{transaction.itemName}</span>
                     ) : null}
                 </div>
-                <p className="line-clamp-2 text-sm leading-6 text-[#55555b]">
+                <p className="line-clamp-2 text-sm leading-6 text-ink-soft">
                     {transaction.reason ?? INVENTORY_TRANSACTION_LABELS[transaction.transactionType]}
                     {transaction.note ? ` — ${transaction.note}` : ""}
                 </p>
-                <p className="text-xs text-[#55555b]">
+                <p className="text-xs text-ink-soft">
                     {formatDateTime(transaction.createdAt)} · {actorLabel(transaction)}
                     {reference ? ` · ${reference}` : ""}
                 </p>
@@ -95,8 +95,8 @@ export function InventoryTransactionRow({
 
             <div className="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end sm:gap-1">
                 <InventoryChangeIndicator quantityChange={transaction.quantityChange} />
-                <span className="text-xs text-[#55555b]">
-                    {transaction.previousQuantity} → <span className="font-semibold text-[#0b0b0c]">{transaction.newQuantity}</span>
+                <span className="text-xs text-ink-soft">
+                    {transaction.previousQuantity} → <span className="font-semibold text-ink">{transaction.newQuantity}</span>
                 </span>
             </div>
         </div>
@@ -114,14 +114,14 @@ export function InventoryTransactionList({
 }) {
     if (transactions.length === 0) {
         return (
-            <p className="rounded-2xl border border-dashed border-[#e8e8e5] bg-[#ffffff] px-4 py-6 text-center text-sm text-[#55555b]">
+            <p className="rounded-[22px] border border-dashed border-line bg-surface-soft px-4 py-6 text-center text-sm text-ink-soft">
                 {emptyMessage}
             </p>
         );
     }
 
     return (
-        <div className="divide-y divide-[#e8e8e5]">
+        <div className="divide-y divide-line">
             {transactions.map((transaction) => (
                 <InventoryTransactionRow
                     key={transaction.id}

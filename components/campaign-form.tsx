@@ -204,9 +204,9 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
                   className="min-w-0 flex-1"
                   onChange={(event) => onUpload(event.target.files?.[0])}
                 />
-                {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-[#55555b]" />}
+                {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-ink-soft" />}
               </div>
-              <p className="mt-2 text-xs text-[#55555b]">Recommended: 1080 x 1350, 4:5 ratio. JPEG, PNG or WebP.</p>
+              <p className="mt-2 text-xs text-ink-soft">Recommended: 1080 x 1350, 4:5 ratio. JPEG, PNG or WebP.</p>
             </AdminField>
             <AdminField label="Poster Alt Text" className="md:col-span-2">
               <Input value={form.popup?.posterAlt ?? ""} onChange={(event) => update({ popup: { ...(form.popup ?? { enabled: true, actionType: "none" }), posterAlt: event.target.value } })} />
@@ -280,7 +280,7 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
               </AdminSelect>
             </AdminField>
             {form.eligibility?.appliesTo === "products" ? (
-              <div className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-[#e8e8e5] p-3 md:grid-cols-2">
+              <div className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-line p-3 md:grid-cols-2">
                 {products.map((product) => (
                   <label key={product.id} className="flex items-center gap-2 text-sm">
                     <input
@@ -297,9 +297,9 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
               </div>
             ) : null}
             {form.eligibility?.appliesTo === "categories" ? (
-              <div className="flex flex-wrap gap-2 rounded-xl border border-[#e8e8e5] p-3">
+              <div className="flex flex-wrap gap-2 rounded-xl border border-line p-3">
                 {categories.map((category) => (
-                  <label key={category} className="flex items-center gap-2 rounded-full border border-[#e8e8e5] px-3 py-2 text-sm">
+                  <label key={category} className="flex items-center gap-2 rounded-full border border-line px-3 py-2 text-sm">
                     <input
                       type="checkbox"
                       checked={(form.eligibility?.categories ?? []).includes(category)}
@@ -322,11 +322,11 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
             <CardContent className="grid gap-4 md:grid-cols-2">
               <AdminField label="Total Usage Limit">
                 <Input type="number" min={1} value={form.usageLimits?.totalUsageLimit ?? ""} onChange={(event) => update({ usageLimits: { ...(form.usageLimits ?? {}), totalUsageLimit: numberOrUndefined(event.target.value) } })} />
-                <p className="text-xs text-[#55555b]">Leave empty for unlimited uses.</p>
+                <p className="text-xs text-ink-soft">Leave empty for unlimited uses.</p>
               </AdminField>
               <AdminField label="Per Customer Usage Limit">
                 <Input type="number" min={1} value={form.usageLimits?.perCustomerUsageLimit ?? ""} onChange={(event) => update({ usageLimits: { ...(form.usageLimits ?? {}), perCustomerUsageLimit: numberOrUndefined(event.target.value) } })} />
-                <p className="text-xs text-[#55555b]">Leave empty to allow repeat use.</p>
+                <p className="text-xs text-ink-soft">Leave empty to allow repeat use.</p>
               </AdminField>
             </CardContent>
           </Card>
@@ -353,19 +353,19 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
       <Card className="h-fit">
         <CardHeader><CardTitle>Campaign Preview</CardTitle></CardHeader>
         <CardContent>
-          <div className="relative min-h-[520px] overflow-hidden rounded-xl border border-[#e8e8e5] bg-[#f4f4f2] p-4">
-            <div className="absolute right-0 top-20 rounded-l-xl border border-r-0 border-[#fce5e6] bg-white px-3 py-5 text-center text-[11px] font-black uppercase text-[#0b0b0c] shadow-sm">
+          <div className="relative min-h-[520px] overflow-hidden rounded-xl border border-line bg-surface-warm p-4">
+            <div className="absolute right-0 top-20 rounded-l-[16px] border border-r-0 border-accent-soft bg-surface-bright px-3 py-5 text-center text-[11px] font-black uppercase text-ink shadow-sm backdrop-blur-xl">
               <span className="[writing-mode:vertical-rl]">{form.floatingTab?.title || "PROMO"}</span>
             </div>
-            <div className="mx-auto mt-8 w-full max-w-[260px] rounded-lg border border-[#e8e8e5] bg-white p-4 text-center shadow-sm">
+            <div className="admin-glass-thin mx-auto mt-8 w-full max-w-[260px] rounded-[18px] p-4 text-center">
               {form.popup?.posterUrl ? (
                 <img src={form.popup.posterUrl} alt={form.popup.posterAlt ?? ""} className="aspect-[4/5] w-full rounded-md object-cover" />
               ) : (
-                <div className="flex aspect-[4/5] items-center justify-center rounded-md bg-[#fce5e6] text-sm text-[#55555b]">Poster</div>
+                <div className="flex aspect-[4/5] items-center justify-center rounded-md bg-accent-soft text-sm text-ink-soft">Poster</div>
               )}
-              <p className="mt-4 text-xs font-black uppercase tracking-[0.18em] text-[#b90f15]">{form.floatingTab?.title}</p>
+              <p className="mt-4 text-xs font-black uppercase tracking-[0.18em] text-accent-dark">{form.floatingTab?.title}</p>
               <p className="mt-1 text-lg font-semibold">{form.floatingTab?.subtitle}</p>
-              {showCoupon ? <div className="mt-3 rounded-md border border-dashed border-[#e5161d] px-3 py-2 text-sm font-bold">{(couponsData?.coupons ?? []).find((coupon) => coupon.id === form.popup?.couponId)?.code ?? "COUPON"}</div> : null}
+              {showCoupon ? <div className="mt-3 rounded-md border border-dashed border-primary px-3 py-2 text-sm font-bold">{(couponsData?.coupons ?? []).find((coupon) => coupon.id === form.popup?.couponId)?.code ?? "COUPON"}</div> : null}
               {showLink ? <Button className="mt-3 w-full" type="button">{form.popup?.ctaLabel || "Shop Now"}</Button> : null}
             </div>
           </div>

@@ -52,7 +52,7 @@ export default function BlogPage() {
           ))}
         </div>
       ) : isError ? (
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface py-16 text-center">
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 admin-glass rounded-[26px] py-16 text-center">
           <p className="text-sm text-muted-foreground">Could not load articles.</p>
           <Button variant="outline" onClick={() => void refetch()}>
             <RefreshCw className="h-4 w-4" />
@@ -60,7 +60,7 @@ export default function BlogPage() {
           </Button>
         </div>
       ) : !posts || posts.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface py-16 text-center">
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 admin-glass rounded-[26px] py-16 text-center">
           <p className="text-sm text-muted-foreground">
             No articles yet. Write your first article to get started.
           </p>
@@ -72,7 +72,7 @@ export default function BlogPage() {
           </Button>
         </div>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
+        <div className="admin-glass mt-6 overflow-hidden rounded-[24px]">
           <ul className="divide-y divide-border">
             {posts.map((post) => (
               <li
@@ -90,8 +90,8 @@ export default function BlogPage() {
                     <Badge
                       className={
                         post.status === "published"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-amber-50 text-amber-700"
+                          ? "bg-success-soft text-success"
+                          : "bg-warning-soft text-warning"
                       }
                     >
                       {post.status}
@@ -139,7 +139,7 @@ export default function BlogPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                    className="text-danger hover:bg-accent-pale hover:text-danger"
                     onClick={() => setPendingDelete(post)}
                   >
                     Delete

@@ -1,10 +1,41 @@
-export const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"] as const;
+export const ORDER_STATUSES = [
+  "pending",
+  "confirmed",
+  "processing",
+  "shipped",
+  "delivered",
+  "return_requested",
+  "return_approved",
+  "returned",
+  "refunded",
+  "cancelled",
+] as const;
 
-export const PAYMENT_STATUSES = ["pending", "paid", "failed"] as const;
+export const PAYMENT_STATUSES = ["pending", "paid", "failed", "refunded"] as const;
 
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 export type PaymentMethod = "cash_on_delivery";
+export type ReturnResolution = "refund" | "replacement";
+export type ReturnRequestStatus = "requested" | "approved" | "rejected" | "received" | "completed";
+
+export type OrderReturnRequest = {
+  reason: string;
+  details?: string;
+  resolution: ReturnResolution;
+  status: ReturnRequestStatus;
+  source: "customer" | "guest" | "admin";
+  requestedAt: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+  receivedAt?: string;
+  restockedAt?: string;
+  stockRestoredLines?: number;
+  completedAt?: string;
+  refundAmount?: number;
+  refundReference?: string;
+  replacementTrackingNumber?: string;
+};
 export type OrderItemType = "product" | "combo";
 
 export type OrderCustomer = {
@@ -72,6 +103,7 @@ export type Order = {
   trackingStatus?: OrderStatus;
   containsPreOrder?: boolean;
   expectedReadinessDate?: string;
+  returnRequest?: OrderReturnRequest;
   statusHistory?: Array<{
     status: OrderStatus;
     changedBy?: string;
@@ -108,4 +140,14 @@ export type OrderResponse = {
 
 export type OrderStatusUpdatePayload = {
   orderStatus: OrderStatus;
+};
+
+
+export type OrderReturnActionPayload = {
+  action: "approve" | "reject" | "receive" | "refund" | "replace";
+  resolution?: ReturnResolution;
+  note?: string;
+  refundAmount?: number;
+  refundReference?: string;
+  replacementTrackingNumber?: string;
 };

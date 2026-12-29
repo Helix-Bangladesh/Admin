@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { HelixWordmark } from "@/components/helix-logo";
+import { HelixMark, HelixWordmark } from "@/components/helix-logo";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -125,7 +125,7 @@ function SidebarNav({
 
           return (
             <div key={section.title}>
-              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#79797f]">
+              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
                 {section.title}
               </p>
               <div className="space-y-1">
@@ -144,8 +144,12 @@ function SidebarNav({
                     <div key={item.href}>
                       <div
                         className={cn(
-                          "group relative flex h-11 items-center rounded-[10px] transition-colors duration-150",
-                          highlighted ? "bg-[#fce5e6]" : "hover:bg-[#f5f5f3]",
+                          "group relative flex h-11 items-center rounded-[16px] transition-all duration-200",
+                          active
+                            ? "admin-glass admin-glass-tinted"
+                            : containsActiveChild
+                              ? "bg-accent-pale"
+                              : "hover:bg-surface-hover",
                         )}
                       >
                         <Link
@@ -154,17 +158,14 @@ function SidebarNav({
                           aria-label={item.label}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[10px] px-3 text-sm font-medium transition-colors duration-150",
-                            highlighted ? "text-[#b90f15]" : "text-[#55555b] hover:text-[#0b0b0c]",
+                            "relative flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[16px] px-3 text-sm font-medium transition-colors duration-150",
+                            highlighted ? "text-accent-dark" : "text-ink-soft hover:text-ink",
                           )}
                         >
-                          {active ? (
-                            <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-[#e5161d]" />
-                          ) : null}
                           <Icon
                             className={cn(
                               "h-[18px] w-[18px] shrink-0 transition-colors duration-150",
-                              highlighted ? "text-[#e5161d]" : "text-current",
+                              active ? "text-primary" : highlighted ? "text-accent-dark" : "text-current",
                             )}
                           />
                           <span className="truncate">{item.label}</span>
@@ -178,7 +179,7 @@ function SidebarNav({
                             onClick={() =>
                               setToggledGroups((current) => ({ ...current, [item.label]: !expanded }))
                             }
-                            className="mr-1 flex h-9 w-8 shrink-0 items-center justify-center rounded-lg text-[#79797f] transition-colors duration-150 hover:bg-white hover:text-[#b90f15]"
+                            className="mr-1 flex h-9 w-8 shrink-0 items-center justify-center rounded-[12px] text-ink-muted transition-colors duration-150 hover:bg-surface-bright hover:text-accent-dark"
                           >
                             <ChevronDown
                               className={cn(
@@ -202,15 +203,12 @@ function SidebarNav({
                                 onClick={onClose}
                                 aria-current={childActive ? "page" : undefined}
                                 className={cn(
-                                  "relative flex h-9 items-center rounded-[10px] pl-9 pr-3 text-[13px] font-medium transition-colors duration-150",
+                                  "relative flex h-9 items-center rounded-[13px] pl-9 pr-3 text-[13px] font-medium transition-colors duration-150",
                                   childActive
-                                    ? "bg-[#fce5e6] text-[#b90f15]"
-                                    : "text-[#55555b] hover:bg-[#f5f5f3] hover:text-[#0b0b0c]",
+                                    ? "admin-glass admin-glass-tinted text-accent-dark"
+                                    : "text-ink-soft hover:bg-surface-hover hover:text-ink",
                                 )}
                               >
-                                {childActive ? (
-                                  <span className="absolute left-3 top-1/2 h-4 w-1 -translate-y-1/2 rounded-r-full bg-[#e5161d]" />
-                                ) : null}
                                 <span className="truncate">{child.label}</span>
                               </Link>
                             );
@@ -237,10 +235,10 @@ function SidebarFooter({
   onLogout: () => void;
 }) {
   return (
-    <div className="border-t border-[#e8e8e5] p-4">
-      <div className="rounded-[14px] border border-white/70 bg-white/70 px-3 py-3 backdrop-blur">
+    <div className="border-t border-line p-4">
+      <div className="admin-glass-thin rounded-[18px] px-3 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#fce5e6] text-[#b90f15]">
+          <div className="admin-glass admin-glass-tinted flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-accent-dark">
             {user?.avatar ? (
               <img src={user.avatar} alt={getDisplayName(user)} className="h-full w-full object-cover" />
             ) : (
@@ -248,8 +246,8 @@ function SidebarFooter({
             )}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#0b0b0c]">{getDisplayName(user)}</p>
-            <p className="truncate text-xs text-[#79797f]">Administrator</p>
+            <p className="truncate text-sm font-semibold text-ink">{getDisplayName(user)}</p>
+            <p className="truncate text-xs text-ink-muted">Administrator</p>
           </div>
         </div>
       </div>
@@ -260,7 +258,7 @@ function SidebarFooter({
         onClick={onLogout}
         title="Logout"
         aria-label="Logout"
-        className="mt-3 h-11 w-full justify-start rounded-[12px] px-3 text-[#55555b] hover:bg-[#fef3f3] hover:text-[#b90f15]"
+        className="mt-3 h-11 w-full justify-start rounded-[14px] px-3 text-ink-soft hover:bg-accent-pale hover:text-accent-dark"
       >
         <LogOut className="h-[18px] w-[18px]" />
         <span>Logout</span>
@@ -281,11 +279,14 @@ function SidebarShell({
   onLogout: () => void;
 }) {
   return (
-    <div className="admin-glass flex h-full w-full flex-col overflow-hidden rounded-[22px] text-ink">
-      <div className="flex h-16 items-center border-b border-[#e8e8e5] px-4">
-        <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="Helix Admin">
+    <div className="admin-glass flex h-full w-full flex-col overflow-hidden rounded-[28px] text-ink">
+      <div className="flex h-[68px] items-center border-b border-line px-4">
+        <Link href="/dashboard" onClick={onClose} className="flex items-center gap-2.5" aria-label="Helix Admin">
+          <span className="admin-glass admin-glass-tinted flex h-9 w-9 shrink-0 items-center justify-center rounded-[14px] text-accent-dark">
+            <HelixMark className="h-[18px] w-[18px]" />
+          </span>
           <HelixWordmark className="h-[19px] text-ink" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
             Admin
           </span>
         </Link>
@@ -323,16 +324,19 @@ export function AdminSidebar({ mobileOpen, user, onClose, onLogout }: AdminSideb
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
           <button
             type="button"
-            className="absolute inset-0 bg-[#0b0b0c]/25 backdrop-blur-sm"
+            className="admin-modal-backdrop absolute inset-0"
             aria-label="Close sidebar"
             onClick={onClose}
           />
           <div className="absolute left-0 top-0 h-full w-[min(84vw,320px)] p-3">
-            <div className="admin-glass-strong flex h-full min-h-0 flex-col overflow-hidden rounded-[22px]">
-              <div className="flex h-16 items-center justify-between border-b border-[#e8e8e5] px-4">
-                <Link href="/dashboard" onClick={onClose} className="flex items-center gap-3" aria-label="Helix Admin">
+            <div className="admin-glass-strong admin-modal-panel flex h-full min-h-0 flex-col overflow-hidden rounded-[28px]">
+              <div className="flex h-[68px] items-center justify-between border-b border-line px-4">
+                <Link href="/dashboard" onClick={onClose} className="flex items-center gap-2.5" aria-label="Helix Admin">
+                  <span className="admin-glass admin-glass-tinted flex h-9 w-9 shrink-0 items-center justify-center rounded-[14px] text-accent-dark">
+                    <HelixMark className="h-[18px] w-[18px]" />
+                  </span>
                   <HelixWordmark className="h-[19px] text-ink" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
                     Admin
                   </span>
                 </Link>
@@ -340,7 +344,7 @@ export function AdminSidebar({ mobileOpen, user, onClose, onLogout }: AdminSideb
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-9 w-9 rounded-lg p-0 text-[#79797f] hover:bg-[#f5f5f3] hover:text-[#0b0b0c]"
+                  className="h-9 w-9 rounded-full p-0 text-ink-muted hover:bg-surface-hover hover:text-ink"
                   onClick={onClose}
                   aria-label="Close sidebar"
                 >

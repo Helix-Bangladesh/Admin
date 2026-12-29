@@ -55,16 +55,16 @@ export function InventoryHistoryDialog({
     const totalPages = data?.totalPages ?? 1;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/30 px-4 py-6 sm:items-center">
-            <div className="w-full max-h-[calc(100dvh-3rem)] max-w-3xl overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-lg">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto admin-modal-backdrop px-4 py-6 sm:items-center">
+            <div className="w-full max-h-[calc(100dvh-3rem)] max-w-3xl overflow-y-auto admin-glass-strong admin-modal-panel rounded-[28px] p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                        <h3 className="truncate text-lg font-semibold text-[#0b0b0c]">{target.name}</h3>
+                        <h3 className="truncate text-lg font-semibold text-ink">{target.name}</h3>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                             <Badge variant="outline">{target.type === "combo" ? "Combo" : "Product"}</Badge>
                             <StatusBadge label={getInventoryStockStatus(currentStock, threshold)} />
-                            <span className="text-sm text-[#55555b]">
-                                Current stock <span className="font-semibold text-[#0b0b0c]">{currentStock}</span> · Threshold{" "}
+                            <span className="text-sm text-ink-soft">
+                                Current stock <span className="font-semibold text-ink">{currentStock}</span> · Threshold{" "}
                                 {threshold}
                             </span>
                         </div>
@@ -117,12 +117,12 @@ export function InventoryHistoryDialog({
                     ) : isLoading ? (
                         <div className="space-y-3 py-4">
                             {Array.from({ length: 4 }).map((_, index) => (
-                                <div key={index} className="h-16 animate-pulse rounded-xl bg-[#ebebe8]" />
+                                <div key={index} className="h-16 admin-skeleton rounded-xl" />
                             ))}
                         </div>
                     ) : (
                         <>
-                            {isFetching ? <p className="pb-2 text-xs text-[#55555b]">Refreshing history...</p> : null}
+                            {isFetching ? <p className="pb-2 text-xs text-ink-soft">Refreshing history...</p> : null}
                             <InventoryTransactionList
                                 transactions={transactions}
                                 emptyMessage="No stock movements match this filter. Movements recorded before the ledger was introduced are not backfilled."
@@ -140,7 +140,7 @@ export function InventoryHistoryDialog({
                     />
                 </div>
 
-                <p className="mt-3 text-xs text-[#55555b]">
+                <p className="mt-3 text-xs text-ink-soft">
                     Ledger rows are immutable audit records — corrections are recorded as new movement entries.
                 </p>
             </div>

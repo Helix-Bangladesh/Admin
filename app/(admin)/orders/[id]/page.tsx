@@ -12,10 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { useOrder, useUpdateOrderStatus } from "@/hooks/use-orders";
-import { ORDER_STATUSES, type Order, type OrderStatus } from "@/lib/types/order";
+import { OrderReturnCard } from "@/components/order-return-card";
+import type { Order, OrderStatus } from "@/lib/types/order";
 import { StatusSelect, type StatusSelectOption } from "@/components/status-select";
 import { ORDER_STATUS_STYLES } from "@/lib/status-colors";
-import { allowedNextOrderStatuses } from "@/lib/order-status-transitions";
+import { allowedNextOrderStatuses, RETURN_LIFECYCLE_STATUSES } from "@/lib/order-status-transitions";
 
 function formatCurrency(amount: number) {
   return `BDT ${amount.toLocaleString("en-US")}`;
@@ -59,7 +60,7 @@ function formatShippingZone(value?: string) {
 }
 
 function getStatusVariant(value: string) {
-  if (value === "delivered" || value === "paid") {
+  if (value === "delivered" || value === "paid" || value === "refunded") {
     return "secondary" as const;
   }
 
@@ -76,7 +77,7 @@ function OrderItemRow({ order }: { order: Order }) {
       {order.items.map((item) => (
         <div
           key={`${item.sourceId}-${item.title}`}
-          className="flex flex-col gap-4 rounded-2xl border border-border bg-background p-4 sm:flex-row"
+          className="flex flex-col gap-4 rounded-2xl border border-line bg-surface-soft p-4 sm:flex-row"
         >
           <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted">
             {item.thumbnail ? (
@@ -170,15 +171,21 @@ export default function OrderDetailPage() {
   const currentStatus = order?.orderStatus ?? "pending";
   const selectedStatus = draftStatus ?? currentStatus;
 
-  // All six statuses are always visible so the admin can see the full lifecycle
-  // and select any target state. Invalid transitions (backwards, same-status no-op,
-  // terminal) are caught by the backend and surfaced as a clear error message.
-  const ORDER_STATUS_OPTIONS: StatusSelectOption[] = ORDER_STATUSES.map((status) => ({
-    value: status,
-    label: ORDER_STATUS_STYLES[status].label,
-  }));
+  const isReturnWorkflow = RETURN_LIFECYCLE_STATUSES.includes(currentStatus as OrderStatus);
+  const nextGenericStatuses = allowedNextOrderStatuses(currentStatus as OrderStatus).filter(
+    (status) =>
+      !RETURN_LIFECYCLE_STATUSES.includes(status) &&
+      !(isReturnWorkflow && status === "delivered"),
+  );
+  const ORDER_STATUS_OPTIONS: StatusSelectOption[] = [currentStatus, ...nextGenericStatuses]
+    .filter((status, index, all) => all.indexOf(status) === index)
+    .map((status) => ({
+      value: status,
+      label: ORDER_STATUS_STYLES[status].label,
+    }));
 
   const isTerminal = order ? allowedNextOrderStatuses(currentStatus as OrderStatus).length === 0 : false;
+  const canUpdateGenericStatus = !isTerminal && nextGenericStatuses.length > 0;
 
   async function commitStatusUpdate(status: OrderStatus) {
     if (!order) return;
@@ -329,19 +336,18 @@ export default function OrderDetailPage() {
               <CardTitle>Status Update</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {isTerminal ? (
-                <p className="text-sm text-muted-foreground">
-                  This order is in a terminal state ({ORDER_STATUS_STYLES[currentStatus as OrderStatus]?.label ?? currentStatus}) and cannot be updated further.
+              {!canUpdateGenericStatus ? (
+                <p className="text-sm leading-6 text-muted-foreground">
+                  {currentStatus === "delivered"
+                    ? "This order has been delivered. Fulfilment is complete; use Return & Refund below if the customer requests a return or replacement."
+                    : currentStatus === "returned" || currentStatus === "return_requested" || currentStatus === "return_approved"
+                      ? "This order is in the return workflow. Use the Return & Refund actions below."
+                      : `This order is in a terminal state (${ORDER_STATUS_STYLES[currentStatus as OrderStatus]?.label ?? currentStatus}) and cannot be updated further.`}
                 </p>
               ) : (
                 <>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Order status</label>
-                    {/*
-                      Only the legally allowed next states are shown in the dropdown.
-                      This prevents attempting an invalid transition and surfaces the
-                      backend's transition rules directly in the UI.
-                    */}
                     <StatusSelect
                       value={selectedStatus}
                       options={ORDER_STATUS_OPTIONS}
@@ -362,18 +368,20 @@ export default function OrderDetailPage() {
               )}
 
               {successMessage ? (
-                <div className="rounded-2xl border border-[#cde9d9] bg-[#e6f4ec] px-4 py-3 text-sm text-[#178046]">
+                <div className="rounded-2xl border border-success-border bg-success-soft px-4 py-3 text-sm text-success">
                   {successMessage}
                 </div>
               ) : null}
 
               {updateError ? (
-                <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-3 text-sm text-[#b76e00]">
+                <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-3 text-sm text-warning">
                   {updateError}
                 </div>
               ) : null}
             </CardContent>
           </Card>
+
+          <OrderReturnCard order={order} />
 
           <Card>
             <CardHeader>

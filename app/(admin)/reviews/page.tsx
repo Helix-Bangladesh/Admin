@@ -41,7 +41,7 @@ function ReviewsTableSkeleton() {
         <TableRow key={index}>
           {Array.from({ length: 7 }).map((__, cell) => (
             <TableCell key={cell}>
-              <div className="h-4 w-24 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-24 admin-skeleton rounded" />
             </TableCell>
           ))}
         </TableRow>
@@ -194,12 +194,12 @@ export default function ReviewsPage() {
               </div>
               <div className="space-y-2.5 md:hidden" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, index) => (
-                  <div key={index} className="rounded-2xl border border-border bg-white p-4">
-                    <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-                    <div className="mt-2 h-3 w-1/2 animate-pulse rounded bg-muted" />
+                  <div key={index} className="admin-glass rounded-[22px] p-4">
+                    <div className="h-4 w-2/3 admin-skeleton rounded" />
+                    <div className="mt-2 h-3 w-1/2 admin-skeleton rounded" />
                     <div className="mt-3 flex items-center justify-between gap-3">
-                      <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-                      <div className="h-8 w-24 animate-pulse rounded bg-muted" />
+                      <div className="h-3 w-24 admin-skeleton rounded" />
+                      <div className="h-8 w-24 admin-skeleton rounded" />
                     </div>
                   </div>
                 ))}
@@ -263,16 +263,16 @@ export default function ReviewsPage() {
                   <AdminMobileRow key={review.id} className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-[#0b0b0c]">
+                        <div className="truncate text-sm font-semibold text-ink">
                           {review.customer?.username ?? "Unknown customer"}
                         </div>
-                        <div className="mt-1 truncate text-xs text-[#55555b]">
+                        <div className="mt-1 truncate text-xs text-ink-soft">
                           {review.product?.title ?? "Deleted product"}
                         </div>
                       </div>
                       <StatusBadge label={review.status} />
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#55555b]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft">
                       <span className="flex items-center gap-2">
                         <RatingStars rating={review.rating} />
                         <span>{review.rating}/5</span>

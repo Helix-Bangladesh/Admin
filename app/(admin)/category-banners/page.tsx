@@ -61,7 +61,7 @@ function BannerThumb({
     return (
       <div
         className={cn(
-          "flex items-center justify-center rounded-lg border border-[#e8e8e5] bg-[#efefec] text-[#c9c9c4]",
+          "flex items-center justify-center rounded-lg border border-line bg-surface-muted text-ink-ghost-2",
           className,
         )}
       >
@@ -75,7 +75,7 @@ function BannerThumb({
     <img
       src={imageUrl}
       alt={altText?.trim() || "Category banner preview"}
-      className={cn("rounded-lg border border-[#e8e8e5] bg-[#efefec] object-contain", className)}
+      className={cn("rounded-lg border border-line bg-surface-muted object-contain", className)}
       loading="lazy"
       onError={() => setFailed(true)}
     />
@@ -131,7 +131,7 @@ export default function CategoryBannersPage() {
 
       {isLoading ? (
         <Card>
-          <CardContent className="flex items-center gap-2 text-sm text-[#55555b]">
+          <CardContent className="flex items-center gap-2 text-sm text-ink-soft">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Loading category banners...
           </CardContent>
@@ -232,10 +232,10 @@ function BannerForm({
       <CardContent className="space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-[#55555b]">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-soft">
               {banner ? "Edit banner" : "New banner"}
             </h2>
-            <p className="mt-1 text-sm text-[#55555b]">
+            <p className="mt-1 text-sm text-ink-soft">
               Upload the wide artwork shown below the category heading. A wide strip around 1200 × 220 px works best; the image keeps its own aspect ratio on phone and laptop.
             </p>
           </div>
@@ -261,11 +261,11 @@ function BannerForm({
                 ))
               )}
             </AdminSelect>
-            <p className="text-xs text-[#79797f]">The homepage section this banner appears above.</p>
+            <p className="text-xs text-ink-muted">The homepage section this banner appears above.</p>
           </AdminField>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#0b0b0c]">Banner Image</label>
+            <label className="text-sm font-medium text-ink">Banner Image</label>
             <ImageUploadField
               value={imageUrl}
               onChange={setImageUrl}
@@ -286,7 +286,7 @@ function BannerForm({
                 onChange={(event) => setTargetUrl(event.target.value)}
                 placeholder="/shop?category=cables"
               />
-              <p className="text-xs text-[#79797f]">Optional. Empty opens the category&apos;s shop page.</p>
+              <p className="text-xs text-ink-muted">Optional. Empty opens the category&apos;s shop page.</p>
             </AdminField>
 
             <AdminField label="Alt Text">
@@ -296,18 +296,18 @@ function BannerForm({
                 placeholder="Helix charging cables banner"
                 maxLength={200}
               />
-              <p className="text-xs text-[#79797f]">Optional. Read by screen readers and search engines.</p>
+              <p className="text-xs text-ink-muted">Optional. Read by screen readers and search engines.</p>
             </AdminField>
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-[#0b0b0c]">Is Active</label>
-            <label className="flex h-10 w-fit cursor-pointer items-center gap-3 rounded-md border border-[#e8e8e5] bg-white px-3 text-sm text-[#0b0b0c]">
+            <label className="text-sm font-medium text-ink">Is Active</label>
+            <label className="admin-glass-thin flex h-10 w-fit cursor-pointer items-center gap-3 rounded-[14px] px-3 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
-                className="h-4 w-4 accent-[#e5161d]"
+                className="h-4 w-4 accent-primary"
               />
               Show this banner on the homepage
             </label>
@@ -366,8 +366,8 @@ function BannerList({
   if (banners.length === 0) {
     return (
       <Card>
-        <CardContent className="space-y-2 text-sm text-[#55555b]">
-          <p className="font-medium text-[#0b0b0c]">No category banners yet</p>
+        <CardContent className="space-y-2 text-sm text-ink-soft">
+          <p className="font-medium text-ink">No category banners yet</p>
           <p>Add a banner for each category to show a wide hero image above its products on the homepage.</p>
         </CardContent>
       </Card>
@@ -388,24 +388,24 @@ function BannerList({
 
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#efefec] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#55555b]">
+                  <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
                     {categoryLabel(banner.categorySlug, options)}
                   </span>
                   <span
                     className={cn(
                       "rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em]",
                       banner.isActive
-                        ? "bg-[#e6f4ec] text-[#178046]"
-                        : "bg-[#efefec] text-[#79797f]",
+                        ? "bg-success-soft text-success"
+                        : "bg-surface-muted text-ink-muted",
                     )}
                   >
                     {banner.isActive ? "Active" : "Hidden"}
                   </span>
                 </div>
-                <p className="truncate text-sm font-medium text-[#0b0b0c]" title={banner.imageUrl}>
+                <p className="truncate text-sm font-medium text-ink" title={banner.imageUrl}>
                   {banner.altText || banner.imageUrl}
                 </p>
-                <p className="truncate text-xs text-[#55555b]">
+                <p className="truncate text-xs text-ink-soft">
                   → {banner.targetUrl || `/shop?category=${banner.categorySlug}`}
                 </p>
               </div>
@@ -420,7 +420,7 @@ function BannerList({
                   disabled={updateBanner.isPending}
                   className={cn(
                     "relative mx-1 h-6 w-11 shrink-0 rounded-full transition-colors",
-                    banner.isActive ? "bg-[#178046]" : "bg-[#e8e8e5]",
+                    banner.isActive ? "bg-success" : "bg-line",
                   )}
                 >
                   <span
@@ -439,7 +439,7 @@ function BannerList({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="px-2 text-[#b90f15] hover:bg-[#fef3f3] hover:text-[#b90f15]"
+                  className="px-2 text-accent-dark hover:bg-accent-pale hover:text-accent-dark"
                   onClick={() => setPendingDelete(banner)}
                   aria-label={`Delete ${categoryLabel(banner.categorySlug, options)} banner`}
                   title="Delete"

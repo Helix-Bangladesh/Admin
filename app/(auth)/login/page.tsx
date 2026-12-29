@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Eye, EyeOff, Shield } from "lucide-react";
 import { useAdminAuth } from "@/lib/admin-auth";
-import { HelixWordmark } from "@/components/helix-logo";
+import { HelixMark, HelixWordmark } from "@/components/helix-logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -195,22 +195,27 @@ export default function LoginPage() {
   const codeExpired = step === "otp" && secondsLeft === 0 && challenge !== null;
 
   return (
-    <div className="w-full max-w-md">
-      <div className="mb-6">
-        <div className="flex items-center gap-3">
-          <HelixWordmark className="h-6 text-ink" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#79797f]">Admin</span>
+    <div className="admin-page-enter w-full max-w-md">
+      <div className="mb-6 flex flex-col items-center text-center">
+        <div className="admin-glass admin-glass-tinted flex h-14 w-14 items-center justify-center rounded-[20px] text-accent-dark">
+          <HelixMark className="h-7 w-7" />
         </div>
-        <p className="mt-1.5 text-xs text-muted-foreground">Store admin portal</p>
+        <div className="mt-4 flex items-center gap-2.5">
+          <HelixWordmark className="h-6 text-ink" />
+          <span className="admin-glass-thin rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-soft">
+            Admin
+          </span>
+        </div>
+        <p className="mt-2 text-xs text-ink-soft">Store admin portal</p>
       </div>
 
-      <Card className="admin-glass-strong rounded-[24px] border-white/75">
-        <CardHeader className="space-y-2">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Shield className="h-4 w-4" />
+      <Card className="admin-glass-strong rounded-[30px]">
+        <CardHeader className="space-y-2.5 border-b-0 p-6 pb-4 sm:p-7 sm:pb-4">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-accent-pale px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-dark">
+            <Shield className="h-3.5 w-3.5" />
             Secure sign in
           </div>
-          <CardTitle className="text-2xl">
+          <CardTitle className="text-[26px] font-semibold tracking-[-0.02em]">
             {step === "credentials" ? "Welcome back" : "Two-step verification"}
           </CardTitle>
           <CardDescription>
@@ -219,17 +224,17 @@ export default function LoginPage() {
               : "A verification code has been sent to the admin inbox."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 p-6 pt-0 sm:p-7 sm:pt-0">
           {displayedError ? (
-            <div className="rounded-lg border border-[#eadfc8] bg-[#fff3df] px-3 py-2 text-sm text-[#b76e00]">
+            <div className="rounded-[14px] border border-warning-border bg-warning-soft px-3.5 py-2.5 text-sm text-warning">
               {displayedError}
             </div>
           ) : step === "credentials" ? (
-            <div className="min-h-10 rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted-foreground">
+            <div className="min-h-10 rounded-[14px] border border-dashed border-line bg-surface-soft px-3.5 py-2.5 text-sm text-ink-soft">
               Sign in to connect to the admin API.
             </div>
           ) : (
-            <div className="min-h-10 rounded-lg border border-[#eadfc8] bg-[#fff3df] px-3 py-2 text-sm text-[#b76e00]">
+            <div className="min-h-10 rounded-[14px] border border-warning-border bg-warning-soft px-3.5 py-2.5 text-sm text-warning">
               {codeExpired
                 ? "That code has expired. Resend a new one or sign in again."
                 : "Enter the code from the admin inbox to finish signing in."}
@@ -239,7 +244,7 @@ export default function LoginPage() {
           {step === "credentials" ? (
             <form className="space-y-4" onSubmit={handleCredentialsSubmit}>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Email</label>
+                <label className="text-sm font-medium text-ink-soft">Email</label>
                 <Input
                   type="email"
                   autoComplete="email"
@@ -251,7 +256,7 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Password</label>
+                <label className="text-sm font-medium text-ink-soft">Password</label>
                 <div className="relative">
                   <Input
                     type={showPassword ? "text" : "password"}
@@ -273,14 +278,14 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="mt-1 h-11 w-full rounded-full text-[15px]" disabled={loading}>
                 {loading ? "Signing in..." : "Continue"}
               </Button>
             </form>
           ) : (
             <form className="space-y-4" onSubmit={handleOtpSubmit}>
               <div className="space-y-2">
-                <label className="text-sm font-medium" htmlFor="otp">
+                <label className="text-sm font-medium text-ink-soft" htmlFor="otp">
                   Verification code
                 </label>
                 <Input
@@ -290,7 +295,7 @@ export default function LoginPage() {
                   autoComplete="one-time-code"
                   maxLength={6}
                   placeholder="000000"
-                  className="text-center text-xl tracking-[0.5em]"
+                  className="h-14 text-center text-2xl font-semibold tracking-[0.5em] sm:h-14"
                   value={otp}
                   onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))}
                   required
@@ -302,7 +307,7 @@ export default function LoginPage() {
                 </p>
               </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="h-11 w-full rounded-full text-[15px]" disabled={loading}>
                 {loading ? "Verifying..." : "Verify OTP"}
               </Button>
 

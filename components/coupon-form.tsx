@@ -124,7 +124,7 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
             </AdminSelect>
           </AdminField>
           {form.appliesTo === "products" ? (
-            <div className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-[#e8e8e5] p-3 md:grid-cols-2">
+            <div className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-line p-3 md:grid-cols-2">
               {products.map((product) => (
                 <label key={product.id} className="flex items-center gap-2 text-sm">
                   <input
@@ -141,9 +141,9 @@ export function CouponForm({ coupon }: { coupon?: Coupon }) {
             </div>
           ) : null}
           {form.appliesTo === "categories" ? (
-            <div className="flex flex-wrap gap-2 rounded-xl border border-[#e8e8e5] p-3">
+            <div className="flex flex-wrap gap-2 rounded-xl border border-line p-3">
               {categories.map((category) => (
-                <label key={category} className="flex items-center gap-2 rounded-full border border-[#e8e8e5] px-3 py-2 text-sm">
+                <label key={category} className="flex items-center gap-2 rounded-full border border-line px-3 py-2 text-sm">
                   <input
                     type="checkbox"
                     checked={(form.categories ?? []).includes(category)}

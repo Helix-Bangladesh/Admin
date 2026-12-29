@@ -56,9 +56,9 @@ export default function ReviewDetailPage() {
                 <PageHeader title="Review" description="Loading review detail..." />
                 <Card>
                     <CardContent className="space-y-3">
-                        <div className="h-4 w-40 animate-pulse rounded bg-muted" />
-                        <div className="h-4 w-64 animate-pulse rounded bg-muted" />
-                        <div className="h-24 w-full animate-pulse rounded bg-muted" />
+                        <div className="h-4 w-40 admin-skeleton rounded" />
+                        <div className="h-4 w-64 admin-skeleton rounded" />
+                        <div className="h-24 w-full admin-skeleton rounded" />
                     </CardContent>
                 </Card>
             </div>
@@ -114,14 +114,14 @@ export default function ReviewDetailPage() {
                     <CardContent className="space-y-5">
                         <div className="flex flex-wrap items-center gap-3">
                             <RatingStars rating={review.rating} size="md" />
-                            <span className="text-sm font-semibold text-[#0b0b0c]">{review.rating}/5</span>
+                            <span className="text-sm font-semibold text-ink">{review.rating}/5</span>
                             <StatusBadge label={review.status} />
                             {review.verifiedPurchase ? <Badge variant="outline">Verified purchase</Badge> : null}
                         </div>
 
                         <div>
-                            <p className="text-sm font-medium text-[#0b0b0c]">Review text</p>
-                            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-[#55555b]">
+                            <p className="text-sm font-medium text-ink">Review text</p>
+                            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-ink-soft">
                                 {review.comment}
                             </p>
                         </div>
@@ -129,7 +129,7 @@ export default function ReviewDetailPage() {
                         {/* Review images are temporarily disabled — restore this block to re-enable review images. */}
                         {/*
                         <div>
-                            <p className="text-sm font-medium text-[#0b0b0c]">
+                            <p className="text-sm font-medium text-ink">
                                 Review images ({review.images.length})
                             </p>
                             {review.images.length > 0 ? (
@@ -140,7 +140,7 @@ export default function ReviewDetailPage() {
                                             href={image.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="relative block aspect-square overflow-hidden rounded-xl border border-border bg-[#f4f4f2]"
+                                            className="relative block aspect-square overflow-hidden rounded-xl border border-border bg-surface-warm"
                                         >
                                             // eslint-disable-next-line @next/next/no-img-element
                                             <img
@@ -153,7 +153,7 @@ export default function ReviewDetailPage() {
                                     ))}
                                 </div>
                             ) : (
-                                <p className="mt-2 text-sm text-[#55555b]">No images attached.</p>
+                                <p className="mt-2 text-sm text-ink-soft">No images attached.</p>
                             )}
                         </div>
                         */}
@@ -166,7 +166,7 @@ export default function ReviewDetailPage() {
                             <CardTitle className="text-base">Moderation</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            <p className="text-sm text-[#55555b]">
+                            <p className="text-sm text-ink-soft">
                                 Only approved reviews are shown on the product page and counted towards the rating.
                             </p>
                             <div className="flex flex-col gap-2">
@@ -188,7 +188,7 @@ export default function ReviewDetailPage() {
                                     Reject review
                                 </Button>
                             </div>
-                            <p className="text-xs text-[#55555b]">
+                            <p className="text-xs text-ink-soft">
                                 Last moderated: {formatDateTime(review.moderatedAt)}
                             </p>
                         </CardContent>
@@ -199,11 +199,11 @@ export default function ReviewDetailPage() {
                             <CardTitle className="text-base">Customer</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-2 text-sm">
-                            <p className="font-medium text-[#0b0b0c]">
+                            <p className="font-medium text-ink">
                                 {review.customer?.username ?? "Unknown customer"}
                             </p>
-                            <p className="text-[#55555b]">{review.customer?.email ?? "—"}</p>
-                            <p className="text-xs text-[#55555b]">
+                            <p className="text-ink-soft">{review.customer?.email ?? "—"}</p>
+                            <p className="text-xs text-ink-soft">
                                 Customer ID: {review.customer?.id ?? review.userId ?? "—"}
                             </p>
                         </CardContent>
@@ -227,16 +227,16 @@ export default function ReviewDetailPage() {
                                             />
                                         ) : null}
                                         <div className="min-w-0">
-                                            <p className="truncate font-medium text-[#0b0b0c]">{review.product.title}</p>
-                                            <p className="truncate text-xs text-[#55555b]">{review.product.slug}</p>
+                                            <p className="truncate font-medium text-ink">{review.product.title}</p>
+                                            <p className="truncate text-xs text-ink-soft">{review.product.slug}</p>
                                         </div>
                                     </div>
-                                    <p className="text-xs text-[#55555b]">Product ID: {review.product.id}</p>
+                                    <p className="text-xs text-ink-soft">Product ID: {review.product.id}</p>
                                 </>
                             ) : (
-                                <p className="text-[#55555b]">Product no longer exists.</p>
+                                <p className="text-ink-soft">Product no longer exists.</p>
                             )}
-                            <p className="text-xs text-[#55555b]">
+                            <p className="text-xs text-ink-soft">
                                 Linked order: {review.orderId ?? "—"}
                             </p>
                         </CardContent>

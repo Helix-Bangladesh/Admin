@@ -91,7 +91,7 @@ export default function CampaignsPage() {
       <AdminFilterBar>
         <AdminField label="Search" className="xl:col-span-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555b]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
             <Input className="pl-9" value={searchInput} onChange={(event) => { setSearchInput(event.target.value); setPage(1); }} placeholder="Search campaigns..." />
           </div>
         </AdminField>
@@ -123,7 +123,7 @@ export default function CampaignsPage() {
       <Card>
         <CardHeader><CardTitle>Campaign List</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          {isLoading ? <div className="text-sm text-[#55555b]">Loading campaigns...</div> : campaigns.length === 0 ? (
+          {isLoading ? <div className="text-sm text-ink-soft">Loading campaigns...</div> : campaigns.length === 0 ? (
             <EmptyState title="No campaigns found" description="Create a campaign to show a promotional tab or popup." />
           ) : (
             <>
@@ -165,12 +165,12 @@ export default function CampaignsPage() {
                   <AdminMobileRow key={campaign.id} className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-[#0b0b0c]">{campaign.name}</div>
-                        <div className="mt-1 text-sm text-[#55555b]">{formatOffer(campaign)}</div>
+                        <div className="truncate text-sm font-semibold text-ink">{campaign.name}</div>
+                        <div className="mt-1 text-sm text-ink-soft">{formatOffer(campaign)}</div>
                       </div>
                       <StatusBadge label={campaign.runtimeStatus ?? campaign.status} />
                     </div>
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-[#55555b]">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-ink-soft">
                       <div>Type: {typeLabels[campaign.campaignType]}</div>
                       <div>Display: {displayMode(campaign)}</div>
                       <div className="col-span-2">

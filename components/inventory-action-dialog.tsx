@@ -124,16 +124,16 @@ export function InventoryActionDialog({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/30 px-4 py-6 sm:items-center">
-            <div className="w-full max-h-[calc(100dvh-3rem)] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-white p-5 shadow-lg">
-                <h3 className="text-lg font-semibold text-[#0b0b0c]">Record Stock Movement</h3>
-                <p className="mt-1 text-sm text-[#55555b]">
-                    {target.name} · Current stock <span className="font-semibold text-[#0b0b0c]">{target.stock}</span>
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto admin-modal-backdrop px-4 py-6 sm:items-center">
+            <div className="w-full max-h-[calc(100dvh-3rem)] max-w-2xl overflow-y-auto admin-glass-strong admin-modal-panel rounded-[28px] p-5">
+                <h3 className="text-lg font-semibold text-ink">Record Stock Movement</h3>
+                <p className="mt-1 text-sm text-ink-soft">
+                    {target.name} · Current stock <span className="font-semibold text-ink">{target.stock}</span>
                 </p>
 
                 <form className="mt-4 space-y-5" onSubmit={handleSubmit}>
                     <div>
-                        <p className="text-sm font-medium text-[#0b0b0c]">Movement type</p>
+                        <p className="text-sm font-medium text-ink">Movement type</p>
                         <div className="mt-2 grid gap-2 sm:grid-cols-2">
                             {INVENTORY_MANUAL_ACTIONS.map((option) => (
                                 <button
@@ -144,12 +144,12 @@ export function InventoryActionDialog({
                                     className={cn(
                                         "rounded-xl border px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70",
                                         option.action === action
-                                            ? "border-[#e5161d] bg-[#f4f4f2]"
-                                            : "border-[#e8e8e5] bg-white hover:border-[#e5161d]/60",
+                                            ? "border-primary bg-surface-warm"
+                                            : "border-line bg-surface-soft hover:border-primary/60",
                                     )}
                                 >
-                                    <span className="block text-sm font-semibold text-[#0b0b0c]">{option.label}</span>
-                                    <span className="mt-0.5 block text-xs leading-5 text-[#55555b]">{option.description}</span>
+                                    <span className="block text-sm font-semibold text-ink">{option.label}</span>
+                                    <span className="mt-0.5 block text-xs leading-5 text-ink-soft">{option.description}</span>
                                 </button>
                             ))}
                         </div>
@@ -157,7 +157,7 @@ export function InventoryActionDialog({
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-[#0b0b0c]" htmlFor="inventory-movement-amount">
+                            <label className="text-sm font-medium text-ink" htmlFor="inventory-movement-amount">
                                 {meta.quantityLabel}
                             </label>
                             <Input
@@ -176,7 +176,7 @@ export function InventoryActionDialog({
                                 placeholder={meta.isDelta ? "e.g. 12" : String(target.stock)}
                                 disabled={isSaving}
                             />
-                            <p className="text-xs text-[#55555b]">
+                            <p className="text-xs text-ink-soft">
                                 {meta.isDelta
                                     ? `Stock will ${meta.direction === "decrease" ? "decrease" : "increase"} by this amount.`
                                     : "The recorded stock becomes exactly this counted quantity."}
@@ -184,8 +184,8 @@ export function InventoryActionDialog({
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-[#0b0b0c]" htmlFor="inventory-movement-reason">
-                                Reason <span className="font-normal text-[#55555b]">(optional)</span>
+                            <label className="text-sm font-medium text-ink" htmlFor="inventory-movement-reason">
+                                Reason <span className="font-normal text-ink-soft">(optional)</span>
                             </label>
                             <Input
                                 id="inventory-movement-reason"
@@ -195,13 +195,13 @@ export function InventoryActionDialog({
                                 maxLength={300}
                                 disabled={isSaving}
                             />
-                            <p className="text-xs text-[#55555b]">Defaults to “{meta.defaultReason}”.</p>
+                            <p className="text-xs text-ink-soft">Defaults to “{meta.defaultReason}”.</p>
                         </div>
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-[#0b0b0c]" htmlFor="inventory-movement-note">
-                            Note <span className="font-normal text-[#55555b]">(optional)</span>
+                        <label className="text-sm font-medium text-ink" htmlFor="inventory-movement-note">
+                            Note <span className="font-normal text-ink-soft">(optional)</span>
                         </label>
                         <Input
                             id="inventory-movement-note"
@@ -213,13 +213,13 @@ export function InventoryActionDialog({
                         />
                     </div>
 
-                    <div className="rounded-xl border border-[#e8e8e5] bg-[#ffffff] px-4 py-3 text-sm text-[#55555b]">
+                    <div className="rounded-[18px] border border-line bg-surface-soft px-4 py-3 text-sm text-ink-soft">
                         {projectedStock === null ? (
                             <>This movement will be recorded against the item’s ledger entry, and stock updates atomically with it.</>
                         ) : (
                             <>
                                 Stock {target.stock} →{" "}
-                                <span className={cn("font-semibold", projectedStock < 0 ? "text-[#b90f15]" : "text-[#0b0b0c]")}>
+                                <span className={cn("font-semibold", projectedStock < 0 ? "text-accent-dark" : "text-ink")}>
                                     {projectedStock}
                                 </span>
                                 {projectedStock < 0 ? " (not allowed — stock can never go negative)" : null}
@@ -228,14 +228,14 @@ export function InventoryActionDialog({
                     </div>
 
                     {overdrawsStock ? (
-                        <div className="flex items-start gap-3 rounded-xl border border-[#eadfc8] bg-[#fff3df] px-4 py-3 text-sm text-[#b76e00]">
+                        <div className="flex items-start gap-3 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-sm text-warning">
                             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                             <span>Only {target.stock} units are available, so this quantity will be rejected.</span>
                         </div>
                     ) : null}
 
                     {validationError ? (
-                        <div className="rounded-xl border border-[#f9c9cb] bg-[#fef3f3] px-4 py-3 text-sm text-[#b90f15]">
+                        <div className="rounded-xl border border-danger-border bg-accent-pale px-4 py-3 text-sm text-accent-dark">
                             {validationError}
                         </div>
                     ) : null}

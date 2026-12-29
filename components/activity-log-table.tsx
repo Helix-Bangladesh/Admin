@@ -25,11 +25,11 @@ function ChangeIndicator({ entry }: { entry: ActivityLogEntry }) {
     const fields = getActivityChangeFields(entry);
 
     if (fields.length === 0) {
-        return <span className="text-xs text-[#97979d]">—</span>;
+        return <span className="text-xs text-ink-faint">—</span>;
     }
 
     return (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f2] px-2.5 py-1 text-[11px] font-semibold text-[#b90f15]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-warm px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
             <Diff className="h-3.5 w-3.5" />
             {fields.length} field{fields.length === 1 ? "" : "s"}
         </span>
@@ -51,7 +51,7 @@ function EntityCell({ entry }: { entry: ActivityLogEntry }) {
                 <Badge variant="outline">{getActivityEntityLabel(entry.entityType)}</Badge>
             </div>
             {entry.entityName ? (
-                <p className="mt-1 truncate text-xs text-[#55555b]" title={entry.entityName}>
+                <p className="mt-1 truncate text-xs text-ink-soft" title={entry.entityName}>
                     {entry.entityName}
                 </p>
             ) : null}
@@ -84,14 +84,14 @@ export function ActivityLogTable({
                 {entries.map((entry) => (
                     <TableRow
                         key={entry.id}
-                        className="cursor-pointer transition-colors hover:bg-[#ffffff]"
+                        className="cursor-pointer transition-colors hover:bg-surface-hover"
                         onClick={() => onSelect(entry)}
                     >
                         <TableCell>
                             <div className="min-w-[150px]">
-                                <p className="truncate text-sm font-semibold text-[#0b0b0c]">{getActivityActorLabel(entry)}</p>
+                                <p className="truncate text-sm font-semibold text-ink">{getActivityActorLabel(entry)}</p>
                                 {entry.actorEmail ? (
-                                    <p className="truncate text-xs text-[#55555b]">{entry.actorEmail}</p>
+                                    <p className="truncate text-xs text-ink-soft">{entry.actorEmail}</p>
                                 ) : null}
                             </div>
                         </TableCell>
@@ -102,14 +102,14 @@ export function ActivityLogTable({
                             <EntityCell entry={entry} />
                         </TableCell>
                         <TableCell>
-                            <p className="max-w-[320px] text-sm leading-6 text-[#55555b]">
+                            <p className="max-w-[320px] text-sm leading-6 text-ink-soft">
                                 {entry.description ?? "—"}
                             </p>
                         </TableCell>
                         <TableCell>
                             <ChangeIndicator entry={entry} />
                         </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-[#55555b]">
+                        <TableCell className="whitespace-nowrap text-sm text-ink-soft">
                             {formatActivityTimestamp(entry.createdAt)}
                         </TableCell>
                     </TableRow>
@@ -129,20 +129,20 @@ export function ActivityLogMobileList({
     actorLabel: string;
 }) {
     return (
-        <div className="divide-y divide-[#e8e8e5]">
+        <div className="divide-y divide-line">
             {entries.map((entry) => (
                 <button
                     key={entry.id}
                     type="button"
                     onClick={() => onSelect(entry)}
-                    className="flex w-full flex-col gap-2 px-1 py-4 text-left transition-colors hover:bg-[#ffffff]"
+                    className="flex w-full flex-col gap-2 px-1 py-4 text-left transition-colors hover:bg-surface-hover"
                 >
                     <div className="flex flex-wrap items-center gap-2">
                         <ActionBadge entry={entry} />
                         <Badge variant="outline">{getActivityEntityLabel(entry.entityType)}</Badge>
                     </div>
-                    <p className="text-sm leading-6 text-[#0b0b0c]">{entry.description ?? "—"}</p>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#55555b]">
+                    <p className="text-sm leading-6 text-ink">{entry.description ?? "—"}</p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
                         <span>
                             {actorLabel}: {getActivityActorLabel(entry)}
                         </span>

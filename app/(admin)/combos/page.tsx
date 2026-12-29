@@ -82,12 +82,12 @@ function formatDate(value?: string) {
 
 function ComboThumb({ combo, title }: { combo: Combo; title: string }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e8e8e5] bg-[#f4f4f2]">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface-warm">
       {combo.images?.[0] ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={combo.images[0]} alt={title} className="h-full w-full object-cover" loading="lazy" />
       ) : (
-        <span className="px-1 text-center text-[10px] text-[#55555b]">No image</span>
+        <span className="px-1 text-center text-[10px] text-ink-soft">No image</span>
       )}
     </div>
   );
@@ -100,19 +100,19 @@ function ComboTableSkeleton() {
         <TableRow key={index}>
           <TableCell>
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 animate-pulse rounded-xl bg-[#ebebe8]" />
+              <div className="h-12 w-12 admin-skeleton rounded-xl" />
               <div className="space-y-2">
-                <div className="h-4 w-56 animate-pulse rounded bg-[#ebebe8]" />
-                <div className="h-3 w-40 animate-pulse rounded bg-[#ebebe8]" />
+                <div className="h-4 w-56 admin-skeleton rounded" />
+                <div className="h-3 w-40 admin-skeleton rounded" />
               </div>
             </div>
           </TableCell>
-          <TableCell><div className="h-4 w-24 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-16 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-6 w-24 animate-pulse rounded-full bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-16 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-4 w-24 animate-pulse rounded bg-[#ebebe8]" /></TableCell>
-          <TableCell><div className="h-8 w-28 animate-pulse rounded-md bg-[#ebebe8]" /></TableCell>
+          <TableCell><div className="h-4 w-24 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-16 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-6 w-24 admin-skeleton rounded-full" /></TableCell>
+          <TableCell><div className="h-4 w-16 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-4 w-24 admin-skeleton rounded" /></TableCell>
+          <TableCell><div className="h-8 w-28 admin-skeleton rounded-md" /></TableCell>
         </TableRow>
       ))}
     </TableBody>
@@ -199,7 +199,7 @@ export default function CombosPage() {
       <AdminFilterBar className="xl:[&>div]:grid-cols-3">
         <AdminField label="Search" className="xl:col-span-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#55555b]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
             <Input
               value={searchInput}
               onChange={(event) => {
@@ -259,7 +259,7 @@ export default function CombosPage() {
             </AdminTableShell>
           ) : hasCombos ? (
             <>
-              {isFetching ? <div className="text-xs text-[#55555b]">Updating results...</div> : null}
+              {isFetching ? <div className="text-xs text-ink-soft">Updating results...</div> : null}
               <AdminTableShell className="hidden md:block">
                 <Table>
                   <TableHeader>
@@ -287,8 +287,8 @@ export default function CombosPage() {
                             <div className="flex min-w-[240px] items-center gap-3">
                               <ComboThumb combo={combo} title={title} />
                               <div className="min-w-0">
-                                <div className="truncate font-semibold text-[#0b0b0c]">{title}</div>
-                                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#55555b]">
+                                <div className="truncate font-semibold text-ink">{title}</div>
+                                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-soft">
                                   {combo.badge ? <Badge variant="outline">{combo.badge}</Badge> : null}
                                   {combo.routineTag ? <span>{combo.routineTag}</span> : null}
                                   {combo.brand ? <span>{combo.brand}</span> : null}
@@ -297,16 +297,16 @@ export default function CombosPage() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <div className="font-semibold text-[#0b0b0c]">{formatPrice(combo.price)}</div>
-                            <div className="mt-1 text-xs text-[#55555b]">
+                            <div className="font-semibold text-ink">{formatPrice(combo.price)}</div>
+                            <div className="mt-1 text-xs text-ink-soft">
                               {compareAtPrice > 0 ? <span className="line-through">{formatPrice(compareAtPrice)}</span> : "No compare-at price"}
                             </div>
-                            {savings > 0 ? <div className="mt-1 text-xs font-semibold text-[#178046]">Save {formatPrice(savings)}</div> : null}
+                            {savings > 0 ? <div className="mt-1 text-xs font-semibold text-success">Save {formatPrice(savings)}</div> : null}
                           </TableCell>
-                          <TableCell className="font-semibold text-[#0b0b0c]">{combo.stock}</TableCell>
+                          <TableCell className="font-semibold text-ink">{combo.stock}</TableCell>
                           <TableCell><StatusBadge label={stockStatus} /></TableCell>
                           <TableCell>{includedCount}</TableCell>
-                          <TableCell className="text-[#55555b]">{formatDate(combo.updatedAt ?? combo.createdAt)}</TableCell>
+                          <TableCell className="text-ink-soft">{formatDate(combo.updatedAt ?? combo.createdAt)}</TableCell>
                           <TableCell>
                             <div className="flex items-center justify-end gap-2">
                               <Button variant="outline" size="sm" asChild>
@@ -346,18 +346,18 @@ export default function CombosPage() {
                       <div className="flex items-start gap-3">
                         <ComboThumb combo={combo} title={title} />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-sm font-semibold text-[#0b0b0c]">{title}</div>
-                          <div className="mt-1 truncate text-xs text-[#55555b]">
+                          <div className="truncate text-sm font-semibold text-ink">{title}</div>
+                          <div className="mt-1 truncate text-xs text-ink-soft">
                             {combo.routineTag || combo.brand || "Curated set"}
                           </div>
                           <div className="mt-2 flex flex-wrap items-center gap-2">
                             <StatusBadge label={stockStatus} />
-                            <span className="text-xs font-semibold text-[#0b0b0c]">{combo.stock} stock</span>
+                            <span className="text-xs font-semibold text-ink">{combo.stock} stock</span>
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <div className="text-sm font-semibold text-[#0b0b0c]">{formatPrice(combo.price)}</div>
+                        <div className="text-sm font-semibold text-ink">{formatPrice(combo.price)}</div>
                         <div className="flex items-center gap-2">
                           <Button variant="outline" size="sm" asChild>
                             <Link href={`/combos/${combo.id}`}>

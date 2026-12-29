@@ -3,6 +3,7 @@ import type {
   Order,
   OrderListFilters,
   OrderResponse,
+  OrderReturnActionPayload,
   OrderStatusUpdatePayload,
   OrdersResponse,
 } from "@/lib/types/order";
@@ -36,6 +37,11 @@ export const orderService = {
 
   async updateOrderStatus(id: string, payload: OrderStatusUpdatePayload): Promise<Order> {
     const response = await api.patch<OrderResponse>(`/admin/orders/${id}/status`, payload);
+    return response.data.order;
+  },
+
+  async updateReturn(id: string, payload: OrderReturnActionPayload): Promise<Order> {
+    const response = await api.patch<OrderResponse>(`/admin/orders/${id}/return`, payload);
     return response.data.order;
   },
 };

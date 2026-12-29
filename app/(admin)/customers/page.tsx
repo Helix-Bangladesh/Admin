@@ -44,25 +44,25 @@ function CustomersTableSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <TableRow key={index}>
           <TableCell>
-            <div className="h-4 w-40 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-40 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-4 w-44 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-44 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-4 w-28 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-28 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-4 w-20 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-20 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-4 w-28 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-28 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-4 w-28 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-28 admin-skeleton rounded" />
           </TableCell>
           <TableCell>
-            <div className="h-8 w-20 animate-pulse rounded-md bg-muted" />
+            <div className="h-8 w-20 admin-skeleton rounded-md" />
           </TableCell>
         </TableRow>
       ))}
@@ -127,7 +127,7 @@ export default function CustomersPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           {isError ? (
-            <div className="rounded-2xl border border-[#eadfc8] bg-[#f7f7f5] px-4 py-4 text-sm text-[#b76e00]">
+            <div className="rounded-2xl border border-warning-border bg-surface-soft px-4 py-4 text-sm text-warning">
               <div className="font-medium">Unable to load customers</div>
               <p className="mt-1">{error.message || "The customers API returned an error."}</p>
               <Button variant="outline" type="button" className="mt-4" onClick={() => refetch()}>
@@ -155,12 +155,12 @@ export default function CustomersPage() {
               </div>
               <div className="space-y-2.5 md:hidden" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, index) => (
-                  <div key={index} className="rounded-2xl border border-border bg-white p-4">
-                    <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-                    <div className="mt-2 h-3 w-1/2 animate-pulse rounded bg-muted" />
+                  <div key={index} className="admin-glass rounded-[22px] p-4">
+                    <div className="h-4 w-2/3 admin-skeleton rounded" />
+                    <div className="mt-2 h-3 w-1/2 admin-skeleton rounded" />
                     <div className="mt-3 flex items-center justify-between gap-3">
-                      <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-                      <div className="h-8 w-24 animate-pulse rounded bg-muted" />
+                      <div className="h-3 w-24 admin-skeleton rounded" />
+                      <div className="h-8 w-24 admin-skeleton rounded" />
                     </div>
                   </div>
                 ))}
@@ -209,14 +209,14 @@ export default function CustomersPage() {
                   <AdminMobileRow key={customer.id} className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-[#0b0b0c]">{customer.name}</div>
-                        <div className="mt-1 truncate text-xs text-[#55555b]">{customer.email}</div>
+                        <div className="truncate text-sm font-semibold text-ink">{customer.name}</div>
+                        <div className="mt-1 truncate text-xs text-ink-soft">{customer.email}</div>
                       </div>
-                      <span className="shrink-0 text-xs font-medium text-[#55555b]">
+                      <span className="shrink-0 text-xs font-medium text-ink-soft">
                         {customer.totalOrders} order{customer.totalOrders === 1 ? "" : "s"}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#55555b]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft">
                       <span>Joined {formatDate(customer.joinedAt)}</span>
                       <span>Spent {formatCurrency(customer.totalSpent)}</span>
                       <span>Last order {formatDate(customer.lastOrderAt)}</span>
