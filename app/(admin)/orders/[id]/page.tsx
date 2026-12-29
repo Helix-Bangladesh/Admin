@@ -91,8 +91,12 @@ function OrderItemRow({ order }: { order: Order }) {
             <div className="flex flex-wrap items-center gap-2">
               <div className="font-medium text-foreground">{item.title}</div>
               <Badge variant="outline">{titleCase(item.itemType)}</Badge>
+              {item.variantLabel ? <Badge variant="outline">Colour: {item.variantLabel}</Badge> : null}
               {item.fulfillmentType === "pre_order" ? <Badge variant="outline">PRE-ORDER</Badge> : null}
             </div>
+            {item.variantSku ? (
+              <p className="text-xs text-muted-foreground">SKU: {item.variantSku}</p>
+            ) : null}
             {item.fulfillmentType === "pre_order" ? (
               <p className="text-sm text-muted-foreground">
                 Expected arrival: {formatArrivalDate(item.preOrderSnapshot?.expectedArrivalDate)}

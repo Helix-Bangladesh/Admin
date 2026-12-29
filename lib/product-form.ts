@@ -4,6 +4,8 @@ import type {
   ProductMediaFormItem,
   ProductMediaAsset,
   ProductMutationPayload,
+  ProductVariantFormRow,
+  ProductVariantOption,
 } from "@/lib/types/product";
 import { slugify } from "@/lib/utils";
 
@@ -82,6 +84,7 @@ export function emptyProductFormValues(): ProductFormValues {
     price: "",
     salePrice: "",
     stock: "0",
+    variants: [],
     lowStockThreshold: "",
     availabilityMode: "in_stock",
     preOrderExpectedArrivalDate: "",
@@ -227,6 +230,18 @@ export function productToFormValues(product: Product): ProductFormValues {
     price: String(hasDiscount ? product.compareAtPrice ?? product.price : product.price ?? ""),
     salePrice: hasDiscount ? String(product.price) : product.salePrice ? String(product.salePrice) : "",
     stock: String(product.stock ?? 0),
+    variants: (product.sizeOptions ?? []).map((option) => ({
+      label: option.label ?? "",
+      sku: option.sku ?? "",
+      price: String(option.price ?? ""),
+      compareAtPrice:
+        option.compareAtPrice !== undefined && option.compareAtPrice !== null
+          ? String(option.compareAtPrice)
+          : "",
+      stock: String(option.stock ?? 0),
+      image: option.image ?? option.images?.[0] ?? "",
+      images: option.images ?? (option.image ? [option.image] : []),
+    })),
     lowStockThreshold:
       product.lowStockThreshold === undefined || product.lowStockThreshold === null
         ? ""
@@ -284,6 +299,71 @@ function parseNumber(value: string, label: string): number {
   return parsed;
 }
 
+function parseVariantRows(
+  rows: ProductVariantFormRow[] = [],
+): { variants: ProductVariantOption[]; errors: string[] } {
+  const variants: ProductVariantOption[] = [];
+  const errors: string[] = [];
+  const seen = new Set<string>();
+
+  rows.forEach((row, index) => {
+    const prefix = `Colour variant ${index + 1}`;
+    const label = row.label.trim();
+    const selling = Number(row.price);
+    const stock = Number(row.stock);
+    const originalText = row.compareAtPrice.trim();
+    const original = originalText ? Number(originalText) : undefined;
+    let valid = true;
+
+    if (!label) {
+      errors.push(`${prefix}: colour name is required.`);
+      valid = false;
+    } else if (seen.has(label.toLowerCase())) {
+      errors.push(`${prefix}: colour name "${label}" is duplicated.`);
+      valid = false;
+    } else {
+      seen.add(label.toLowerCase());
+    }
+
+    if (!row.price.trim() || !Number.isFinite(selling) || selling < 0) {
+      errors.push(`${prefix}: selling price must be a valid non-negative number.`);
+      valid = false;
+    }
+    if (originalText) {
+      if (!Number.isFinite(original) || (original as number) < 0) {
+        errors.push(`${prefix}: original price must be a valid non-negative number.`);
+        valid = false;
+      } else if (Number.isFinite(selling) && (original as number) <= selling) {
+        errors.push(`${prefix}: original price must be higher than the selling price.`);
+        valid = false;
+      }
+    }
+    if (!row.stock.trim() || !Number.isFinite(stock) || stock < 0 || !Number.isInteger(stock)) {
+      errors.push(`${prefix}: stock must be a non-negative whole number.`);
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const image = row.image.trim();
+    const existingImages = (row.images ?? []).map((entry) => entry.trim()).filter(Boolean);
+    const images = image
+      ? [image, ...existingImages.filter((entry) => entry !== image)]
+      : [];
+    variants.push({
+      label,
+      ...(row.sku.trim() ? { sku: row.sku.trim() } : {}),
+      price: selling,
+      ...(original !== undefined ? { compareAtPrice: original } : {}),
+      stock,
+      ...(image ? { image } : {}),
+      ...(images.length ? { images } : {}),
+    });
+  });
+
+  return { variants, errors };
+}
+
 export function validateProductForm(values: ProductFormValues): string[] {
   const errors: string[] = [];
 
@@ -313,33 +393,42 @@ export function validateProductForm(values: ProductFormValues): string[] {
     errors.push(`Specifications must be ${SPECIFICATIONS_MAX_CHARS} characters or fewer.`);
   }
 
-  // Inventory, minus the low stock threshold: that one has a meaningful empty state
-  // ("use the global threshold") which the other two do not.
-  if (!values.stock.trim()) errors.push("Stock is required.");
-
-  if (!values.price.trim()) errors.push("Price is required.");
   if ((values.media ?? []).length === 0) errors.push("At least one product image is required.");
 
-  const price = Number(values.price);
-  if (values.price.trim() && (!Number.isFinite(price) || price < 0)) {
-    errors.push("Price must be a valid non-negative number.");
-  }
-
-  if (values.salePrice.trim()) {
-    const salePrice = Number(values.salePrice);
-    if (!Number.isFinite(salePrice) || salePrice < 0) {
-      errors.push("Sale price must be a valid non-negative number.");
-    } else if (Number.isFinite(price) && salePrice >= price) {
-      errors.push("Sale price must be lower than the current price.");
+  const hasVariants = (values.variants ?? []).length > 0;
+  if (hasVariants) {
+    const variantResult = parseVariantRows(values.variants);
+    errors.push(...variantResult.errors);
+    if (values.availabilityMode === "pre_order") {
+      errors.push("Products with colour variants cannot be pre-order.");
     }
-  }
+  } else {
+    // Inventory, minus the low stock threshold: that one has a meaningful empty state
+    // ("use the global threshold") which the other two do not.
+    if (!values.stock.trim()) errors.push("Stock is required.");
+    if (!values.price.trim()) errors.push("Price is required.");
 
-  if (values.stock.trim()) {
-    const stock = Number(values.stock);
-    if (!Number.isFinite(stock) || stock < 0) {
-      errors.push("Stock must be a valid non-negative number.");
-    } else if (!Number.isInteger(stock)) {
-      errors.push("Stock must be a non-negative whole number.");
+    const price = Number(values.price);
+    if (values.price.trim() && (!Number.isFinite(price) || price < 0)) {
+      errors.push("Price must be a valid non-negative number.");
+    }
+
+    if (values.salePrice.trim()) {
+      const salePrice = Number(values.salePrice);
+      if (!Number.isFinite(salePrice) || salePrice < 0) {
+        errors.push("Sale price must be a valid non-negative number.");
+      } else if (Number.isFinite(price) && salePrice >= price) {
+        errors.push("Sale price must be lower than the current price.");
+      }
+    }
+
+    if (values.stock.trim()) {
+      const stock = Number(values.stock);
+      if (!Number.isFinite(stock) || stock < 0) {
+        errors.push("Stock must be a valid non-negative number.");
+      } else if (!Number.isInteger(stock)) {
+        errors.push("Stock must be a non-negative whole number.");
+      }
     }
   }
 
@@ -409,9 +498,16 @@ export function formValuesToPayload(values: ProductFormValues): ProductMutationP
   const howToUse = values.howToUse.trim();
   // `''` is sent rather than omitted, so blanking the box clears the stored value.
   const specifications = values.specifications.trim();
-  const price = parseNumber(values.price, "Price");
-  const salePrice = values.salePrice.trim() ? parseNumber(values.salePrice, "Sale price") : undefined;
-  const stock = values.stock.trim() ? parseNumber(values.stock, "Stock") : 0;
+  let price = parseNumber(values.price, "Price");
+  let salePrice = values.salePrice.trim() ? parseNumber(values.salePrice, "Sale price") : undefined;
+  let stock = values.stock.trim() ? parseNumber(values.stock, "Stock") : 0;
+  const variants = parseVariantRows(values.variants).variants;
+  if (variants.length > 0) {
+    const first = variants[0];
+    price = first.compareAtPrice ?? first.price;
+    salePrice = first.compareAtPrice ? first.price : undefined;
+    stock = variants.reduce((sum, variant) => sum + variant.stock, 0);
+  }
   const lowStockThreshold = values.lowStockThreshold.trim()
     ? parseNumber(values.lowStockThreshold, "Low stock threshold")
     : null;
@@ -456,6 +552,7 @@ export function formValuesToPayload(values: ProductFormValues): ProductMutationP
     price,
     salePrice,
     stock,
+    sizeOptions: variants,
     lowStockThreshold,
     availabilityMode,
     preOrder:

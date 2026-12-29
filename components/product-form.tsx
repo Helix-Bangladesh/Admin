@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode, RefObject } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AlertTriangle, ChevronDown, ChevronUp, Loader2, Search, Trash2 } from "lucide-react";
+import { AlertTriangle, ChevronDown, ChevronUp, Loader2, Plus, Search, Trash2 } from "lucide-react";
 import type { Product, ProductFormValues } from "@/lib/types/product";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -502,6 +502,63 @@ export function ProductForm({
     onChange("highlights", next);
   }
 
+  const variants = values.variants ?? [];
+  const hasVariants = variants.length > 0;
+
+  function syncVariantDerived(next: ProductFormValues["variants"]) {
+    if (next.length === 0) return;
+    const first = next[0];
+    const selling = Number(first.price);
+    const originalText = first.compareAtPrice.trim();
+    const original = originalText ? Number(originalText) : undefined;
+    const validOriginal = original !== undefined && Number.isFinite(original) && original > selling;
+    onChange("price", validOriginal ? String(original) : Number.isFinite(selling) ? String(selling) : values.price);
+    onChange("salePrice", validOriginal ? String(selling) : "");
+    onChange(
+      "stock",
+      String(next.reduce((sum, row) => sum + (Number.isFinite(Number(row.stock)) ? Number(row.stock) : 0), 0)),
+    );
+  }
+
+  function updateVariant(index: number, patch: Partial<ProductFormValues["variants"][number]>) {
+    const next = variants.map((row, rowIndex) => {
+      if (rowIndex !== index) return row;
+      const updated = { ...row, ...patch };
+      if ("image" in patch) {
+        const image = (patch.image ?? "").trim();
+        updated.images = image
+          ? [image, ...(row.images ?? []).filter((entry) => entry !== row.image && entry !== image)]
+          : [];
+      }
+      return updated;
+    });
+    onChange("variants", next);
+    syncVariantDerived(next);
+  }
+
+  function addVariant() {
+    const next: ProductFormValues["variants"] = [
+      ...variants,
+      {
+        label: "",
+        sku: "",
+        price: values.salePrice.trim() || values.price.trim(),
+        compareAtPrice: "",
+        stock: "0",
+        image: "",
+        images: [],
+      },
+    ];
+    onChange("variants", next);
+    syncVariantDerived(next);
+  }
+
+  function removeVariant(index: number) {
+    const next = variants.filter((_, rowIndex) => rowIndex !== index);
+    onChange("variants", next);
+    syncVariantDerived(next);
+  }
+
   return (
     <>
       <form ref={formRef} className="space-y-5" onSubmit={handleSubmit}>
@@ -643,7 +700,8 @@ export function ProductForm({
                 value={values.price}
                 onChange={(event) => onChange("price", event.target.value)}
                 placeholder="0"
-                required
+                readOnly={hasVariants}
+                required={!hasVariants}
               />
             </div>
             <div className="space-y-2">
@@ -658,8 +716,113 @@ export function ProductForm({
                 value={values.salePrice}
                 onChange={(event) => onChange("salePrice", event.target.value)}
                 placeholder="Optional sale price"
+                readOnly={hasVariants}
               />
             </div>
+          </div>
+          {hasVariants ? (
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              Calculated from the first colour variant. Edit selling price, original price and stock in Colour Variants below.
+            </p>
+          ) : null}
+        </Section>
+
+        <Section title="Colour Variants">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <p className="max-w-2xl text-xs leading-5 text-muted-foreground">
+                Optional. One row per colour; customers choose it on the product page and each colour can have its own selling price, original price, stock and image. Original price is the crossed-out price and must be higher than selling price.
+              </p>
+              <Button type="button" variant="outline" size="sm" onClick={addVariant}>
+                <Plus className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                Add colour
+              </Button>
+            </div>
+            {variants.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-line px-4 py-4 text-sm text-muted-foreground">
+                No variants. The product uses the single Price, Sale Price and Stock fields above.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {variants.map((row, index) => (
+                  <div key={`variant-${index}`} className="rounded-2xl border border-line bg-surface-soft p-3">
+                    <div className="grid gap-3 md:grid-cols-12 md:items-end">
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="text-xs font-medium text-muted-foreground">Colour name</label>
+                        <Input
+                          value={row.label}
+                          onChange={(event) => updateVariant(index, { label: event.target.value })}
+                          placeholder="Black"
+                          maxLength={80}
+                        />
+                      </div>
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="text-xs font-medium text-muted-foreground">SKU</label>
+                        <Input
+                          value={row.sku}
+                          onChange={(event) => updateVariant(index, { sku: event.target.value })}
+                          placeholder="Optional"
+                          maxLength={80}
+                        />
+                      </div>
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="text-xs font-medium text-muted-foreground">Selling price *</label>
+                        <Input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={row.price}
+                          onChange={(event) => updateVariant(index, { price: event.target.value })}
+                          placeholder="2390"
+                        />
+                      </div>
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="text-xs font-medium text-muted-foreground">Original price</label>
+                        <Input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={row.compareAtPrice}
+                          onChange={(event) => updateVariant(index, { compareAtPrice: event.target.value })}
+                          placeholder="2790"
+                        />
+                      </div>
+                      <div className="space-y-1.5 md:col-span-1">
+                        <label className="text-xs font-medium text-muted-foreground">Stock *</label>
+                        <Input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={row.stock}
+                          onChange={(event) => updateVariant(index, { stock: event.target.value })}
+                          placeholder="50"
+                        />
+                      </div>
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="text-xs font-medium text-muted-foreground">Colour image URL</label>
+                        <Input
+                          value={row.image}
+                          onChange={(event) => updateVariant(index, { image: event.target.value })}
+                          placeholder="/products/...webp"
+                        />
+                      </div>
+                      <div className="md:col-span-1">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeVariant(index)}
+                          aria-label={`Remove ${row.label || `colour ${index + 1}`}`}
+                          className="h-9 w-9 px-0 text-muted-foreground hover:text-accent"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </Section>
 
@@ -987,8 +1150,12 @@ export function ProductForm({
                   value={values.stock}
                   onChange={(event) => onChange("stock", event.target.value)}
                   placeholder="0"
-                  required
+                  readOnly={hasVariants}
+                  required={!hasVariants}
                 />
+                {hasVariants ? (
+                  <p className="text-xs leading-5 text-muted-foreground">Sum of colour-variant stock.</p>
+                ) : null}
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Low Stock Threshold</label>

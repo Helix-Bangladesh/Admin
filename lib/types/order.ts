@@ -51,6 +51,8 @@ export type OrderItem = {
   productId?: string;
   comboId?: string;
   title: string;
+  variantLabel?: string;
+  variantSku?: string;
   quantity: number;
   price: number;
   thumbnail: string;

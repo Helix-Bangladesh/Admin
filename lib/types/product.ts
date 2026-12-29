@@ -19,6 +19,27 @@ export type ProductKeyIngredient = {
   name: string;
 };
 
+export type ProductVariantOption = {
+  label: string;
+  volume?: string;
+  sku?: string;
+  price: number;
+  compareAtPrice?: number;
+  stock: number;
+  image?: string;
+  images?: string[];
+};
+
+export type ProductVariantFormRow = {
+  label: string;
+  sku: string;
+  price: string;
+  compareAtPrice: string;
+  stock: string;
+  image: string;
+  images: string[];
+};
+
 export type ProductHighlight = {
   mobileImage: string;
   desktopImage: string;
@@ -50,6 +71,7 @@ export type Product = {
   price: number;
   salePrice?: number;
   compareAtPrice?: number;
+  sizeOptions?: ProductVariantOption[];
   images: string[];
   media?: ProductMediaAsset[];
   hoverImage?: string;
@@ -117,6 +139,7 @@ export type ProductFormValues = {
   price: string;
   salePrice: string;
   stock: string;
+  variants: ProductVariantFormRow[];
   lowStockThreshold: string;
   availabilityMode: "in_stock" | "pre_order";
   preOrderExpectedArrivalDate: string;
@@ -149,6 +172,7 @@ export type ProductMutationPayload = {
   price: number;
   salePrice?: number;
   stock: number;
+  sizeOptions?: ProductVariantOption[];
   lowStockThreshold?: number | null;
   availabilityMode?: "in_stock" | "pre_order";
   preOrder?: {
