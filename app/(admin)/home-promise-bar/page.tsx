@@ -22,7 +22,7 @@ export default function HomePromiseBarPage() {
     <AdminPage>
       <PageHeader
         title="Promise Bar"
-        description="The full-width strip directly below the homepage hero. Give desktops and phones their own artwork so each stays readable at the right height. Leave it off to use Helix's built-in promise bar."
+        description="The full-width strip directly below the homepage hero. Give desktops and phones their own artwork so each stays readable at the right height. When it is off or has no artwork, no strip is shown."
       />
 
       {isLoading ? (
@@ -178,8 +178,7 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
                 Show the uploaded strip below the hero
               </label>
               <p className="text-xs leading-5 text-ink-soft">
-                When off, or when no desktop image is uploaded, the built-in Helix promise bar is
-                shown instead.
+                When off, or when no desktop image is uploaded, the strip is hidden.
               </p>
             </div>
           </div>
