@@ -16,6 +16,7 @@ const routeLabels: Record<string, string> = {
   "/campaigns": "Campaigns",
   "/coupons": "Coupons",
   "/hero-slides": "Hero Slider",
+  "/home-promise-bar": "Promise Bar",
   "/just-dropped": "Just Dropped",
   "/categories": "Categories",
   "/category-banners": "Category Banners",
@@ -42,6 +43,7 @@ function getSectionLabel(pathname: string) {
   if (pathname.startsWith("/campaigns")) return routeLabels["/campaigns"];
   if (pathname.startsWith("/coupons")) return routeLabels["/coupons"];
   if (pathname.startsWith("/hero-slides")) return routeLabels["/hero-slides"];
+  if (pathname.startsWith("/home-promise-bar")) return routeLabels["/home-promise-bar"];
   if (pathname.startsWith("/just-dropped")) return routeLabels["/just-dropped"];
   if (pathname.startsWith("/categories")) return routeLabels["/categories"];
   if (pathname.startsWith("/category-banners")) return routeLabels["/category-banners"];

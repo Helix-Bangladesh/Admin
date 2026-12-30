@@ -22,6 +22,7 @@ export type MediaAssetType =
   | "brand-logo"
   | "article"
   | "hero-slide"
+  | "home-promise"
   | "category-banner"
   | "category-image";
 
