@@ -22,7 +22,7 @@ export default function HomePromiseBarPage() {
     <AdminPage>
       <PageHeader
         title="Promise Bar"
-        description="The full-width strip directly below the homepage hero. Upload one finished artwork for desktop and phone; leave it off to use Helix's built-in promise bar."
+        description="The full-width strip directly below the homepage hero. Give desktops and phones their own artwork so each stays readable at the right height. Leave it off to use Helix's built-in promise bar."
       />
 
       {isLoading ? (
@@ -56,6 +56,9 @@ export default function HomePromiseBarPage() {
 function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseBarSettings }) {
   const updateSettings = useUpdateHomePromiseBar();
   const [imageUrl, setImageUrl] = useState(initialSettings.imageUrl ?? "");
+  const [mobileImageUrl, setMobileImageUrl] = useState(
+    initialSettings.mobileImageUrl ?? initialSettings.imageUrl ?? ""
+  );
   const [altText, setAltText] = useState(initialSettings.altText ?? "");
   const [enabled, setEnabled] = useState(initialSettings.enabled);
   const [isUploading, setIsUploading] = useState(false);
@@ -63,12 +66,18 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
 
   const hasImage = imageUrl.trim().length > 0;
   const validationError = enabled && !hasImage
-    ? "Upload a strip image before enabling the bar, or switch the bar off."
+    ? "Upload a desktop strip image before enabling the bar, or switch the bar off."
     : null;
 
   function handleImageChange(url: string) {
     setImageUrl(url);
     setEnabled(Boolean(url.trim()));
+    setStatus(null);
+  }
+
+  function handleMobileImageChange(url: string) {
+    setMobileImageUrl(url);
+    if (url.trim() && imageUrl.trim()) setEnabled(true);
     setStatus(null);
   }
 
@@ -82,6 +91,7 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
       await updateSettings.mutateAsync({
         enabled,
         imageUrl: imageUrl.trim(),
+        mobileImageUrl: mobileImageUrl.trim(),
         altText: altText.trim(),
       });
       setStatus({
@@ -104,25 +114,43 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
             Homepage strip
           </h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Upload a wide JPEG, PNG or WebP. Around 1400 × 73 px (roughly 19:1) works best; the
-            image scales to fill the width on both laptop and phone.
+            Upload a wide JPEG, PNG or WebP for each screen. The desktop artwork is shown at
+            1024px and wider; phones and tablets use the mobile artwork, or reuse the desktop one
+            when no mobile image is set.
           </p>
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-ink">Strip image</label>
-            <ImageUploadField
-              value={imageUrl}
-              onChange={handleImageChange}
-              assetType="home-promise"
-              uploadLabel="Upload strip image"
-              replaceLabel="Replace strip image"
-              previewClassName="aspect-[1400/73] w-full max-w-xl"
-              previewImageClassName="object-contain"
-              helpText="JPEG, PNG or WebP, up to 5MB. The upload is compressed before saving. Uploading a new image switches the strip on automatically."
-              onUploadingChange={setIsUploading}
-            />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-ink">Desktop strip image</label>
+              <ImageUploadField
+                value={imageUrl}
+                onChange={handleImageChange}
+                assetType="home-promise"
+                uploadLabel="Upload desktop image"
+                replaceLabel="Replace desktop image"
+                previewClassName="aspect-[1500/29] w-full"
+                previewImageClassName="object-contain"
+                helpText="Wide and slim, around 1500 × 29 px (roughly 52:1). This spans the bar on laptops and desktops. Uploading switches the strip on automatically."
+                onUploadingChange={setIsUploading}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-ink">Mobile strip image</label>
+              <ImageUploadField
+                value={mobileImageUrl}
+                onChange={handleMobileImageChange}
+                assetType="home-promise"
+                uploadLabel="Upload mobile image"
+                replaceLabel="Replace mobile image"
+                previewClassName="aspect-[1400/73] w-full"
+                previewImageClassName="object-contain"
+                helpText="Shorter and bolder, around 1400 × 73 px (roughly 19:1). Shown below 1024px. Leave it empty to reuse the desktop artwork on phones."
+                onUploadingChange={setIsUploading}
+              />
+            </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -147,11 +175,11 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
                   disabled={!hasImage}
                   onChange={(event) => setEnabled(event.target.checked)}
                 />
-                Show this uploaded image below the hero
+                Show the uploaded strip below the hero
               </label>
               <p className="text-xs leading-5 text-ink-soft">
-                When off, or when no image is uploaded, the built-in Helix promise bar is shown
-                instead.
+                When off, or when no desktop image is uploaded, the built-in Helix promise bar is
+                shown instead.
               </p>
             </div>
           </div>
