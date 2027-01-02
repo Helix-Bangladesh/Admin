@@ -52,6 +52,22 @@ export function ActivityLogPage({ audience }: { audience: ActivityActorType }) {
     const [page, setPage] = useState(1);
     const [selected, setSelected] = useState<ActivityLogEntry | null>(null);
 
+    // Deep links from CUBEXO warranty records pre-fill the audit search.
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            const params = new URLSearchParams(window.location.search);
+            const searchParam = params.get("search");
+            const entityTypeParam = params.get("entityType");
+
+            if (searchParam) setSearchInput(searchParam);
+            if (entityTypeParam && ACTIVITY_ENTITY_TYPES.includes(entityTypeParam as ActivityEntityType)) {
+                setEntityType(entityTypeParam as ActivityEntityType);
+            }
+        }, 0);
+
+        return () => window.clearTimeout(timer);
+    }, []);
+
     useEffect(() => {
         const timer = window.setTimeout(() => {
             setDebouncedSearch(searchInput.trim());

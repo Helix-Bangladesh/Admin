@@ -275,7 +275,7 @@ function BannerForm({
               previewClassName="w-full max-w-sm"
               previewImageClassName="object-contain"
               onUploadingChange={setIsUploading}
-              helpText="JPEG, PNG or WebP, up to 5MB. The image is compressed to 1MB or less before upload."
+              helpText="JPEG, PNG, WebP or AVIF, up to 5MB. Images are optimized before upload (small AVIF keeps its format)."
             />
           </div>
 

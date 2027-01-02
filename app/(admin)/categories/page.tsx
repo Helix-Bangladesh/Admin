@@ -193,7 +193,7 @@ export default function CategoriesPage() {
                   previewClassName="aspect-square w-32"
                   previewImageClassName="object-contain"
                   onUploadingChange={setIsUploading}
-                  helpText="Square PNG, JPG or WebP, up to 5MB. Shown on the homepage Categories tiles, shop circles and menu tiles."
+                  helpText="Square PNG, JPG, WebP or AVIF, up to 5MB. Shown on the homepage Categories tiles, shop circles and menu tiles."
                 />
               </div>
 

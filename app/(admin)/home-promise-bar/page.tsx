@@ -114,7 +114,7 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
             Homepage strip
           </h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Upload a wide JPEG, PNG or WebP for each screen. The desktop artwork is shown at
+            Upload a wide JPEG, PNG, WebP or AVIF for each screen. The desktop artwork is shown at
             1024px and wider; phones and tablets use the mobile artwork, or reuse the desktop one
             when no mobile image is set.
           </p>
@@ -184,7 +184,7 @@ function HomePromiseBarForm({ initialSettings }: { initialSettings: HomePromiseB
           </div>
 
           {validationError ? (
-            <p className="text-xs leading-5 text-accent-dark" role="alert">
+            <p className="text-xs leading-5 text-danger" role="alert">
               {validationError}
             </p>
           ) : null}

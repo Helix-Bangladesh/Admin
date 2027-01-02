@@ -31,7 +31,10 @@ export type ActivityEntityType =
     | "CATEGORY_IMAGE"
     | "DEALER_ENQUIRY"
     | "WARRANTY_REGISTRATION"
-    | "PRE_ORDER";
+    | "PRE_ORDER"
+    | "CUBEXO_PRODUCT"
+    | "CUBEXO_SERIAL"
+    | "CUBEXO_WARRANTY_REGISTRATION";
 
 /** One immutable audit row. */
 export type ActivityLogEntry = {
@@ -113,6 +116,9 @@ export const ACTIVITY_ENTITY_TYPES: ActivityEntityType[] = [
     "DEALER_ENQUIRY",
     "WARRANTY_REGISTRATION",
     "PRE_ORDER",
+    "CUBEXO_PRODUCT",
+    "CUBEXO_SERIAL",
+    "CUBEXO_WARRANTY_REGISTRATION",
 ];
 
 export const ACTIVITY_ACTION_LABELS: Record<ActivityAction, string> = {
@@ -148,6 +154,9 @@ const ENTITY_LABELS: Record<ActivityEntityType, string> = {
     DEALER_ENQUIRY: "Dealer Enquiry",
     WARRANTY_REGISTRATION: "Warranty Registration",
     PRE_ORDER: "Pre-order",
+    CUBEXO_PRODUCT: "CUBEXO Product",
+    CUBEXO_SERIAL: "CUBEXO Serial Number",
+    CUBEXO_WARRANTY_REGISTRATION: "CUBEXO Warranty Registration",
 };
 
 export const getActivityEntityLabel = (entityType: ActivityEntityType): string =>

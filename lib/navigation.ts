@@ -24,6 +24,18 @@ export const adminNavItems: AdminNavItem[] = [
   },
   { label: "Customers", href: "/customers" },
   { label: "Dealer Enquiries", href: "/dealer-enquiries" },
+  {
+    label: "CUBEXO WARRANTY",
+    href: "/cubexo-warranty",
+    children: [
+      { label: "Overview", href: "/cubexo-warranty" },
+      { label: "All Registrations", href: "/cubexo-warranty/registrations" },
+      { label: "Active", href: "/cubexo-warranty/active" },
+      { label: "Expired", href: "/cubexo-warranty/expired" },
+      { label: "Products", href: "/cubexo-warranty/products" },
+      { label: "Serial Numbers", href: "/cubexo-warranty/serials" },
+    ],
+  },
   { label: "Warranty Registrations", href: "/warranty-registrations" },
   { label: "Pre-orders", href: "/pre-orders" },
   { label: "Reviews", href: "/reviews" },

@@ -23,11 +23,13 @@ import { cn } from "@/lib/utils";
  * does not have to repeat that markup.
  *
  * The selected raster image is compressed to 900 KiB or less before using the shared
- * media endpoint. The optimizer validates the image's actual file signature.
+ * media endpoint. The optimizer validates the image's actual file signature; an
+ * AVIF already within the target is preserved as AVIF, while an oversized one is
+ * re-encoded to WebP/JPEG.
  */
 
-/** JPEG, PNG and WebP — exactly what the upload policy accepts for this asset type. */
-const DEFAULT_ACCEPT = "image/png,image/jpeg,image/webp";
+/** Raster formats accepted by the media upload policy. */
+const DEFAULT_ACCEPT = "image/png,image/jpeg,image/webp,image/avif";
 
 type ImageUploadFieldProps = {
   /** The stored URL. `""` means nothing uploaded yet. */
@@ -203,7 +205,7 @@ export function ImageUploadField({
       ) : null}
 
       {localError ? (
-        <p className="text-xs leading-5 text-accent-dark" role="alert">
+        <p className="text-xs leading-5 text-danger" role="alert">
           {localError}
         </p>
       ) : null}

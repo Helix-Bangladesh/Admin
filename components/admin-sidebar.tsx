@@ -7,6 +7,7 @@ import { HelixMark, HelixWordmark } from "@/components/helix-logo";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
+  BadgeCheck,
   CalendarClock,
   ChevronDown,
   CircleUserRound,
@@ -64,6 +65,7 @@ const iconMap = {
   Inventory: Warehouse,
   Customers: Users,
   "Dealer Enquiries": Handshake,
+  "CUBEXO WARRANTY": BadgeCheck,
   "Warranty Registrations": ShieldCheck,
   "Pre-orders": CalendarClock,
   Reviews: Star,
@@ -74,7 +76,7 @@ const iconMap = {
 const sections: { title: string; items: NavLabel[] }[] = [
   { title: "MAIN", items: ["Dashboard", "Orders", "Products"] },
   { title: "PROMOTIONS", items: ["Campaigns", "Coupons", "Announcement Bar", "Just Dropped"] },
-  { title: "MANAGEMENT", items: ["Inventory", "Customers", "Dealer Enquiries", "Warranty Registrations", "Pre-orders"] },
+  { title: "MANAGEMENT", items: ["Inventory", "Customers", "Dealer Enquiries", "CUBEXO WARRANTY", "Warranty Registrations", "Pre-orders"] },
   { title: "CONTENT", items: ["Reviews", "Hero Slider", "Promise Bar", "Categories", "Category Banners", "Mega Menu", "Blog"] },
   { title: "AUDIT", items: ["Activity Logs"] },
   { title: "SYSTEM", items: ["Settings"] },

@@ -54,7 +54,7 @@ export function AdminAlert({
   className?: string;
 }) {
   const styles = {
-    danger: "border-danger-border bg-accent-pale text-accent-dark",
+    danger: "border-danger-border bg-danger-soft text-danger",
     warning: "border-warning-border bg-warning-soft text-warning",
     success: "border-success-border bg-success-soft text-success",
     info: "border-info-border bg-info-soft text-info",

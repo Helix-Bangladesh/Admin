@@ -208,7 +208,7 @@ function KpiCard({
     pink: "bg-accent-pale text-primary",
     success: "bg-success-soft text-success",
     warning: "bg-warning-soft text-warning",
-    danger: "bg-accent-pale text-accent-dark",
+    danger: "bg-danger-soft text-danger",
   }[tone];
 
   return (

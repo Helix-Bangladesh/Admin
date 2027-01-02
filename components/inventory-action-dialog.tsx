@@ -235,7 +235,7 @@ export function InventoryActionDialog({
                     ) : null}
 
                     {validationError ? (
-                        <div className="rounded-xl border border-danger-border bg-accent-pale px-4 py-3 text-sm text-accent-dark">
+                        <div className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm text-danger">
                             {validationError}
                         </div>
                     ) : null}

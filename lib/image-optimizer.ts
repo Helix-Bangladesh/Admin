@@ -1,6 +1,6 @@
 import imageCompression from "browser-image-compression";
 
-export type OptimizedImageMimeType = "image/jpeg" | "image/png" | "image/webp";
+export type OptimizedImageMimeType = "image/jpeg" | "image/png" | "image/webp" | "image/avif";
 
 export interface ImageOptimizationResult {
   file: File;
@@ -40,6 +40,7 @@ const MIME_TO_EXTENSION: Record<OptimizedImageMimeType, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
+  "image/avif": "avif",
 };
 
 function isCanvasSupported(): boolean {
@@ -54,7 +55,7 @@ function createCanvas(width: number, height: number): HTMLCanvasElement {
 }
 
 async function detectImageMimeType(file: File): Promise<OptimizedImageMimeType> {
-  const header = new Uint8Array(await file.slice(0, 32).arrayBuffer());
+  const header = new Uint8Array(await file.slice(0, 64).arrayBuffer());
 
   if (
     header.length >= 8 &&
@@ -82,7 +83,25 @@ async function detectImageMimeType(file: File): Promise<OptimizedImageMimeType> 
     }
   }
 
-  throw new ImageOptimizationError("Unsupported image format. Only JPEG, PNG, and WebP are allowed.");
+  // AVIF is an ISO-BMFF `ftyp` box carrying an `avif` / `avis` brand.
+  if (header.length >= 16) {
+    const ftyp = new TextDecoder().decode(header.slice(4, 8));
+    if (ftyp === "ftyp") {
+      const declaredSize = ((header[0] << 24) | (header[1] << 16) | (header[2] << 8) | header[3]) >>> 0;
+      if (declaredSize >= 16) {
+        const boxEnd = Math.min(declaredSize, header.length);
+        const brands = [new TextDecoder().decode(header.slice(8, 12)).toLowerCase()];
+        for (let offset = 16; offset + 4 <= boxEnd; offset += 4) {
+          brands.push(new TextDecoder().decode(header.slice(offset, offset + 4)).toLowerCase());
+        }
+        if (brands.includes("avif") || brands.includes("avis")) {
+          return "image/avif";
+        }
+      }
+    }
+  }
+
+  throw new ImageOptimizationError("Unsupported image format. Only JPEG, PNG, WebP, and AVIF are allowed.");
 }
 
 function fitWithinBounds(width: number, height: number, maxSide: number): { width: number; height: number } {
@@ -201,7 +220,10 @@ async function prepareCanvas(file: File) {
   const detectedMimeType = await detectImageMimeType(file);
   const { image, width: originalWidth, height: originalHeight } = await loadImage(file);
   const originalSize = file.size;
-  const hasTransparency = detectedMimeType === "image/png" ? await detectTransparency(image, originalWidth, originalHeight) : false;
+  const hasTransparency =
+    detectedMimeType === "image/png" || detectedMimeType === "image/avif"
+      ? await detectTransparency(image, originalWidth, originalHeight)
+      : false;
   const targetDimensions = fitWithinBounds(originalWidth, originalHeight, MAX_LONGEST_SIDE);
   const canvas = createCanvas(targetDimensions.width, targetDimensions.height);
   const context = canvas.getContext("2d");
@@ -262,6 +284,13 @@ export async function optimizeImageFile(file: File): Promise<ImageOptimizationRe
   if (detectedMimeType === "image/png" && hasTransparency) {
     outputMimeType = "image/png";
     blob = await canvasToBlob(canvas, outputMimeType);
+  } else if (detectedMimeType === "image/avif") {
+    // Browsers decode AVIF but cannot reliably encode it through canvas, so an
+    // oversized AVIF is re-encoded to WebP, which preserves alpha efficiently.
+    outputMimeType = "image/webp";
+    const encoded = await encodeWithQuality(canvas, outputMimeType);
+    blob = encoded.blob;
+    qualityUsed = encoded.qualityUsed;
   } else {
     outputMimeType = "image/jpeg";
     const encoded = await encodeWithQuality(canvas, outputMimeType);
@@ -291,7 +320,8 @@ export async function optimizeImageFile(file: File): Promise<ImageOptimizationRe
       targetDimensions.width !== originalWidth ||
       targetDimensions.height !== originalHeight,
     detectedMimeType,
-    preservedTransparency: detectedMimeType === "image/png" ? hasTransparency : false,
+    preservedTransparency:
+      detectedMimeType === "image/png" || detectedMimeType === "image/avif" ? hasTransparency : false,
     outputMimeType,
     qualityUsed,
     targetSizeReached: optimizedSize <= TARGET_SIZE_BYTES,
@@ -306,6 +336,18 @@ export async function optimizeImageFile(file: File): Promise<ImageOptimizationRe
  * is never returned as a fallback.
  */
 export async function compressImageFile(file: File, maxSizeBytes: number): Promise<File> {
+  const detectedType = await detectImageMimeType(file);
+
+  // AVIF is already the most efficient format we accept, and browsers cannot
+  // reliably encode back to AVIF via canvas. Keep a small AVIF as-is (renamed
+  // with the optimizer marker); only an oversized one is decoded and re-encoded.
+  if (detectedType === "image/avif" && file.size <= maxSizeBytes) {
+    return new File([file], createOptimizedName(file.name, "image/avif"), {
+      type: "image/avif",
+      lastModified: Date.now(),
+    });
+  }
+
   const outputTypes: OptimizedImageMimeType[] = ["image/webp", "image/jpeg"];
   const failures: string[] = [];
 
@@ -331,7 +373,10 @@ export async function compressImageFile(file: File, maxSizeBytes: number): Promi
         libURL: "/lib/browser-image-compression.js",
       });
       const actualType =
-        compressed.type === "image/webp" || compressed.type === "image/jpeg" || compressed.type === "image/png"
+        compressed.type === "image/webp" ||
+        compressed.type === "image/jpeg" ||
+        compressed.type === "image/png" ||
+        compressed.type === "image/avif"
           ? compressed.type
           : outputType;
       const optimizedFile = new File([compressed], createOptimizedName(file.name, actualType), {

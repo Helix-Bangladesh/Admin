@@ -251,7 +251,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
               previewClassName="aspect-[2103/748] w-full max-w-sm"
               previewImageClassName="object-cover"
               onUploadingChange={setIsUploading}
-              helpText="JPEG, PNG or WebP, up to 5MB. The image is compressed to 1MB or less before upload."
+              helpText="JPEG, PNG, WebP or AVIF, up to 5MB. Images are optimized before upload (small AVIF keeps its format)."
             />
           </div>
 

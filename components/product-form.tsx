@@ -94,7 +94,7 @@ function FieldLabel({ children, required = false }: { children: ReactNode; requi
   return (
     <label className="text-sm font-medium">
       {children}
-      {required ? <span className="text-accent-dark"> *</span> : null}
+      {required ? <span className="text-ink-muted"> *</span> : null}
     </label>
   );
 }
@@ -116,7 +116,7 @@ function FieldCounter({ count, limit }: { count: number; limit: number }) {
       className={cn(
         "text-xs tabular-nums",
         isCounterNearLimit(count, limit)
-          ? "font-medium text-accent-dark"
+          ? "font-medium text-danger"
           : "text-muted-foreground",
       )}
     >
@@ -138,7 +138,7 @@ function LabelCounter({ count, limit }: { count: number; limit: number }) {
       className={cn(
         "shrink-0 text-xs tabular-nums",
         isCounterNearLimit(count, limit)
-          ? "font-medium text-accent-dark"
+          ? "font-medium text-danger"
           : "text-ink-soft",
       )}
     >

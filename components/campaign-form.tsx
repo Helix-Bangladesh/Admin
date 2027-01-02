@@ -200,13 +200,13 @@ export function CampaignForm({ campaign }: { campaign?: Campaign }) {
                 */}
                 <Input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
                   className="min-w-0 flex-1"
                   onChange={(event) => onUpload(event.target.files?.[0])}
                 />
                 {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4 text-ink-soft" />}
               </div>
-              <p className="mt-2 text-xs text-ink-soft">Recommended: 1080 x 1350, 4:5 ratio. JPEG, PNG or WebP.</p>
+              <p className="mt-2 text-xs text-ink-soft">Recommended: 1080 x 1350, 4:5 ratio. JPEG, PNG, WebP or AVIF.</p>
             </AdminField>
             <AdminField label="Poster Alt Text" className="md:col-span-2">
               <Input value={form.popup?.posterAlt ?? ""} onChange={(event) => update({ popup: { ...(form.popup ?? { enabled: true, actionType: "none" }), posterAlt: event.target.value } })} />

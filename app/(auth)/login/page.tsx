@@ -215,7 +215,7 @@ export default function LoginPage() {
             <Shield className="h-3.5 w-3.5" />
             Secure sign in
           </div>
-          <CardTitle className="text-[26px] font-semibold tracking-[-0.02em]">
+          <CardTitle className="text-[27px] font-semibold tracking-[-0.035em]">
             {step === "credentials" ? "Welcome back" : "Two-step verification"}
           </CardTitle>
           <CardDescription>

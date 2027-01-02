@@ -32,6 +32,12 @@ const routeLabels: Record<string, string> = {
   "/announcement-bar": "Announcement Bar",
   "/mega-menu": "Mega Menu",
   "/dealer-enquiries": "Dealer Enquiries",
+  "/cubexo-warranty": "CUBEXO WARRANTY / Overview",
+  "/cubexo-warranty/registrations": "CUBEXO WARRANTY / All Registrations",
+  "/cubexo-warranty/active": "CUBEXO WARRANTY / Active",
+  "/cubexo-warranty/expired": "CUBEXO WARRANTY / Expired",
+  "/cubexo-warranty/products": "CUBEXO WARRANTY / Products",
+  "/cubexo-warranty/serials": "CUBEXO WARRANTY / Serial Numbers",
   "/warranty-registrations": "Warranty",
   "/pre-orders": "Pre-orders",
 };
@@ -58,6 +64,9 @@ function getSectionLabel(pathname: string) {
   if (pathname.startsWith("/customers")) return routeLabels["/customers"];
   if (pathname.startsWith("/reviews")) return routeLabels["/reviews"];
   if (pathname.startsWith("/settings")) return routeLabels["/settings"];
+  if (pathname === "/cubexo-warranty" || pathname.startsWith("/cubexo-warranty/")) {
+    return routeLabels[pathname] ?? routeLabels["/cubexo-warranty"];
+  }
   for (const route of ["/brands", "/announcement-bar", "/mega-menu", "/dealer-enquiries", "/warranty-registrations", "/pre-orders"]) {
     if (pathname.startsWith(route)) return routeLabels[route];
   }

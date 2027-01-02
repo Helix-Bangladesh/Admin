@@ -767,7 +767,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
         <input
           ref={addInputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept="image/jpeg,image/png,image/webp,image/avif"
           multiple
           className="hidden"
           onChange={(event) => {
@@ -781,7 +781,7 @@ export const ProductImageManager = forwardRef<ProductImageManagerHandle, Product
         <input
           ref={replaceInputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept="image/jpeg,image/png,image/webp,image/avif"
           className="hidden"
           onChange={(event) => {
             const file = event.target.files?.[0];

@@ -109,10 +109,10 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
    * straight to the shared `uploadMediaImage`, with no `optimizeImageFile` step.
    *
    * That is not a shortcut. The optimiser is raster-only by construction —
-   * `OptimizedImageMimeType` is `image/jpeg | image/png | image/webp`, sniffed
-   * from magic bytes and re-encoded through a canvas — so it cannot accept an SVG,
-   * which is the one format a brand logo needs. The `accept` below is therefore
-   * wider than the product uploader's, and only here.
+   * `OptimizedImageMimeType` is `image/jpeg | image/png | image/webp | image/avif`,
+   * sniffed from magic bytes and re-encoded through a canvas — so it cannot accept
+   * an SVG, which is the one format a brand logo needs. The `accept` below is
+   * therefore wider than the product uploader's, and only here.
    */
   async function handleLogoFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -265,7 +265,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
                 className="hidden"
                 disabled={isUploading}
                 onChange={(event) => void handleLogoFile(event)}
-                accept="image/svg+xml,image/png,image/jpeg,image/webp"
+                accept="image/svg+xml,image/png,image/jpeg,image/webp,image/avif"
               />
 
               {form.logoUrl ? (
@@ -282,7 +282,7 @@ export function BrandForm({ initialBrand }: { initialBrand?: Brand }) {
           </div>
 
           <p className="text-xs leading-5 text-ink-soft">
-            SVG, PNG, JPEG or WebP, up to 8MB. SVGs are checked on the server — a file
+            SVG, PNG, JPEG, WebP or AVIF, up to 8MB. SVGs are checked on the server — a file
             carrying a script, an event handler or a foreign object is refused.
           </p>
 

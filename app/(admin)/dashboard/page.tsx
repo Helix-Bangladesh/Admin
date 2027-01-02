@@ -71,7 +71,7 @@ function SectionError({
   onRetry?: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-danger-border bg-accent-pale px-4 py-4 text-sm text-danger">
+    <div className="rounded-2xl border border-danger-border bg-danger-soft px-4 py-4 text-sm text-danger">
       <div className="font-medium">{title}</div>
       <p className="mt-1 text-ink-soft">{message}</p>
       {onRetry ? (
@@ -238,7 +238,7 @@ function getInventoryStatus(item: AdminDashboardInventoryAttentionItem) {
   if (item.stockStatus === "out_of_stock") {
     return {
       label: "Out of stock",
-      className: "bg-accent-pale text-danger",
+      className: "bg-danger-soft text-danger",
     };
   }
 
@@ -365,7 +365,7 @@ export default function DashboardPage() {
       detail: dashboard.dashboardUnavailable ? dashboardError : "Completed orders",
       icon: Banknote,
       className: "",
-      iconClassName: "bg-accent-pale text-primary",
+      iconClassName: "bg-accent-pale text-ink",
     },
     {
       title: "Total Orders",
