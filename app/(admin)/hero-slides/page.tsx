@@ -160,20 +160,23 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
   const updateSlide = useUpdateHeroSlide();
 
   const [imageUrl, setImageUrl] = useState(slide?.imageUrl ?? "");
+  const [mobileImageUrl, setMobileImageUrl] = useState(slide?.mobileImageUrl ?? "");
   const [targetUrl, setTargetUrl] = useState(slide?.targetUrl ?? "");
   const [altText, setAltText] = useState(slide?.altText ?? "");
   const [order, setOrder] = useState(slide ? String(slide.order) : "");
   const [isActive, setIsActive] = useState(slide?.isActive ?? true);
   const [isUploading, setIsUploading] = useState(false);
+  const [isMobileUploading, setIsMobileUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const isSaving = createSlide.isPending || updateSlide.isPending;
+  const isUploadingAny = isUploading || isMobileUploading;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
 
-    if (isUploading) {
+    if (isUploadingAny) {
       setError("Wait for the upload to finish before saving.");
       return;
     }
@@ -185,6 +188,11 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
 
     if (!isSafeUrl(imageUrl)) {
       setError(`Image URL must be ${URL_HELP}`);
+      return;
+    }
+
+    if (mobileImageUrl.trim() !== "" && !isSafeUrl(mobileImageUrl)) {
+      setError(`Mobile image URL must be ${URL_HELP}`);
       return;
     }
 
@@ -200,6 +208,8 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
 
     const payload = {
       imageUrl: imageUrl.trim(),
+      // Always sent: an empty string is how an existing mobile override is cleared.
+      mobileImageUrl: mobileImageUrl.trim(),
       targetUrl: targetUrl.trim(),
       altText: altText.trim() || undefined,
       isActive,
@@ -240,19 +250,38 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
         </div>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-ink">Banner Image</label>
-            <ImageUploadField
-              value={imageUrl}
-              onChange={setImageUrl}
-              assetType="hero-slide"
-              uploadLabel="Upload banner"
-              replaceLabel="Replace banner"
-              previewClassName="aspect-[2103/748] w-full max-w-sm"
-              previewImageClassName="object-cover"
-              onUploadingChange={setIsUploading}
-              helpText="JPEG, PNG, WebP or AVIF, up to 5MB. Images are optimized before upload (small AVIF keeps its format)."
-            />
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-ink">Desktop banner</label>
+              <ImageUploadField
+                value={imageUrl}
+                onChange={setImageUrl}
+                assetType="hero-slide"
+                uploadLabel="Upload desktop banner"
+                replaceLabel="Replace desktop banner"
+                previewClassName="aspect-[12/5] w-full max-w-md"
+                previewImageClassName="object-cover"
+                onUploadingChange={setIsUploading}
+                helpText="Recommended 1440 × 600 px (12:5). JPEG, PNG, WebP or AVIF, up to 5MB. Shown on screens 768px and wider."
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-ink">
+                Mobile banner <span className="ml-1 text-xs font-normal text-ink-muted">optional</span>
+              </label>
+              <ImageUploadField
+                value={mobileImageUrl}
+                onChange={setMobileImageUrl}
+                assetType="hero-slide"
+                uploadLabel="Upload mobile banner"
+                replaceLabel="Replace mobile banner"
+                previewClassName="aspect-[3/2] w-full max-w-[280px]"
+                previewImageClassName="object-cover"
+                onUploadingChange={setIsMobileUploading}
+                helpText="Recommended 1080 × 720 px (3:2). Dedicated mobile artwork is shown below 768px. Leave empty to reuse the desktop banner on mobile."
+              />
+            </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -305,7 +334,7 @@ function HeroSlideForm({ slide, onClose }: { slide: HeroSlide | null; onClose: (
           {error ? <AdminAlert title="Could not save the slide">{error}</AdminAlert> : null}
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="submit" disabled={isSaving || isUploading}>
+            <Button type="submit" disabled={isSaving || isUploadingAny}>
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
               {slide ? "Save Changes" : "Create Slide"}
             </Button>
@@ -383,11 +412,20 @@ function HeroSlideList({
         {slides.map((slide, index) => (
           <Card key={slide.id}>
             <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <SlideThumb
-                imageUrl={slide.imageUrl}
-                altText={slide.altText}
-                className="aspect-[2103/748] w-full shrink-0 sm:w-44"
-              />
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-start">
+                <SlideThumb
+                  imageUrl={slide.imageUrl}
+                  altText={slide.altText}
+                  className="aspect-[12/5] w-full sm:w-44"
+                />
+                {slide.mobileImageUrl ? (
+                  <SlideThumb
+                    imageUrl={slide.mobileImageUrl}
+                    altText={slide.altText || "Hero slide mobile preview"}
+                    className="aspect-[3/2] w-28 sm:w-24"
+                  />
+                ) : null}
+              </div>
 
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -410,6 +448,11 @@ function HeroSlideList({
                 </p>
                 <p className="truncate text-xs text-ink-soft" title={slide.targetUrl}>
                   → {slide.targetUrl}
+                </p>
+                <p className="text-xs text-ink-muted">
+                  {slide.mobileImageUrl
+                    ? "Desktop + dedicated mobile artwork"
+                    : "Desktop artwork is reused on mobile"}
                 </p>
               </div>
 

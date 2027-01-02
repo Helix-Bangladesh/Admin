@@ -7,6 +7,7 @@
 export type HeroSlide = {
   id: string;
   imageUrl: string;
+  mobileImageUrl?: string;
   targetUrl: string;
   altText?: string;
   order: number;
@@ -18,6 +19,7 @@ export type HeroSlide = {
 /** `POST /api/admin/hero-slides` body. `order` is optional: the API appends. */
 export type HeroSlideInput = {
   imageUrl: string;
+  mobileImageUrl?: string;
   targetUrl: string;
   altText?: string;
   order?: number;
